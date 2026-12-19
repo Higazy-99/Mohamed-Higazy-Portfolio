@@ -16,7 +16,7 @@
 /* 3 · Accordion rows. The wrapper adds no box, so the desktop layout of each card is unchanged. */
 .fold-body { display: contents; }
 .fold-body[hidden] { display: none; }
-.fold-h { margin: 0; }
+.fold-h { flex: 1 1 auto; min-width: 0; margin: 0; }
 .fold-btn {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   width: 100%; min-height: 44px; padding: 0; border: 0; background: none;

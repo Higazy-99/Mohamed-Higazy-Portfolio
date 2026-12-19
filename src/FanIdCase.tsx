@@ -1,6 +1,6 @@
 import CaseCover from './CaseCover';
 import { SeeAll } from './SeeAll';
-import { CaseSummary } from './MobileCase';
+import { CaseSummary, useFoldList } from './MobileCase';
 import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -447,6 +447,8 @@ function CriteriaMatrix() {
 }
 
 export default function FanIdCase({ onBack }: { onBack: () => void }) {
+  const guideFold = useFoldList('fid-guide');
+  const principleFold = useFoldList('fid-principle');
   const root = useRef<HTMLElement>(null);
   /* Zoomable lives in CaseStudy.tsx (shared). Its opener and dialog get their dialog semantics here, after mount. */
   useEffect(() => {
@@ -544,8 +546,8 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
           {guidelines.map((item, index) => (
             <li key={item.title} data-reveal style={{ transitionDelay: `${(index % 3) * 80}ms` }}>
               <span>{String(index + 1).padStart(2, '0')}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
+              {guideFold.head(index, item.title)}
+              <div {...guideFold.body(index)}><p>{item.text}</p></div>
             </li>
           ))}
         </ol>
@@ -601,9 +603,11 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
           <ul className="cs-band-list">
             {principles.map((item, index) => (
               <li key={item.title} data-reveal style={{ transitionDelay: `${(index % 2) * 80}ms` }}>
-                <span>{String(index + 1).padStart(2, '0')}</span><h3>{item.title}</h3>
+                <span>{String(index + 1).padStart(2, '0')}</span>{principleFold.head(index, item.title)}
+                <div {...principleFold.body(index)}>
                 <p>{item.text}</p>
                 {item.applied ? <small className="fid-applied">Applied in the PoC · {item.applied}</small> : <small className="fid-applied is-not">Not yet shown in the PoC</small>}
+                </div>
               </li>
             ))}
           </ul>

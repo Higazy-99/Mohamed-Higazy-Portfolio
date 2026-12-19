@@ -1,6 +1,6 @@
 import { RtlTag } from './RtlTag';
 import CaseCover from './CaseCover';
-import { CaseSummary } from './MobileCase';
+import { CaseSummary, useFoldList } from './MobileCase';
 import WijhaWindow, { type ScreenName } from './WijhaWindow';
 import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowUpRight, ClipboardList, Eye, FileCheck, Hand, Maximize2, Percent, RefreshCw, ShieldCheck, SlidersHorizontal, ToggleRight, UserX, X, type LucideIcon } from 'lucide-react';
@@ -308,6 +308,8 @@ export function Zoomable({ src, alt, w, h, className }: { src: string; alt: stri
 }
 
 export default function CaseStudy({ onBack }: { onBack: () => void }) {
+  const dutyFold = useFoldList('wj-duty');
+  const painFold = useFoldList('wj-pain');
   return (
     <article className="cs" aria-labelledby="cs-title">
       {/* ---- Hero ---- */}
@@ -369,14 +371,14 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
             <p className="cs-muted">The core functions this role manages on a day-to-day basis.</p>
             <ul className="cs-cards">
               {responsibilities.map((item, index) => (
-                <li key={item.title}><span>{String(index + 1).padStart(2, '0')}</span><h4>{item.title}</h4><p>{item.text}</p></li>
+                <li key={item.title}><span>{String(index + 1).padStart(2, '0')}</span>{dutyFold.head(index, item.title, 'h4')}<div {...dutyFold.body(index)}><p>{item.text}</p></div></li>
               ))}
             </ul>
           </div>
           <div className="cs-panel" data-reveal>
             <h3>Key pain points</h3>
             <ul className="cs-pains">
-              {pains.map((item) => <li key={item.title}><h4>{item.title}</h4><p>{item.text}</p></li>)}
+              {pains.map((item, index) => <li key={item.title}>{painFold.head(index, item.title, 'h4')}<div {...painFold.body(index)}><p>{item.text}</p></div></li>)}
             </ul>
           </div>
           <div className="cs-panel" data-reveal>

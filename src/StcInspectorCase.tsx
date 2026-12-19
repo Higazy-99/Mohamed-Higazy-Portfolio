@@ -1,6 +1,6 @@
 import CaseCover from './CaseCover';
 import { SeeAll } from './SeeAll';
-import { CaseSummary } from './MobileCase';
+import { CaseSummary, useFoldList } from './MobileCase';
 import CaseJourney from './CaseJourney';
 import { ArrowDown, ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
@@ -314,6 +314,7 @@ function Flows({ tab, setTab }: { tab: 'inspector' | 'admin'; setTab: (t: 'inspe
 }
 
 export default function StcInspectorCase({ onBack }: { onBack: () => void }) {
+  const painFold = useFoldList('stc-pain');
   const [target, setTarget] = useState<ProtoTarget | null>(null);
   const [flowTab, setFlowTab] = useState<'inspector' | 'admin'>('inspector');
   const openTag = (tag: Tag) => {
@@ -361,11 +362,11 @@ export default function StcInspectorCase({ onBack }: { onBack: () => void }) {
           <div data-reveal>
             <h3 className="stc-small-h">Pain points raised across the project teams, and what the MVP did with them</h3>
             <ul className="stc-pains">
-              {pains.map((p) => (
+              {pains.map((p, index) => (
                 <li key={p.pain} className={p.inMvp ? undefined : 'is-out'}>
-                  <h4>{p.pain}</h4>
+                  {painFold.head(index, p.pain, 'h4')}
                   <small>{p.inMvp ? 'In the MVP' : 'Outside the MVP'}</small>
-                  <p>{p.text}</p>
+                  <div {...painFold.body(index)}><p>{p.text}</p></div>
                 </li>
               ))}
             </ul>

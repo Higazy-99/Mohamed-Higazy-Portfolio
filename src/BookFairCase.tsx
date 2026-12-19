@@ -1,7 +1,7 @@
 import { RtlTag } from './RtlTag';
 import { SeeAll } from './SeeAll';
 import CaseCover from './CaseCover';
-import { CaseSummary } from './MobileCase';
+import { CaseSummary, useFoldList } from './MobileCase';
 import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowUpRight, BarChart3, Bell, CalendarCheck, Check, CircleCheck, ClipboardList, Compass, DoorOpen, Gift, HeartHandshake, LayoutDashboard, Lightbulb, MapPin, MessageSquareText, Minus, Navigation, PenLine, QrCode, Search, Smartphone, Sparkles, Star, Target, Ticket, Trophy, UserCheck, Users, X, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
@@ -266,6 +266,7 @@ function FeatureHead({ index, id, title, lead, solves, badge, onDark }: { index:
 }
 
 function BookFairCase({ onBack }: { onBack: () => void }) {
+  const riskFold = useFoldList('bf-risk');
   const [view, setView] = useState<'journey' | 'flow'>('journey');
   return (
     <article className="cs bf" aria-labelledby="bf-title">
@@ -639,8 +640,8 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
             <li key={item.title} data-reveal style={{ transitionDelay: `${(index % 3) * 80}ms` }}>
               <span>{num(index)}</span>
               <div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+                {riskFold.head(index, item.title)}
+                <div {...riskFold.body(index)}><p>{item.text}</p></div>
               </div>
             </li>
           ))}

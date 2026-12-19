@@ -1,6 +1,6 @@
 import CaseCover from './CaseCover';
 import { SeeAll } from './SeeAll';
-import { CaseSummary } from './MobileCase';
+import { CaseSummary, useFoldList } from './MobileCase';
 import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowRight, ArrowUpRight, BadgePercent, Building2, ChevronDown, ChevronLeft, ChevronRight, FileCheck2, MapPin, MoveHorizontal, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -495,6 +495,7 @@ function FlowLegend() {
 }
 
 export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
+  const planFold = useFoldList('fs-plan');
   const [asisView, setAsisView] = useState<View>('journey');
   const [tobeView, setTobeView] = useState<View>('journey');
   const [openFinding, setOpenFinding] = useState<number | null>(null);
@@ -709,12 +710,14 @@ export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
         <ol className="fs-plan">
           {plan.map((item, index) => (
             <li key={item.title} data-reveal style={{ transitionDelay: `${(index % 2) * 80}ms` }}>
-              <div className="fs-plan-head"><span>{String(index + 1).padStart(2, '0')}</span><h3>{item.title}</h3></div>
+              <div className="fs-plan-head"><span>{String(index + 1).padStart(2, '0')}</span>{planFold.head(index, item.title)}</div>
+              <div {...planFold.body(index)}>
               <p>{item.text}</p>
               <h4>What to do</h4>
               <ul>
                 {item.fixes.map((fix) => <li key={fix.text}><Sev level={fix.tone} /><span>{fix.text}</span></li>)}
               </ul>
+              </div>
             </li>
           ))}
         </ol>

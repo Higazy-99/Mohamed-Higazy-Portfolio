@@ -18,7 +18,10 @@
   .flow-cell { animation:grid-breathe 3.5s ease-in-out infinite; }
   .fold-mark { animation:float-box 3s ease-in-out infinite alternate; }
   .check-line { stroke-dasharray:1; animation:draw-check 3.5s ease-in-out infinite; }
+  .build-piece { animation:build-in 5.4s cubic-bezier(.2,.7,.2,1) infinite both; }
 }
+/* Concept design: six blocks drop one by one and stack into a pyramid, hold, then clear and start again. */
+@keyframes build-in { 0%,4% { opacity:0; translate:0 -60px; } 14% { opacity:1; translate:0 4px; } 18%,80% { opacity:1; translate:0 0; } 90%,100% { opacity:0; translate:0 0; } }
 @media(prefers-reduced-motion:no-preference) and (min-width:1025px) and (min-height:680px),
 (prefers-reduced-motion:no-preference) and (max-width:760px) and (min-height:740px) {
   .hero-sequence { height:242svh; }
@@ -77,8 +80,11 @@
 .journey-scenes figure > div::before { content:''; position:absolute; inset:-3% 0; z-index:-1; border-radius:var(--card-radius); background:linear-gradient(135deg,var(--project-tone),#181a1b); border:1px solid #ffffff10; }
 .journey .screen-preview img { width:94%; }
 .journey figure[data-screen^="m-"] .screen-preview img,.journey[data-project="fan-id"] .screen-preview img { filter:drop-shadow(0 12px 15px #0004); }
-.case-page .related-project-image { display:grid; place-items:center; background:linear-gradient(145deg,var(--related-tint),#151719); }
-.case-page .related-project-image > img { object-fit:contain; height:100%; width:100%; min-height:0; }
+/* More work: the cover fills the card, cropped like Selected work, with no tinted bands at the sides. */
+.case-page .related-project-image { position:relative; display:block; background:#17191b; }
+.case-page .related-project-image > img { position:absolute; inset:0; object-fit:cover; object-position:var(--focus,50% 50%); height:100%; width:100%; min-height:0; }
+.case-page .related-project-image > .wijha-art { position:absolute; top:0; left:-4%; height:100%; width:auto; max-width:none; }
+.case-page .related-project-image > .wijha-art img { height:100%; object-fit:cover; }
 .case-page .related-project:hover .related-project-image > img { scale:1; }
 .case-page .related-project:hover .related-project-arrow { background:var(--accent); rotate:-35deg; }
 .case-page .related-project-title { line-height:1.35; }

@@ -482,8 +482,9 @@ const stories: Record<string, string> = {
 const practice = [
   {name: 'Research & benchmarking', path: FANID_PATH, text: 'I compare how existing products handle a task. For Fan-ID, I looked at how tickets, identity checks and transport worked together across four tournaments.'},
   {name: 'Journey mapping & service design', path: BOOKFAIR_PATH, text: 'I map what a visitor needs alongside the work behind the scenes. At the book fair, that meant connecting a visitor’s route with live crowd information for organizers.'},
-  {name: 'Product flows & handoff', path: STC_PATH, text: 'I work through edge cases with developers. At STC, a review revealed that inspectors needed explicit confirmation after sending a violation.'},
+  {name: 'Workflow design', path: STC_PATH, text: 'I turn business requirements into user stories and workflows. For STC, I wrote 44 user stories for two roles, inspector and admin, and mapped how one ticket moves between them across 15 screens.'},
   {name: 'UX audits', path: FILM_PATH, text: 'I trace a task across the service, rate blockers by severity and propose fixes. For Film Saudi, four high-severity issues shaped the first round of recommendations.'},
+  {name: 'Concept design', path: WIJHA_PATH, text: 'I shape early product and service ideas into concepts and PoC screens a client can react to. For Wijha, a dispatch engine idea became four PoC screens.'},
   {name: 'AI-assisted prototyping', path: '', text: 'I turn proofs of concept into interactive prototypes with AI-assisted coding. I can try a flow, change how it responds to input and review the next version before handoff.'},
 ];
 
@@ -690,7 +691,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
           </div>
           <div className="pitch">
             <h2>Making complex<br/>services simple.</h2>
-            <p>I design government and enterprise services in Saudi Arabia, in Arabic and English, from research to clickable prototype.</p>
+            <p>Many users. Strict rules. Long journeys. I&nbsp;turn complex government and enterprise services into one clear experience.</p>
             <a href="#work">View selected work <ArrowDownRight size={19}/></a>
           </div>
         </div>
@@ -735,7 +736,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
           <a href="/cv.pdf?v=2" download>Download resume <Download size={16}/></a>
         </div>
         <div data-reveal>
-          <p className="reading">{"I’m Mohamed, a UX Designer based in Giza. I’ve spent over three years designing Arabic and English services for government and enterprise teams in Saudi Arabia.".split(' ').map((word, i, words) =>
+          <p className="reading">{"I’m Mohamed, a UX Designer based in Giza. I’ve spent over three years designing complex services for government and enterprise teams, from early research to products that went live.".split(' ').map((word, i, words) =>
             <span key={i} style={{ animationRange: `entry 0% cover ${24 + 34 * i / words.length}%` }}>{word} </span>)}</p>
           <p>At Tabby, I helped customers resolve payment issues across three countries. That experience shaped the questions I asked at TAM. Where does the next step become unclear? Who takes over when something goes wrong?</p>
           <p>I use research, service blueprints and interactive prototypes to work through those questions with product and engineering teams.</p>

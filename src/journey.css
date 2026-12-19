@@ -58,7 +58,7 @@
   color: var(--accent); font: 600 12px/1.5 "DM Sans",sans-serif; letter-spacing: .13em; text-transform: uppercase;
 }
 #main .cs-hero h1 {
-  color: var(--accent); font: 400 clamp(54px,8vw,166px)/1.06 Anton,sans-serif;
+  color: var(--accent); font: 800 clamp(54px,8vw,166px)/1.06 var(--headline);
   letter-spacing: -.016em; text-transform: uppercase; max-width: none; margin: 22px 0; text-wrap: balance;
 }
 .case-subtitle { font-size: clamp(24px,2.4vw,46px); line-height: 1.14; letter-spacing: -.035em; text-wrap: balance; }
@@ -80,7 +80,7 @@
 .case-page .cs-section > .cs-two, .case-page .cs-section > .section-head { border-top: 1px solid var(--line); padding-top: 32px; }
 .case-page .cs-section { padding-top: clamp(56px,7vw,124px); }
 .case-page .cs-finale { background: #131516; margin-block: 7vw; padding-block: 7vw; }
-.case-page .cs-finale h2, .case-page .related-work-head h2 { font: 400 clamp(42px,5vw,102px)/1.12 Anton,sans-serif; letter-spacing: 0; text-transform: uppercase; }
+.case-page .cs-finale h2, .case-page .related-work-head h2 { font: 800 clamp(42px,5vw,102px)/1.12 var(--headline); letter-spacing: 0; text-transform: uppercase; }
 .case-page .cs-finale .btn-solid { background: var(--accent); color: #0b0c0d; }
 .case-page .related-project-image { aspect-ratio: 1.02; }
 .case-page .related-project:hover { border-color: var(--accent); translate: 0 -8px; }
@@ -102,7 +102,7 @@
 }
 .journey-index button:is(:hover,[aria-pressed=true]) { color: #0b0c0d; background: var(--accent); }
 .journey figure { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0,1.5fr); gap: 5vw; align-items: center; margin: 0; padding-block: 36px; }
-#main .journey h2 { font: 400 clamp(42px,4.6vw,88px)/1.1 Anton,sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+#main .journey h2 { font: 800 clamp(42px,4.6vw,88px)/1.1 var(--headline); text-transform: uppercase; letter-spacing: -.01em; }
 .journey p { color: var(--muted); font-size: clamp(17px,1.35vw,24px); max-width: 35ch; margin: 20px 0 0; }
 .journey img { max-height: 62svh; width: 100%; object-fit: contain; }
 .journey.is-pinned { height: 360svh; }
@@ -153,7 +153,7 @@
 
 .track-record { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin: 34px 0 0; }
 .track-record div { display: flex; flex-direction: column-reverse; justify-content: end; border-top: 1px solid var(--rule); padding-top: 18px; }
-.track-record dd { margin: 0 0 12px; color: var(--accent); font: 400 clamp(38px,4.5vw,90px)/1 Anton,sans-serif; }
+.track-record dd { margin: 0 0 12px; color: var(--accent); font: 800 clamp(38px,4.5vw,90px)/1 var(--headline); }
 .track-record dt { color: #dadbd6; font-size: clamp(13px,1vw,18px); line-height: 1.4; }
 .pinned .slides { overflow: clip; overflow-clip-margin: 16px; }
 .case-page .cs-toc { display: grid; grid-template-columns: repeat(auto-fit,minmax(155px,1fr)); gap: 0; counter-reset: chapter; }
@@ -170,12 +170,15 @@
   border: 0; border-top: 1px solid var(--line); padding: 36px 0; border-radius: 0; box-shadow: none;
   --ink: #f6fafb; --bg: #0b0c0d;
 }
-#main .cs-close .eyebrow { color: var(--accent); font: 400 clamp(28px,3vw,62px)/1.12 Anton,sans-serif; letter-spacing: 0; }
+#main .cs-close .eyebrow { color: var(--accent); font: 800 clamp(28px,3vw,62px)/1.12 var(--headline); letter-spacing: 0; }
 #main .cs-close p { grid-column: 2; margin: 0; font-size: clamp(17px,1.42vw,26px); }
 #main .cs-close p.fid-gap { font-size: 16px; color: var(--muted); }
+/* The dark "My contribution" panel has a fill, so it needs an inner inset; the plain panels stay flush with the page. */
+#main .cs .cs-close .cs-panel.is-dark { padding: clamp(28px,3vw,48px) clamp(20px,2.6vw,48px); border-top: 0; border-radius: var(--card-radius); }
 #main :is(.stc-pains li:not(.is-out) small,.stc-badge,.stc-seg.is-paths button[aria-pressed=true],.stc-life li:last-child:not(.is-branch),.stc-tags button:hover,.fs-sev,.fs-badge.is-tobe,.fs-dot,.fs-stagechip,.fl-delta span,.fl-list h4 span,.fl-list ol li.is-new em,.fs-rec li .fsd-rn,.bf-matrix thead th,.bf-matrix tr.is-ours th small,.bf-table thead th,.bf-flow > li:first-child .bf-flow-node,.bf-flow > li:last-child .bf-flow-node,.fs-legend .is-external,.fs-legend .is-sub,.ia-list li.is-sub,.ia-list li.is-external) { color: #111; }
 @media (max-width: 760px) {
   #main .cs-close .cs-panel { display: block; padding: 24px 0; }
+  #main .cs .cs-close .cs-panel.is-dark { padding: 24px 20px; }
   #main .cs-close p + p { margin-top: 15px; }
   #main .cs-toc { grid-template-columns: repeat(2,minmax(0,1fr)); }
   #main .cs-toc a { font-size: 14px; padding: 14px 7px; }
@@ -222,7 +225,8 @@
 #main .cs .fd-sub ~ .fd-t { fill: #111; }
 #main .bf-vr :is(h3,h4,.bf-solves,.bf-device-text > span,p) { color: #142113; }
 #main .bf-vr .eyebrow { color: #142113; }
-#main .bf-vr :is(.bf-fhead > span,.bf-vr-pair h4,.bf-fhead .bf-solves,.bf-chips b) { color: #142113; }
+/* Only the step numbers stay dark: they sit on white circles. A wider rule here (its :is() counted as two classes) outranked the light labels on the dark feature card. */
+#main .bf-vr .bf-chips b { color: #142113; }
 #main .cs .fs-goals li > span { color: #111; }
 #main .cs .fd-title { fill: #f6fafb; }
 #main .cs .fd-title.on-dark { fill: #111; }

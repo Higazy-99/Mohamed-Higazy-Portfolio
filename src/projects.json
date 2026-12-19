@@ -3,7 +3,7 @@
     "id": 1000000001,
     "url": "/work/wijha",
     "cover": "/case/wijha/cover.webp",
-    "category": "UX Concept · B2B SaaS",
+    "category": "PoC · B2B SaaS",
     "title": "Wijha – Dispatch Engine",
     "description": "Turning operational decisions into explainable assignments.",
     "color": "#0f3b34",
@@ -16,7 +16,7 @@
         ],
         [
           "Status",
-          "UX concept, in progress"
+          "PoC delivered"
         ]
       ],
       "cta": "View the full case study",
@@ -181,7 +181,7 @@
     "cover": "/case/book-fair/cover.webp",
     "category": "Experience Design · Book fair · 2025",
     "title": "Smart Book Fair – Digital Visitor Experience",
-    "description": "A complete digital visitor experience, from the QR scan at the entrance to the exit.",
+    "description": "An end-to-end concept for the digital visitor experience, from the QR scan at the entrance to the exit.",
     "color": "#0b3d4a",
     "preview": {
       "facts": [

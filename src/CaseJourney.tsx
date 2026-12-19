@@ -10,10 +10,10 @@ const tours = {
     ['a-dashboard', 'Review activity', 'The admin monitors inspections from the desktop dashboard.'],
   ],
   'fan-id': [
-    ['poc-1-home', 'Plan a match day', 'The concept brings tournament services together before the fan reaches the stadium.'],
-    ['poc-2-booking', 'Book a match', 'Fans can move from the schedule to a ticket booking.'],
-    ['poc-4-seats', 'Pick a seat', 'A stadium map gives fans a spatial reference when choosing seats.'],
-    ['poc-7-fan-id-pass', 'Show the pass', 'The digital Fan-ID is the last step at the gate.'],
+    ['phone-home', 'Plan a match day', 'The concept brings tournament services together before the fan reaches the stadium.'],
+    ['phone-booking', 'Book a match', 'Fans can move from the schedule to a ticket booking.'],
+    ['phone-seats', 'Pick a seat', 'A stadium map gives fans a spatial reference when choosing seats.'],
+    ['phone-pass', 'Show the pass', 'The digital Fan-ID is the last step at the gate.'],
   ],
   'film-saudi': [
     ['hero', 'Find a starting point', 'The audit starts on the archived homepage. The header and hero compete for attention.'],
@@ -29,8 +29,8 @@ const tours = {
   ],
   'book-fair': [
     ['entry-point', 'Enter the fair', 'The visitor starts at the entrance with a QR scan.'],
-    ['crowd-map', 'Find a quieter route', 'Crowd levels help visitors plan their next stop.'],
-    ['signing-request', 'Join a signing', 'Readers request a place in the queue from their phone.'],
+    ['phone-crowd-map', 'Find a quieter route', 'Crowd levels help visitors plan their next stop.'],
+    ['phone-signing-request', 'Join a signing', 'Readers book a time slot for a signing from their phone.'],
     ['dashboard', 'Monitor the venue', 'Organisers see the wider picture across the fair from the dashboard.'],
   ],
 };

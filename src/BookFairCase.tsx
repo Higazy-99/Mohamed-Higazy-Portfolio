@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Zoomable } from './CaseStudy';
 import './bookfair.css';
 
-/* Experience design case: Smart Book Fair, a complete digital visitor experience (concept delivered May 2025).
+/* Experience design case: Smart Book Fair, an end-to-end concept for the digital visitor experience (concept delivered May 2025).
    One chain runs through the page: problem -> objective -> feature -> measure. A concept: no results, targets or decisions are claimed.
    Text in [square brackets] is a placeholder the owner still has to fill in. */
 
@@ -264,7 +264,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
       <header className="cs-hero">
         <p className="eyebrow">Experience design · Digital visitor experience · 2025</p>
         <h1 id="bf-title">Smart Book Fair</h1>
-        <p className="case-subtitle">A complete digital visitor experience.</p>
+        <p className="case-subtitle">An end-to-end concept for the digital visitor experience.</p>
         <p className="cs-lead">One end-to-end concept for the visitor, from the QR scan at the entrance to the exit survey, with crowd management and rewards built in.</p>
         <dl className="cs-meta">
           {meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
@@ -648,7 +648,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
         </div>
         <div className="cs-panel" data-reveal>
           <span className="eyebrow">Where it stands</span>
-          <p>Delivered to the Commission in May 2025 as a complete concept: a four-stage visitor journey, five features, an admin dashboard and a phased plan, ready to move into detailed design. It has not been tested with visitors yet. The first step would be to validate the riskiest assumptions on site, starting with signing queues and entry, before any build.</p>
+          <p>Delivered to the Commission in May 2025 as an end-to-end concept: a four-stage visitor journey, five features, an admin dashboard and a phased plan, ready to move into detailed design. It has not been tested with visitors yet. The first step would be to validate the riskiest assumptions on site, starting with signing queues and entry, before any build.</p>
           <p className="fid-gap">Not yet covered here: usability testing, an English (left-to-right) version of the screens, consent flows, and the author's side of the signing experience.</p>
         </div>
         <div className="cs-panel" data-reveal>

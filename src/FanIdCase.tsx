@@ -222,12 +222,12 @@ const answers = [
 
 const pocScreens: { id: string; title: string; src: string; w: number; h: number; alt: string; note: string; links: string[] }[] = [
   { id: 'poc-1', title: 'Home', src: 'poc-1-home.webp', w: 615, h: 2000, alt: 'Home screen: the featured match with a Book now button, latest news, and shortcuts to book a flight or hotels', note: 'The featured match sits at the top with a Book now action. Below it: news, and shortcuts to flights and hotels.', links: ['06 · Information architecture', '07 · Real-time information'] },
-  { id: 'poc-2', title: 'Booking', src: 'poc-2-booking.webp', w: 738, h: 2000, alt: 'Booking screen: AFC Asia Cup matches listed by date, with sport filters and a bottom navigation bar', note: 'Matches are listed by date, with sport filters above and five tabs in a persistent bottom bar.', links: ['04 · Mobile-first design', '06 · Navigation: persistent bottom bar'] },
+  { id: 'poc-2', title: 'Booking', src: 'poc-2-booking.webp', w: 738, h: 2000, alt: 'Booking screen: AFC Asian Cup matches listed by date, with sport filters and a bottom navigation bar', note: 'Matches are listed by date, with sport filters above and five tabs in a persistent bottom bar.', links: ['04 · Mobile-first design', '06 · Navigation: persistent bottom bar'] },
   { id: 'poc-3', title: 'Match details', src: 'poc-3-match.webp', w: 708, h: 2000, alt: 'Match details: teams, date, venue, what is included, and a Navigate now button', note: 'Teams, date and venue at a glance, then what the ticket includes and a Navigate now action.', links: ['Principle 03 · Show less, reveal on demand'] },
   { id: 'poc-4', title: 'Seat selection', src: 'poc-4-seats.webp', w: 863, h: 2000, alt: 'Seat selection: a stadium map with colour-coded seats and Standard, Popular and Premium options with prices', note: 'A stadium map with a price on the chosen zone, three tiers with what each includes, and a timer to complete the booking.', links: ['Principle 03 · Show less, reveal on demand', '07 · Real-time information'] },
   { id: 'poc-5', title: 'Flights & hotels', src: 'poc-5-flights.webp', w: 924, h: 2000, alt: 'Book a flight form with round trip and one way options, airports, dates, passengers and a Find flights button', note: 'Travel is booked in the same app: one form for route, dates, passengers and cabin class, and one clear action.', links: ['Journey stage 01 · Pre-arrival'] },
   { id: 'poc-6', title: 'Profile and Fan-ID', src: 'poc-6-profile.webp', w: 752, h: 2000, alt: 'Profile screen with the fan digital ID card showing a photo, visa and passport numbers, a QR code and a barcode', note: 'The digital ID holds the photo, visa and passport numbers, a QR code and a barcode, next to wallet and orders.', links: ['03 · Verification and ID validation', 'Journey stage 06 · Fan-ID check at the stadium'] },
-  { id: 'poc-7', title: 'Fan-ID pass', src: 'poc-7-fan-id-pass.webp', w: 924, h: 2000, alt: 'The Fan-ID pass opened full screen over the profile, with the fan\'s name, a QR code, the Fan-ID number, a Super fan badge and a My Fan experience button.', note: 'Tapping the ID on the profile opens it full screen: the fan\'s name, a large QR code and the Fan-ID number, ready to scan at the gate. The fan tier sits below as a small badge, and My Fan experience leads to perks and rewards.', links: ['Criterion 03 · Verification and ID validation', 'Principle 02 · Ready at the gate in one tap', 'Stage 06 · Fan-ID check at the stadium', 'Stage 08 · Loyalty'] },
+  { id: 'poc-7', title: 'Fan-ID pass', src: 'poc-7-fan-id-pass.webp', w: 924, h: 1977, alt: 'The Fan-ID pass opened full screen over the profile, with the fan\'s name, a QR code, the Fan-ID number, a Super fan badge and a My Fan experience button.', note: 'Tapping the ID on the profile opens it full screen: the fan\'s name, a large QR code and the Fan-ID number, ready to scan at the gate. The fan tier sits below as a small badge, and My Fan experience leads to perks and rewards.', links: ['Criterion 03 · Verification and ID validation', 'Principle 02 · Ready at the gate in one tap', 'Stage 06 · Fan-ID check at the stadium', 'Stage 08 · Loyalty'] },
 ];
 
 function Curve() {
@@ -244,26 +244,33 @@ function Curve() {
 }
 
 function JourneyGrid() {
-  const rows: { label: string; render: (stage: Stage) => ReactNode }[] = [
-    { label: 'Story', render: (s) => <p>{s.story}</p> },
-    { label: 'Actions', render: (s) => <ul>{s.actions.map((a) => <li key={a}>{a}</li>)}</ul> },
+  const [open, setOpen] = useState(false);
+  /* Collapsed, the map shows each stage, how the fan feels and the emotion curve; the rest opens with one button, as in the Film Saudi journey. */
+  const rows: { label: string; detail?: boolean; render: (stage: Stage) => ReactNode }[] = [
+    { label: 'Story', detail: true, render: (s) => <p>{s.story}</p> },
+    { label: 'Actions', detail: true, render: (s) => <ul>{s.actions.map((a) => <li key={a}>{a}</li>)}</ul> },
     { label: 'Feelings', render: (s) => <p className="fid-feeling">{s.feeling}</p> },
-    { label: 'Touchpoints', render: (s) => <ul className="fid-tags">{s.touchpoints.map((a) => <li key={a}>{a}</li>)}</ul> },
-    { label: 'Pain points', render: (s) => <ul className="fid-pains">{s.pains.map((a) => <li key={a}>{a}</li>)}</ul> },
+    { label: 'Touchpoints', detail: true, render: (s) => <ul className="fid-tags">{s.touchpoints.map((a) => <li key={a}>{a}</li>)}</ul> },
+    { label: 'Pain points', detail: true, render: (s) => <ul className="fid-pains">{s.pains.map((a) => <li key={a}>{a}</li>)}</ul> },
   ];
   const insight = { label: 'Benchmark insight', render: (s: Stage) => <p className="fid-insight">{s.insight}</p> };
   const [atEnd, setAtEnd] = useState(false);
   return (
     <div className="fid-journey-block">
-    <p className="fid-scroll-hint" id="fid-journey-hint">Scroll sideways to see all eight stages</p>
+    <div className="jm-tools fid-journey-tools">
+      <p className="fid-scroll-hint" id="fid-journey-hint">Scroll sideways to see all eight stages</p>
+      <button type="button" className="jm-btn" aria-expanded={open} aria-controls="fid-journey-grid" onClick={() => setOpen((v) => !v)} data-magnetic>
+        {open ? 'Hide full journey' : 'Show full journey'}
+      </button>
+    </div>
     <div className="fid-journey-frame" data-end={atEnd ? 'true' : undefined}>
     <div className="fid-journey-scroll" tabIndex={0} role="region" aria-labelledby="fid-journey" aria-describedby="fid-journey-hint" onScroll={(e) => { const el = e.currentTarget; setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 8); }}>
-      <div className="fid-journey">
+      <div className="fid-journey" id="fid-journey-grid">
         <div className="fid-label fid-corner">Stage</div>
         {stages.map((stage, index) => (
           <div key={stage.name} className="fid-cell fid-stage"><span>{String(index + 1).padStart(2, '0')}</span><h3>{stage.name}</h3></div>
         ))}
-        {rows.map((row) => (
+        {rows.filter((row) => open || !row.detail).map((row) => (
           <div key={row.label} className="fid-row">
             <div className="fid-label">{row.label}</div>
             {stages.map((stage) => <div key={stage.name} className="fid-cell">{row.render(stage)}</div>)}
@@ -271,10 +278,10 @@ function JourneyGrid() {
         ))}
         <div className="fid-label">Emotion</div>
         <Curve />
-        <div className="fid-row">
+        {open && <div className="fid-row">
           <div className="fid-label">{insight.label}</div>
           {stages.map((stage) => <div key={stage.name} className="fid-cell">{insight.render(stage)}</div>)}
-        </div>
+        </div>}
       </div>
     </div>
     </div>
@@ -290,13 +297,16 @@ function JourneyCards() {
           <div className="fid-stage-top"><span>{String(index + 1).padStart(2, '0')}</span><h3>{stage.name}</h3></div>
           <div className="fid-meter" role="img" aria-label={`Emotion: ${stage.feeling}`}><i style={{ width: `${Math.round(stage.mood * 100)}%` }} /></div>
           <p className="fid-feeling">{stage.feeling}</p>
-          <p>{stage.story}</p>
-          <dl>
-            <div><dt>Actions</dt><dd>{stage.actions.join(' · ')}</dd></div>
-            <div><dt>Touchpoints</dt><dd>{stage.touchpoints.join(' · ')}</dd></div>
-            <div><dt>Pain points</dt><dd>{stage.pains.join(' · ')}</dd></div>
-            <div><dt>Benchmark insight</dt><dd>{stage.insight}</dd></div>
-          </dl>
+          <details className="fid-more">
+            <summary className="btn btn-line"><span className="when-closed">See details</span><span className="when-open">Hide details</span><span className="sr-only"> for {stage.name}</span></summary>
+            <p>{stage.story}</p>
+            <dl>
+              <div><dt>Actions</dt><dd>{stage.actions.join(' · ')}</dd></div>
+              <div><dt>Touchpoints</dt><dd>{stage.touchpoints.join(' · ')}</dd></div>
+              <div><dt>Pain points</dt><dd>{stage.pains.join(' · ')}</dd></div>
+              <div><dt>Benchmark insight</dt><dd>{stage.insight}</dd></div>
+            </dl>
+          </details>
         </li>
       ))}
     </ol>
@@ -495,9 +505,12 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
               <span className="fid-year">{item.year}</span>
               <h3>{item.title}</h3>
               <p className="fid-lead">{item.about}</p>
-              <h4>Key learnings</h4>
-              <ul>{item.learnings.map((line) => <li key={line.label}><b>{line.label}.</b> {line.text}</li>)}</ul>
-              {item.source && <p className="fid-source">Source: <a href={item.source.href} target="_blank" rel="noopener noreferrer">{item.source.label}<span className="sr-only"> (opens in a new tab)</span></a></p>}
+              <details className="fid-more">
+                <summary className="btn btn-line"><span className="when-closed">See details</span><span className="when-open">Hide details</span><span className="sr-only"> for {item.title}</span></summary>
+                <h4>Key learnings</h4>
+                <ul>{item.learnings.map((line) => <li key={line.label}><b>{line.label}.</b> {line.text}</li>)}</ul>
+                {item.source && <p className="fid-source">Source: <a href={item.source.href} target="_blank" rel="noopener noreferrer">{item.source.label}<span className="sr-only"> (opens in a new tab)</span></a></p>}
+              </details>
             </li>
           ))}
         </ul>

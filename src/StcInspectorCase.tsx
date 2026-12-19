@@ -345,7 +345,7 @@ export default function StcInspectorCase({ onBack }: { onBack: () => void }) {
           <header data-reveal>
             <span className="eyebrow">01 · Context</span>
             <h2 id="stc-context">Two people carry <em>every inspection</em></h2>
-            <p className="cs-sub">The platform serves hospitality in Saudi Arabia, starting with 3-star hotels and below. The inspector works in the field. The admin assigns, reviews and closes. The product had to keep both in step.</p>
+            <p className="cs-sub">STC delivered this project with the Ministry of Tourism. The platform serves hospitality in Saudi Arabia, starting with 3-star hotels and below. The inspector works in the field. The admin assigns, reviews and closes. The product had to keep both in step.</p>
           </header>
           <div data-reveal>
             <h3 className="stc-small-h">Pain points raised across the project teams, and what the MVP did with them</h3>
@@ -437,6 +437,7 @@ export default function StcInspectorCase({ onBack }: { onBack: () => void }) {
           <p>Follow a guided path, or explore on your own.</p>
         </header>
         <div data-reveal><Prototype target={target} /></div>
+        <p className="cs-note" data-reveal>These are design screens with sample content, so names, dates, ticket numbers and scores are placeholders, not real inspection data.</p>
       </section>
 
       <section id="outcome" className="cs-section cs-close">

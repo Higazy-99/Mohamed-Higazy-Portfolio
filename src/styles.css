@@ -57,8 +57,8 @@ p { text-wrap: pretty; }
 
 /* ---------- Nav ---------- */
 .nav-wrap { position: fixed; top: 18px; left: 0; right: 0; display: flex; justify-content: center; z-index: 50; pointer-events: none; }
-.nav-pill { pointer-events: auto; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: var(--btn-radius); background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow-sm); }
-.nav-pill a { padding: 8px 24px; border-radius: var(--btn-radius); font-size: var(--fs-sm); font-weight: 500; text-transform: capitalize; transition: background-color 200ms var(--ease), color 200ms var(--ease), translate 250ms var(--ease); }
+.nav-pill { pointer-events: auto; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow-sm); }
+.nav-pill a { padding: 8px 24px; border-radius: 999px; font-size: var(--fs-sm); font-weight: 500; text-transform: capitalize; transition: background-color 200ms var(--ease), color 200ms var(--ease), translate 250ms var(--ease); }
 .nav-pill a:hover, .nav-pill a[aria-current='true'] { background: var(--ink); color: var(--bg); }
 
 /* ---------- Hero ---------- */
@@ -666,8 +666,16 @@ body { background: transparent; }
 .fid-bench h3 { margin-top: 24px; font-family: var(--display); font-size: clamp(22px, 2vw, 30px); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
 .fid-lead { max-width: 60ch; margin-top: 12px; font-size: var(--fs-sm); line-height: 1.6; color: var(--ink); }
 .fid-bench h4 { margin-top: 32px; padding-bottom: 8px; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
-.fid-bench > li > ul li b { font-weight: 600; }
-.fid-bench > li > ul li { padding: 14px 0; border-top: 1px solid var(--line); font-size: var(--fs-sm); line-height: 1.55; }
+.fid-bench .fid-more ul li b { font-weight: 600; }
+.fid-bench .fid-more ul li { padding: 14px 0; border-top: 1px solid var(--line); font-size: var(--fs-sm); line-height: 1.55; }
+/* Key learnings and the source stay behind "See details" so the four cards keep a similar height. */
+.fid-more { margin-top: 24px; }
+.fid-more > summary { list-style: none; width: fit-content; }
+.fid-more > summary::-webkit-details-marker { display: none; }
+.fid-more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.fid-more .when-open, .fid-more[open] .when-closed { display: none; }
+.fid-more[open] .when-open { display: inline; }
+.fid-more h4 { margin-top: 24px; }
 
 /* Matrix */
 .fid-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
@@ -751,6 +759,8 @@ body { background: transparent; }
 .fid-journey-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); box-shadow: var(--shadow-sm); }
 .fid-journey { display: grid; grid-template-columns: 148px repeat(8, minmax(236px, 1fr)); min-width: 2040px; }
 .fid-row { display: contents; }
+.fid-journey-tools { justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.fid-journey-tools .fid-scroll-hint { margin: 0; }
 .fid-label { position: sticky; left: 0; z-index: 2; padding: 20px 16px 20px 24px; border-top: 1px solid var(--line); border-right: 1px solid var(--line); background: var(--surface); font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
 .fid-corner { border-top: 0; }
 .fid-curve { grid-column: 2 / -1; position: relative; height: 132px; border-top: 1px solid var(--line); }
@@ -925,10 +935,17 @@ html:has(dialog[open]) .cursor-dot, html:has(dialog[open]) .cursor-ring { displa
 .fid-dec-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 64px); }
 .fid-dec-cols p { font-size: var(--fs-sm); line-height: 1.6; }
 .fid-dec .fid-links { margin-top: 0; }
+/* Two decision cards per row; an odd last card spans the row and keeps Why and Trade-off side by side. */
+.fid-dec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fid-dec > li { display: flex; flex-direction: column; }
+.fid-dec > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.fid-dec > li:not(:last-child:nth-child(odd)) .fid-dec-cols { grid-template-columns: 1fr; }
+.fid-dec > li > .fid-dec-cols { flex: 1 0 auto; align-content: start; }
 
 @media (max-width: 900px) {
   .fid-ck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fid-dec-cols { grid-template-columns: 1fr; }
+  .fid-dec { grid-template-columns: 1fr; }
+  .fid-dec-cols, .fid-dec > li:last-child:nth-child(odd) .fid-dec-cols { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
   .fid-ck-grid { grid-template-columns: 1fr; }
@@ -1092,7 +1109,7 @@ html:has(dialog[open]) .cursor-dot, html:has(dialog[open]) .cursor-ring { displa
   .fid-bench h3 { margin-top: 14px; font-size: 20px; }
   .fid-lead { font-size: 15px; }
   .fid-bench h4 { margin-top: 20px; }
-  .fid-bench > li > ul li { padding: 10px 0; font-size: 14px; }
+  .fid-bench .fid-more ul li { padding: 10px 0; font-size: 14px; }
   .fid-guide { grid-template-columns: 1fr; gap: 16px; }
   .fid-guide > li { padding: 20px; border-radius: var(--card-radius); }
   .fid-guide span { font-size: 30px; }

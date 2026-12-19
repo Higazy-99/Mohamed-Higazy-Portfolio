@@ -5,16 +5,18 @@ import { ArrowLeft, ArrowUpRight, ClipboardList, Eye, FileCheck, Hand, Maximize2
 import { useEffect, useRef, useState } from 'react';
 import './wijha-mobile.css';
 
-/* UX concept: Wijha, a proof-of-concept dispatch engine (in progress).
+/* PoC: Wijha, a dispatch engine (PoC delivered).
    Copy is adapted from the original write-up; sector-specific wording is generalised. */
 
 const BASE = '/case/wijha';
 
 const meta = [
   { label: 'Project', value: 'Wijha – Dispatch Engine UX Design' },
+  { label: 'Year', value: '2026' },
   { label: 'Role', value: 'UX Designer' },
+  { label: 'Team', value: 'Solo' },
   { label: 'Sector', value: 'Service Ops' },
-  { label: 'Type', value: 'UX concept · In progress' },
+  { label: 'Status', value: 'PoC delivered' },
 ];
 
 const toc = [
@@ -83,7 +85,7 @@ const stages = [
   { title: 'Align with product', text: 'Aligned directly with the product team to understand the concept, scope, and intended role of Wijha before shaping the UX direction.' },
   { title: 'Explicit decision logic', text: 'Reviewed stakeholder questions and operational context to clarify the assignment problem and identify what the experience needed to make explicit.' },
   { title: 'AI-assisted exploration', text: 'Used AI-assisted tools to rapidly explore early structures, interaction directions, and alternative ways to represent the dispatch concept.' },
-  { title: 'Shape the initial concept', text: 'Synthesised the explored directions into a preliminary UX concept, expressed through four POC screens rather than a final production design.' },
+  { title: 'Shape the initial concept', text: 'Synthesised the explored directions into a preliminary concept, expressed through four PoC screens rather than a final production design.' },
 ];
 
 const decisions: { icon: LucideIcon; title: string; text: string }[] = [
@@ -139,7 +141,7 @@ const screens: Screen[] = [
     file: 'work-assignment',
     alt: 'Wijha work assignment: ranked eligible candidates, the top candidate profile and excluded candidates',
     points: [
-      { title: 'The top candidate gets a full profile card', text: 'The supervisor sees fit, workload and completion rate before assigning.' },
+      { title: 'The top candidate gets a full profile card', text: 'The supervisor sees fit, workload, seniority and location before assigning.' },
       { title: 'Ineligible rows stay visible, greyed', text: 'Excluded candidates stay on screen with the rule that removed them, so the supervisor can check the logic.' },
       { title: 'Completion rate sits next to workload', text: "Fit isn't just specialty match. It's demonstrated capacity." },
     ],
@@ -302,15 +304,15 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
     <article className="cs" aria-labelledby="cs-title">
       {/* ---- Hero ---- */}
       <header className="cs-hero">
-        <p className="eyebrow">UX concept · Dispatch Engine · B2B SaaS</p>
+        <p className="eyebrow">PoC · Dispatch Engine · B2B SaaS</p>
         <h1 id="cs-title">Wijha</h1>
         <p className="case-subtitle">Turning operational decisions into explainable assignments.</p>
-        <p className="cs-lead">Wijha is an AI-powered dispatch engine that determines who should handle each work item by evaluating eligibility, fit, cost, and balance, while keeping the final decision traceable and human-controlled.</p>
+        <p className="cs-lead">Wijha is an AI-powered dispatch engine that determines who should handle each work item. The AI ranks candidates on eligibility, fit, cost and balance, using the rules and weights that operations configure, while the final decision stays traceable and human-controlled.</p>
         <dl className="cs-meta">
           {meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
         <CaseCover project="wijha"/>
-        <nav className="cs-toc" aria-label="In this UX concept">
+        <nav className="cs-toc" aria-label="In this PoC">
           <a href="#walkthrough">Walkthrough</a>
           {toc.map(([id, label]) => <a key={id} href={`#${id}`} data-magnetic>{label}</a>)}
           <a href="#outcome">Outcome</a>
@@ -328,7 +330,8 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
             <p className="cs-sub">Once a work item enters the system, the difficult question is no longer what it is. It is who should handle it, and why them.</p>
           </header>
           <figure className="cs-map">
-            <SafeImg src={`${BASE}/map.webp`} alt="Map showing five operating regions: north, central, east, west and south" width={890} height={745} />
+            <SafeImg src={`${BASE}/map.webp`} alt="Illustrative map showing five operating regions: north, central, east, west and south" width={890} height={745} />
+            <figcaption className="cs-note">Illustrative map. The regions don't show the real coverage.</figcaption>
           </figure>
           </div>
           <dl className="cs-facts" data-reveal>
@@ -398,7 +401,7 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
         <div className="cs-band-inner">
           <span className="eyebrow" data-reveal>04 · What this concept demonstrates</span>
           <h2 id="cs-demo" data-reveal>One flow. Every decision explainable.</h2>
-          <p className="cs-band-sub" data-reveal>This UX concept demonstrates that a transparent, traceable assignment process can be designed end to end without disrupting the existing workflow.</p>
+          <p className="cs-band-sub" data-reveal>This PoC demonstrates that a transparent, traceable assignment process can be designed end to end without disrupting the existing workflow.</p>
           <ul className="cs-band-list">
             {demonstrates.map((item, index) => (
               <li key={item.title} data-reveal style={{ transitionDelay: `${index * 80}ms` }}>
@@ -432,7 +435,7 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
         <header className="section-head" data-reveal>
           <span className="eyebrow">06 · From concept to first UX direction</span>
           <h2 id="cs-process">How the product concept became <em>a first UX direction</em></h2>
-          <p>Before designing the screens, I worked through four stages: aligning with the product team, framing the problem from stakeholder input, exploring early directions with AI-assisted tools, and shaping the first UX concept.</p>
+          <p>Before designing the screens, I worked through four stages: aligning with the product team, framing the problem from stakeholder input, exploring early directions with AI-assisted tools, and shaping the first concept for the PoC.</p>
         </header>
         <ol className="cs-stages">
           {stages.map((item, index) => (
@@ -467,6 +470,7 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
           <p>The end-to-end flow, from the moment a work item arrives to the moment the result returns to the client system.</p>
         </header>
         <div className="cs-flow" data-reveal tabIndex={0} role="region" aria-label="User flow diagram, scrolls sideways"><FlowDiagram /></div>
+        <p className="cs-note" data-reveal>The flow shows two of the four dispatch modes, Auto-Assign and Recommend.</p>
         <ol className="cs-stack" data-reveal tabIndex={0} aria-label="How Wijha routes a work item, scrolls sideways">
           {stack.map((item, index) => (
             <li key={item.title} className={item.accent ? 'is-accent' : undefined}>
@@ -509,7 +513,7 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
       <section id="outcome" className="cs-section cs-close">
         <div className="cs-panel is-dark" data-reveal>
           <span className="eyebrow">My contribution</span>
-          <p>UX concept, screen specification, and interface design for the Wijha POC, translating a six-track decision engine into an operational flow where supervisors can review recommendations, override when needed, and leave a traceable decision.</p>
+          <p>UX flows, screen specification, and interface design for the Wijha PoC, translating a decision engine into an operational flow where supervisors can review recommendations, override when needed, and leave a traceable decision.</p>
         </div>
         <div className="cs-panel" data-reveal>
           <span className="eyebrow">What I'd take forward</span>
@@ -525,7 +529,7 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
           <button type="button" className="btn btn-solid" onClick={onBack} data-magnetic><ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" /> Back to portfolio</button>
           <a className="btn btn-line" href="#contact" data-magnetic>Let's talk <ArrowUpRight size={16} strokeWidth={1.6} aria-hidden="true" /></a>
         </div>
-        <p className="cs-disclaimer">A proof of concept, still in progress. Names and sector-specific details are generalised, and the persona is fictional.</p>
+        <p className="cs-disclaimer">A delivered PoC. Names and sector-specific details are generalised, and the persona is fictional.</p>
       </section>
     </article>
   );

@@ -261,7 +261,6 @@ const tasks = [
 const scale = [
   { level: 'High', text: 'Prevents the user from fulfilling one or more tasks.' },
   { level: 'Medium', text: 'Requires effort from the user and impacts performance.' },
-  { level: 'Low', text: 'May be perceptible to the user, but does not prevent execution or performance.' },
 ];
 
 const themes = [

@@ -156,7 +156,7 @@ export function FlowDiagram({ flow, label }: { flow: Flow; label: string }) {
             {n.kind === 'decision'
               ? <polygon points={`${n.x},${n.y - h / 2} ${n.x + w / 2},${n.y} ${n.x},${n.y + h / 2} ${n.x - w / 2},${n.y}`} />
               : <rect x={n.x - w / 2} y={n.y - h / 2} width={w} height={h} rx={n.kind === 'start' || n.kind === 'end' ? h / 2 : 12} />}
-            <text textAnchor="middle">{lines.map((ln, li) => <tspan key={li} x={n.x} y={y0 + li * lh}>{ln}</tspan>)}</text>
+            <text textAnchor="middle">{lines.map((ln, li) => <tspan key={li} x={n.x} y={y0 + li * lh}>{li < lines.length - 1 ? `${ln} ` : ln}</tspan>)}</text>
           </g>
         );
       })}

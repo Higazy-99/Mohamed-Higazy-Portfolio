@@ -320,7 +320,7 @@ export function FlowDiagram({ mode }: { mode: 'asis' | 'tobe' }) {
       <g key={key}>
         <rect className={cls} x={x} y={cy - FH / 2} width={FW} height={FH} rx={10} />
         <text className={`fd-t${s.changed ? ' is-changed' : ''}${s.redundant ? ' is-redundant' : ''}`} x={x + FW / 2} y={top} textAnchor="middle" dominantBaseline="central">
-          {lines.map((l, i) => <tspan key={i} x={x + FW / 2} dy={i === 0 ? 0 : 14}>{l}</tspan>)}
+          {lines.map((l, i) => <tspan key={i} x={x + FW / 2} dy={i === 0 ? 0 : 14}>{i < lines.length - 1 ? `${l} ` : l}</tspan>)}
         </text>
       </g>
     );
@@ -451,10 +451,13 @@ function Label({ lines, x, y, className }: { lines: string[]; x: number; y: numb
   const top = y - (lines.length - 1) * 7;
   return (
     <text className={className} x={x} textAnchor="middle" y={top} dominantBaseline="central">
-      {lines.map((l, i) => <tspan key={i} x={x} dy={i === 0 ? 0 : 14}>{l}</tspan>)}
+      {lines.map((l, i) => <tspan key={i} x={x} dy={i === 0 ? 0 : 14}>{i < lines.length - 1 ? `${l} ` : l}</tspan>)}
     </text>
   );
 }
+
+/* Wrapped labels keep a space at the end of each line but the last, so their text reads as words
+   ("Track my request", not "Track myrequest") when a screen reader or a copy reads it. */
 
 /* ---------- Information architecture ---------- */
 

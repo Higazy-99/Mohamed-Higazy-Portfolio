@@ -675,7 +675,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
         <div data-reveal>
           <p className="reading">{"I’m Mohamed, a UX Designer based in Giza. I’ve spent over three years designing Arabic and English services for government and enterprise teams in Saudi Arabia.".split(' ').map((word, i, words) =>
             <span key={i} style={{ animationRange: `entry 0% cover ${24 + 34 * i / words.length}%` }}>{word} </span>)}</p>
-          <p>At Tabby, I helped customers resolve payment issues across three countries. That experience shaped the questions I ask at TAM. Where does the next step become unclear? Who takes over when something goes wrong?</p>
+          <p>At Tabby, I helped customers resolve payment issues across three countries. That experience shaped the questions I asked at TAM. Where does the next step become unclear? Who takes over when something goes wrong?</p>
           <p>I use research, service blueprints and interactive prototypes to work through those questions with product and engineering teams.</p>
           <dl className="track-record" aria-label="Work in numbers">
             <div><dt>Proofs of concept designed</dt><dd>25+</dd></div>

@@ -35,10 +35,8 @@ const toc = [
   ['start', 'Starting point'],
   ['decisions', 'Decisions'],
   ['journey', 'Journey'],
-  ['features', 'Features'],
-  ['dashboard', 'Dashboard'],
+  ['features', 'Features and measures'],
   ['risks', 'Risks'],
-  ['metrics', 'Metrics'],
 ];
 
 const objectives = [
@@ -268,7 +266,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
         <p className="eyebrow">Experience design · Digital visitor experience · 2025</p>
         <h1 id="bf-title">Smart Book Fair</h1>
         <p className="case-subtitle">An end-to-end concept for the digital visitor experience.</p>
-        <p className="cs-lead">One end-to-end concept for the visitor, from the QR scan at the entrance to the exit survey, with crowd management and rewards built in.</p>
+        <p className="cs-lead">For the Literature, Publishing &amp; Translation Commission, I shaped how visitors move through the fair, from the QR scan at the entrance to the exit survey, and how organizers manage crowds and rewards from one dashboard.</p>
         <dl className="cs-meta">
           {meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
@@ -503,7 +501,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
       {/* 06 Key features: a different layout for each */}
       <section className="cs-section" id="features" aria-labelledby="bf-features">
         <header className="section-head" data-reveal>
-          <span className="eyebrow">06 · Key features</span>
+          <span className="eyebrow">06 · Features, dashboard and measures</span>
           <h2 id="bf-features">Five features, <em>each with a measure of success</em></h2>
         </header>
 
@@ -565,15 +563,11 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
             </li>
           ))}
         </ul>
-      </section>
 
-      {/* 07 Admin dashboard */}
-      <section className="cs-section" id="dashboard" aria-labelledby="bf-dashboard">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">07 · Admin dashboard</span>
-          <h2 id="bf-dashboard">The whole experience, <em>followed in real time</em></h2>
-          <p>Enabling the fair's management team to follow every detail of the digital experience in real time, and to make quick decisions based on real data that help improve organization and interaction.</p>
-        </header>
+        {/* Admin dashboard, part of chapter 06 */}
+        <div className="bf-part" id="dashboard">
+        <h3 className="bf-sub" id="bf-dashboard" data-reveal>The admin dashboard: the whole experience, followed in real time</h3>
+        <p className="bf-context" data-reveal>Enabling the fair's management team to follow every detail of the digital experience in real time, and to make quick decisions based on real data that help improve organization and interaction.</p>
         <figure className="bf-dash" data-reveal>
           <Zoomable src={`${BASE}/dashboard.webp`} alt="Admin dashboard: four summary figures with trend lines above a floor plan of the fair, with a heat map that marks the crowded areas in red and yellow" w={2000} h={1203} />
           <RtlTag/>
@@ -590,34 +584,12 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
           ))}
         </ol>
         <Value visitor="Not directly visible, but its effect on the visitor is large in terms of organization, speed of response and a smooth experience." organizer="One interface to monitor everything: visitor numbers, congestion points, the level of interaction, ratings and more, which lets the organizing team make quick decisions and improve performance in real time." />
-      </section>
+        </div>
 
-      {/* 08 Risks and open questions */}
-      <section className="cs-section" id="risks" aria-labelledby="bf-risks">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">08 · Risks and open questions</span>
-          <h2 id="bf-risks">Seven things that could go <em>wrong</em></h2>
-        </header>
-        <ol className="bf-next">
-          {risks.map((item, index) => (
-            <li key={item.title} data-reveal style={{ transitionDelay: `${(index % 3) * 80}ms` }}>
-              <span>{num(index)}</span>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* 09 Measuring success: proposed measures, no targets */}
-      <section className="cs-section" id="metrics" aria-labelledby="bf-metrics">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">09 · Measuring success</span>
-          <h2 id="bf-metrics">Four problems, <em>four sets of measures</em></h2>
-          <p>Proposed measures. No targets are set until a baseline is measured on site.</p>
-        </header>
+        {/* Measuring success, part of chapter 06: proposed measures, no targets */}
+        <div className="bf-part" id="metrics">
+        <h3 className="bf-sub" id="bf-metrics" data-reveal>Measuring success: four problems, four sets of measures</h3>
+        <p className="bf-context" data-reveal>Proposed measures. No targets are set until a baseline is measured on site.</p>
         <div className="bf-matrix-scroll bf-table-wrap" data-reveal>
           <table className="bf-table is-three">
             <caption className="sr-only">Each problem, the feature that answers it and the proposed measure</caption>
@@ -638,6 +610,26 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
           {phases.map((item, index) => (
             <li key={item.title} data-reveal style={{ transitionDelay: `${index * 80}ms` }}>
               <span>{index + 1}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        </div>
+      </section>
+
+      {/* 07 Risks and open questions */}
+      <section className="cs-section" id="risks" aria-labelledby="bf-risks">
+        <header className="section-head" data-reveal>
+          <span className="eyebrow">07 · Risks and open questions</span>
+          <h2 id="bf-risks">Seven things that could go <em>wrong</em></h2>
+        </header>
+        <ol className="bf-next">
+          {risks.map((item, index) => (
+            <li key={item.title} data-reveal style={{ transitionDelay: `${(index % 3) * 80}ms` }}>
+              <span>{num(index)}</span>
               <div>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>

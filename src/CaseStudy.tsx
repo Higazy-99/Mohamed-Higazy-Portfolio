@@ -66,7 +66,7 @@ const stats = [
 
 const demonstrates = [
   { title: 'Document the decision', text: 'Every assignment carries a reason. The concept shows how the interface can capture accountability without slowing down the supervisor.' },
-  { title: 'Make evaluation visible', text: 'Who was considered, who was excluded, and why, all visible in a single screen. No hidden logic.' },
+  { title: 'Make evaluation visible', text: 'Who was considered, who was excluded, and why, shown together on one screen.' },
   { title: 'Configure the rules', text: 'Eligibility criteria, ranking weights, and dispatch modes live in one screen that operations leads can tune without engineering.' },
   { title: 'Keep human control', text: 'The system recommends. The supervisor decides. The record captures both, so the interface supports trust, not blind automation.' },
 ];
@@ -93,7 +93,7 @@ const decisions: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Eye, title: 'Exclusions stay visible next to the shortlist', text: 'Deleting rejected candidates would delete the evidence for the decision, so they stay on-screen, greyed out, with the rule that excluded them.' },
   { icon: Percent, title: 'Ranking weights must visibly sum to 100%', text: 'Administrators should never wonder whether their changes still add up, so the total stays on screen while sliders move.' },
   { icon: SlidersHorizontal, title: 'Four dispatch modes, one dial', text: "Auto-Assign, Recommend, Offer and Batch Optimize are framed as one control: the human's role shrinks or grows, but it's never designed out." },
-  { icon: FileCheck, title: "A decision can't submit without a reason", text: 'The reason field is required, not optional, because eventually someone will read the record as one.' },
+  { icon: FileCheck, title: "A decision can't submit without a reason", text: 'The reason field is required, so every assignment keeps the reason behind it.' },
 ];
 
 const stack = [
@@ -120,7 +120,7 @@ const screens: Screen[] = [
     points: [
       { title: 'How work items are assigned', text: 'The ring chart compares automatic assignments with recommendations. The bars show how many work items each region handles.' },
       { title: 'Specialist availability', text: 'Supervisors can check specialization, city and current workload before assigning another work item.' },
-      { title: 'Outcomes sit next to volume', text: 'Showing recent decisions alongside active workload builds trust. Supervisors see the system working, not just claiming to.' },
+      { title: 'Outcomes sit next to volume', text: 'Recent decisions sit next to the active workload, so supervisors can check what the system decided, not only how much work it holds.' },
     ],
   },
   {
@@ -156,7 +156,7 @@ const screens: Screen[] = [
     points: [
       { title: 'Reason is required, not optional', text: "A decision can't be submitted without a stated reason attached to it." },
       { title: 'Alternatives stay one click away', text: 'Overriding the recommendation should never feel like leaving the flow.' },
-      { title: 'The summary reads like a record', text: 'Because eventually, someone will read it as one.' },
+      { title: 'The summary reads like a record', text: 'It sets out the chosen person, the alternatives and the reason, so the decision can be reviewed later.' },
     ],
   },
 ];

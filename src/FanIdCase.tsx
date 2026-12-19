@@ -227,7 +227,7 @@ const pocScreens: { id: string; title: string; src: string; w: number; h: number
   { id: 'poc-4', title: 'Seat selection', src: 'poc-4-seats.webp', w: 863, h: 2000, alt: 'Seat selection: a stadium map with colour-coded seats and Standard, Popular and Premium options with prices', note: 'A stadium map with a price on the chosen zone, three tiers with what each includes, and a timer to complete the booking.', links: ['Principle 03 · Show less, reveal on demand', '07 · Real-time information'] },
   { id: 'poc-5', title: 'Flights & hotels', src: 'poc-5-flights.webp', w: 924, h: 2000, alt: 'Book a flight form with round trip and one way options, airports, dates, passengers and a Find flights button', note: 'Travel is booked in the same app: one form for route, dates, passengers and cabin class, and one clear action.', links: ['Journey stage 01 · Pre-arrival'] },
   { id: 'poc-6', title: 'Profile and Fan-ID', src: 'poc-6-profile.webp', w: 752, h: 2000, alt: 'Profile screen with the fan digital ID card showing a photo, visa and passport numbers, a QR code and a barcode', note: 'The digital ID holds the photo, visa and passport numbers, a QR code and a barcode, next to wallet and orders.', links: ['03 · Verification and ID validation', 'Journey stage 06 · Fan-ID check at the stadium'] },
-  { id: 'poc-7', title: 'Fan-ID pass', src: 'poc-7-fan-id-pass.webp', w: 924, h: 2000, alt: 'The Fan-ID pass opened full screen over the profile, with the fan\'s name, a QR code, the Fan-ID number, a Super fan badge and a My Fan experience button.', note: 'Tapping the ID on the profile opens it full screen: the fan\'s name, a large QR code and the Fan-ID number, ready to scan at the gate. The fan tier sits below as a small badge, and My Fan experience leads to perks and rewards.', links: ['Criterion 03 · Verification and ID validation', 'Principle 02 · Ready at the gate in one tap', 'Stage 06 · Fan-ID check at the stadium', 'Stage 08 · Loyalty'] },
+  { id: 'poc-7', title: 'Fan-ID pass', src: 'poc-7-fan-id-pass.webp', w: 924, h: 1977, alt: 'The Fan-ID pass opened full screen over the profile, with the fan\'s name, a QR code, the Fan-ID number, a Super fan badge and a My Fan experience button.', note: 'Tapping the ID on the profile opens it full screen: the fan\'s name, a large QR code and the Fan-ID number, ready to scan at the gate. The fan tier sits below as a small badge, and My Fan experience leads to perks and rewards.', links: ['Criterion 03 · Verification and ID validation', 'Principle 02 · Ready at the gate in one tap', 'Stage 06 · Fan-ID check at the stadium', 'Stage 08 · Loyalty'] },
 ];
 
 function Curve() {
@@ -495,9 +495,12 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
               <span className="fid-year">{item.year}</span>
               <h3>{item.title}</h3>
               <p className="fid-lead">{item.about}</p>
-              <h4>Key learnings</h4>
-              <ul>{item.learnings.map((line) => <li key={line.label}><b>{line.label}.</b> {line.text}</li>)}</ul>
-              {item.source && <p className="fid-source">Source: <a href={item.source.href} target="_blank" rel="noopener noreferrer">{item.source.label}<span className="sr-only"> (opens in a new tab)</span></a></p>}
+              <details className="fid-more">
+                <summary className="btn btn-line"><span className="when-closed">See details</span><span className="when-open">Hide details</span><span className="sr-only"> for {item.title}</span></summary>
+                <h4>Key learnings</h4>
+                <ul>{item.learnings.map((line) => <li key={line.label}><b>{line.label}.</b> {line.text}</li>)}</ul>
+                {item.source && <p className="fid-source">Source: <a href={item.source.href} target="_blank" rel="noopener noreferrer">{item.source.label}<span className="sr-only"> (opens in a new tab)</span></a></p>}
+              </details>
             </li>
           ))}
         </ul>

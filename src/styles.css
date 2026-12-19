@@ -521,7 +521,6 @@ body { background: transparent; }
 /* Map */
 .cs-map { margin: clamp(32px, 4vw, 56px) 0 0; padding: clamp(16px, 2vw, 32px); border: 1px solid var(--line); border-radius: var(--card-radius); background: #fff; box-shadow: var(--shadow-sm); }
 .cs-map img { width: 100%; height: auto; }
-.cs-note { margin: 12px 0 0; font-size: var(--fs-xs); color: var(--muted); }
 
 /* Requirements */
 .cs-two.is-sticky > header { position: sticky; top: 112px; }
@@ -667,8 +666,16 @@ body { background: transparent; }
 .fid-bench h3 { margin-top: 24px; font-family: var(--display); font-size: clamp(22px, 2vw, 30px); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
 .fid-lead { max-width: 60ch; margin-top: 12px; font-size: var(--fs-sm); line-height: 1.6; color: var(--ink); }
 .fid-bench h4 { margin-top: 32px; padding-bottom: 8px; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
-.fid-bench > li > ul li b { font-weight: 600; }
-.fid-bench > li > ul li { padding: 14px 0; border-top: 1px solid var(--line); font-size: var(--fs-sm); line-height: 1.55; }
+.fid-bench .fid-more ul li b { font-weight: 600; }
+.fid-bench .fid-more ul li { padding: 14px 0; border-top: 1px solid var(--line); font-size: var(--fs-sm); line-height: 1.55; }
+/* Key learnings and the source stay behind "See details" so the four cards keep a similar height. */
+.fid-more { margin-top: 24px; }
+.fid-more > summary { list-style: none; width: fit-content; }
+.fid-more > summary::-webkit-details-marker { display: none; }
+.fid-more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.fid-more .when-open, .fid-more[open] .when-closed { display: none; }
+.fid-more[open] .when-open { display: inline; }
+.fid-more h4 { margin-top: 24px; }
 
 /* Matrix */
 .fid-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
@@ -1093,7 +1100,7 @@ html:has(dialog[open]) .cursor-dot, html:has(dialog[open]) .cursor-ring { displa
   .fid-bench h3 { margin-top: 14px; font-size: 20px; }
   .fid-lead { font-size: 15px; }
   .fid-bench h4 { margin-top: 20px; }
-  .fid-bench > li > ul li { padding: 10px 0; font-size: 14px; }
+  .fid-bench .fid-more ul li { padding: 10px 0; font-size: 14px; }
   .fid-guide { grid-template-columns: 1fr; gap: 16px; }
   .fid-guide > li { padding: 20px; border-radius: var(--card-radius); }
   .fid-guide span { font-size: 30px; }

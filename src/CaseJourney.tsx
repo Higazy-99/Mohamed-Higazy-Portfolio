@@ -10,10 +10,10 @@ const tours = {
     ['a-dashboard', 'Review activity', 'The admin monitors inspections from the desktop dashboard.'],
   ],
   'fan-id': [
-    ['poc-1-home', 'Plan a match day', 'The concept brings tournament services together before the fan reaches the stadium.'],
-    ['poc-2-booking', 'Book a match', 'Fans can move from the schedule to a ticket booking.'],
-    ['poc-4-seats', 'Pick a seat', 'A stadium map gives fans a spatial reference when choosing seats.'],
-    ['poc-7-fan-id-pass', 'Show the pass', 'The digital Fan-ID is the last step at the gate.'],
+    ['phone-home', 'Plan a match day', 'The concept brings tournament services together before the fan reaches the stadium.'],
+    ['phone-booking', 'Book a match', 'Fans can move from the schedule to a ticket booking.'],
+    ['phone-seats', 'Pick a seat', 'A stadium map gives fans a spatial reference when choosing seats.'],
+    ['phone-pass', 'Show the pass', 'The digital Fan-ID is the last step at the gate.'],
   ],
   'film-saudi': [
     ['hero', 'Find a starting point', 'The audit starts on the archived homepage. The header and hero compete for attention.'],

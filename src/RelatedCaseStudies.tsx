@@ -52,7 +52,7 @@ export default function RelatedCaseStudies({ currentPath, onNavigate }: RelatedC
                 onClick={(event) => openCase(event, project.url)}
                 aria-label={`View case study: ${project.title}`}
               >
-                <span className="related-project-image" style={{ '--related-tint': project.color } as CSSProperties}>
+                <span className="related-project-image" data-project={project.url.split('/').pop()} style={{ '--related-tint': project.color } as CSSProperties}>
                   <CoverArt src={project.cover}/>
                   <span className="cover-hint">{project.description}</span>
                 </span>

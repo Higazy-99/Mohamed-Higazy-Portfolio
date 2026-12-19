@@ -189,11 +189,11 @@ html:has(.screen-detail[open]) { overflow: hidden; }
   .next-cover .wijha-art, .cs-cover > .wijha-art { position:relative; width:100%; height:auto; }
   .next-cover .wijha-art { margin-bottom:22px; }
 }
-.chapter-picker { position:relative; display:flex; align-items:center; gap:8px; padding:10px 13px; background:#292b2c; color:#d6ff3c; font:500 14px/1.25 'DM Sans',sans-serif; border-radius:var(--btn-radius); min-width:0; }
+.chapter-picker { position:relative; display:flex; align-items:center; gap:8px; padding:10px 13px; background:#292b2c; color:#d6ff3c; font:500 14px/1.25 'DM Sans',sans-serif; border-radius:999px; min-width:0; }
 .chapter-picker > span { white-space:nowrap; text-overflow:ellipsis; overflow:hidden; max-width:min(30vw,19ch); }
 .chapter-picker svg { flex-shrink:0; }
 .nav-pill .chapter-picker select { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; max-width:none; }
-.chapter-picker:focus-within { outline:2px solid #d6ff3c; }
+.chapter-picker:focus-within { outline:2px solid #d6ff3c; outline-offset:2px; }
 .voice-head { justify-content:space-between; }
 .voice-head span { color:var(--accent); font:90px/.86 Georgia,serif; height:42px; }
 .quotes { padding-block:12px; }
@@ -234,4 +234,13 @@ html:has(.screen-detail[open]) { overflow: hidden; }
 @keyframes loading-draw { to {stroke-dashoffset:0} }
 @keyframes loading-node { from {opacity:0} to {opacity:1} }
 @media(max-width:760px) { .quotes figure { padding-left:0; } .loading-vector { width:150px; } }
+/* Phones and portrait tablets: the four recommendations stack, each clamped to five lines with Read more, instead of a carousel. */
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  .quotes { display:grid; gap:16px; overflow:visible; scroll-snap-type:none; cursor:auto; user-select:auto; }
+  .quotes figure, .quotes figure:last-child { flex:none; margin-right:0; }
+  .quotes figure[data-current=false] { transform:none; opacity:1; }
+  .studio #testimonials .pager, .studio #testimonials .recommendations-progress { display:none; }
+  .studio blockquote.is-clamped { -webkit-line-clamp:5; line-clamp:5; }
+  .studio #testimonials .testi-more { min-height:44px; }
+}
 .voice-head { display:flex; align-items:center; gap:16px; }

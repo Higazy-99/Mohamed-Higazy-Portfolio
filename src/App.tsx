@@ -307,10 +307,10 @@ function ScrollProgress() {
 }
 
 /* ---------- Small components ---------- */
-function TestiQuote({ text }: { text: string }) {
+function TestiQuote({ text, limit = 400 }: { text: string; limit?: number }) {
   const [open, setOpen] = useState(false);
   const quoteId = useId();
-  const long = text.length > 400;
+  const long = text.length > limit;
   return (
     <>
       <blockquote id={quoteId} className={long && !open ? 'is-clamped' : undefined}><p>{text}</p></blockquote>
@@ -323,8 +323,23 @@ function TestiQuote({ text }: { text: string }) {
   );
 }
 
+/* Phones (and portrait tablets) stack the four recommendations instead of sliding them, matching the layout query in studio.css. */
+const STACKED_TESTIMONIALS = '(max-width: 760px), (max-width: 1024px) and (orientation: portrait)';
+function useStackedTestimonials() {
+  const [stacked, setStacked] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia(STACKED_TESTIMONIALS);
+    const sync = () => setStacked(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
+  return stacked;
+}
+
 function Testimonials() {
   const [active, setActive] = useState(0);
+  const stacked = useStackedTestimonials();
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef<number | null>(null);
   const move = (direction: number) => {
@@ -341,23 +356,25 @@ function Testimonials() {
           <button aria-label="Next testimonial" onClick={() => move(1)}><ArrowRight/></button>
         </div>
         <p className="recommendations-context">A few words from the people I’ve designed, built and taught alongside.</p>
-        <div className="recommendations-progress" aria-label={`Recommendation ${active+1} of ${testimonials.length}`}>
-          <span>0{active+1}</span><i><b style={{width: (active+1)*100/testimonials.length+'%'}}/></i><span>0{testimonials.length}</span>
+        <div className="recommendations-progress" role="status" aria-live="polite" aria-atomic="true">
+          <span className="sr-only">Recommendation {active+1} of {testimonials.length}</span>
+          <span aria-hidden="true">0{active+1}</span><i aria-hidden="true"><b style={{width: (active+1)*100/testimonials.length+'%'}}/></i><span aria-hidden="true">0{testimonials.length}</span>
         </div>
         <a href={LINKEDIN}>View on LinkedIn <ArrowUpRight size={16}/></a>
       </div>
-      <div className="quotes" onKeyDown={e => {
-          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      <div className="quotes" data-stacked={stacked || undefined} onKeyDown={e => {
+          if (!stacked && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
             e.preventDefault();
             move(e.key === 'ArrowLeft' ? -1 : 1);
           }
-        }} ref={track} tabIndex={0} aria-label="Professional recommendations" role="group"
+        }} ref={track} tabIndex={stacked ? undefined : 0} aria-label="Professional recommendations" role="group" aria-roledescription={stacked ? undefined : 'carousel'}
         onScroll={e => {
           const rail = e.currentTarget;
+          if (stacked) return;
           setActive(Math.round(rail.scrollLeft / (rail.children[1] as HTMLElement).offsetLeft));
         }}
         onPointerDown={e => {
-          if (e.pointerType !== 'mouse' || e.button || (e.target as HTMLElement).closest('button')) return;
+          if (stacked || e.pointerType !== 'mouse' || e.button || (e.target as HTMLElement).closest('button')) return;
           drag.current = e.clientX;
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
@@ -366,9 +383,9 @@ function Testimonials() {
           drag.current = null;
         }}
         onPointerCancel={() => drag.current = null}>
-        {testimonials.map((item,i) => <figure key={item.name} data-current={active===i} inert={active!==i}>
+        {testimonials.map((item,i) => <figure key={item.name} data-current={stacked || active===i} inert={!stacked && active!==i} aria-roledescription={stacked ? undefined : 'slide'} aria-label={stacked ? undefined : `${i+1} of ${testimonials.length}`}>
           <div className="voice-head"><span aria-hidden="true">“</span><small>0{i+1} / 0{testimonials.length}</small></div>
-          <TestiQuote text={item.quote}/>
+          <TestiQuote text={item.quote} limit={stacked ? 220 : 400}/>
           <figcaption><strong>{item.name}</strong>{item.role}<p className="recommendation-relation">{item.relation}</p></figcaption>
         </figure>)}
       </div>

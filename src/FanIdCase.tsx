@@ -1,5 +1,6 @@
 import CaseCover from './CaseCover';
 import { SeeAll } from './SeeAll';
+import { CaseSummary } from './MobileCase';
 import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -19,6 +20,12 @@ const meta = [
   { label: 'Team', value: 'With a Product Designer (UI)' },
   { label: 'Tools', value: 'Figma, FigJam, Miro' },
   { label: 'Status', value: 'Proof of concept delivered' },
+];
+
+const summary = [
+  { label: 'The problem', text: "Fans cross airports, hotels, fan zones, metro lines and stadium gates, and one Fan-ID had to work at every one of them." },
+  { label: 'What I did', text: "Benchmarking, the eight-stage fan journey and the UX principles. A Product Designer created the UI." },
+  { label: 'Outcome', text: "Proof of concept delivered, not yet tested with users." },
 ];
 
 const stats = [
@@ -455,6 +462,7 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
         <h1 id="fid-title">Fan-ID</h1>
         <p className="case-subtitle">The UX foundation for a tournament-wide digital identity.</p>
         <p className="cs-lead">One Fan-ID for the AFC Under-23 Asian Cup 2026 and the AFC Asian Cup 2027. I worked on the UX side: benchmarking, the fan journey and UX principles, and followed the design process through to the proof of concept.</p>
+        <CaseSummary items={summary}/>
         <dl className="cs-meta">
           {meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>

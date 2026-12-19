@@ -1,5 +1,6 @@
 import CaseCover from './CaseCover';
 import { SeeAll } from './SeeAll';
+import { CaseSummary } from './MobileCase';
 import CaseJourney from './CaseJourney';
 import { ArrowDown, ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
@@ -19,6 +20,12 @@ const meta = [
   { label: 'Scope', value: 'User stories, flows, design follow-through' },
   { label: 'Platforms', value: 'Inspector app, admin hub' },
   { label: 'Status', value: 'Launched' },
+];
+
+const summary = [
+  { label: 'The problem', text: "Keeping the field inspector and the admin in step on one ticket, from assignment to the final report." },
+  { label: 'What I did', text: "44 user stories, the inspector and admin flows, and design follow-through with the Product Designer and developers until delivery." },
+  { label: 'Outcome', text: "The inspection app went live. Post-launch data stays with the client." },
 ];
 
 const stats = [
@@ -328,6 +335,7 @@ export default function StcInspectorCase({ onBack }: { onBack: () => void }) {
         <h1 id="stc-title">STC Inspector</h1>
         <p className="case-subtitle">One workflow for the inspector on site and the admin behind the desk.</p>
         <p className="cs-lead">I wrote 44 user stories and mapped the inspector and admin flows. I worked with a product designer and developers through handoff. The app went live.</p>
+        <CaseSummary items={summary}/>
         <dl className="cs-meta">
           {meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>

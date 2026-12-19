@@ -1,6 +1,7 @@
 import { RtlTag } from './RtlTag';
 import { SeeAll } from './SeeAll';
 import CaseCover from './CaseCover';
+import { CaseSummary } from './MobileCase';
 import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowUpRight, BarChart3, Bell, CalendarCheck, Check, CircleCheck, ClipboardList, Compass, DoorOpen, Gift, HeartHandshake, LayoutDashboard, Lightbulb, MapPin, MessageSquareText, Minus, Navigation, PenLine, QrCode, Search, Smartphone, Sparkles, Star, Target, Ticket, Trophy, UserCheck, Users, X, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
@@ -20,6 +21,12 @@ const meta = [
   { label: 'Team', value: 'With a Product Designer (UI)' },
   { label: 'Scope', value: 'Experience strategy, visitor journey, features and admin dashboard' },
   { label: 'Status', value: 'Concept delivered' },
+];
+
+const summary = [
+  { label: 'The problem', text: "Visitors needed one experience from the QR scan at the entrance to the exit survey, with crowd management built in." },
+  { label: 'What I did', text: "The experience strategy, the four-stage visitor journey, the feature set and the dashboard modules. A Product Designer created the UI." },
+  { label: 'Outcome', text: "Concept delivered to the Commission in May 2025, not yet tested with visitors." },
 ];
 
 const stats = [
@@ -267,6 +274,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
         <h1 id="bf-title">Smart Book Fair</h1>
         <p className="case-subtitle">An end-to-end concept for the digital visitor experience.</p>
         <p className="cs-lead">For the Literature, Publishing &amp; Translation Commission, I shaped how visitors move through the fair, from the QR scan at the entrance to the exit survey, and how organizers manage crowds and rewards from one dashboard.</p>
+        <CaseSummary items={summary}/>
         <dl className="cs-meta">
           {meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>

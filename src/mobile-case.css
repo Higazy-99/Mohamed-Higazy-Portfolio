@@ -1,0 +1,28 @@
+/* Mobile-first case study patterns. Desktop is untouched: every visible change sits under 760px. */
+
+/* 1 · Summary card */
+.m-summary { display: none; }
+@media (max-width: 760px) {
+  #main .cs-hero .m-summary {
+    display: grid; gap: 0; margin: 24px 0 0; padding: 4px 20px;
+    border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface);
+  }
+  #main .m-summary > div { padding: 16px 0; }
+  #main .m-summary > div + div { border-top: 1px solid var(--line); }
+  #main .m-summary dt { margin: 0 0 6px; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  #main .m-summary dd { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.5; }
+}
+
+/* 3 · Accordion rows. The wrapper adds no box, so the desktop layout of each card is unchanged. */
+.fold-body { display: contents; }
+.fold-body[hidden] { display: none; }
+.fold-h { margin: 0; }
+.fold-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 44px; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer;
+}
+.fold-btn svg { flex: none; color: var(--accent); transition: rotate 200ms var(--ease, ease); }
+.fold-btn[aria-expanded='true'] svg { rotate: 180deg; }
+.fold-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .fold-btn svg { transition: none; } }

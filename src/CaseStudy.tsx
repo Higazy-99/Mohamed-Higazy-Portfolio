@@ -1,5 +1,6 @@
 import { RtlTag } from './RtlTag';
 import CaseCover from './CaseCover';
+import { CaseSummary } from './MobileCase';
 import WijhaWindow, { type ScreenName } from './WijhaWindow';
 import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowUpRight, ClipboardList, Eye, FileCheck, Hand, Maximize2, Percent, RefreshCw, ShieldCheck, SlidersHorizontal, ToggleRight, UserX, X, type LucideIcon } from 'lucide-react';
@@ -18,6 +19,12 @@ const meta = [
   { label: 'Team', value: 'Solo' },
   { label: 'Sector', value: 'Service Ops' },
   { label: 'Status', value: 'PoC delivered' },
+];
+
+const summary = [
+  { label: 'The problem', text: "Deciding who should handle each work item once it enters the system, and why them." },
+  { label: 'What I did', text: "UX flows, screen specification and interface design, working solo." },
+  { label: 'Outcome', text: "PoC delivered. Not yet validated with real operational scenarios." },
 ];
 
 const toc = [
@@ -309,6 +316,7 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
         <h1 id="cs-title">Wijha</h1>
         <p className="case-subtitle">Turning operational decisions into explainable assignments.</p>
         <p className="cs-lead">Wijha is an AI-powered dispatch engine that determines who should handle each work item. The AI ranks candidates on eligibility, fit, cost and balance, using the rules and weights that operations configure, while the final decision stays traceable and human-controlled.</p>
+        <CaseSummary items={summary}/>
         <dl className="cs-meta">
           {meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>

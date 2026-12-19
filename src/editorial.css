@@ -210,7 +210,7 @@ html:has(.screen-detail[open]) { overflow: hidden; }
 .opening.finished { clip-path:inset(0 0 100%); }
 .opening > span { position:absolute; top:5vw; right:6vw; font:500 clamp(32px,7vw,125px)/1 'DM Sans',sans-serif; font-variant-numeric:tabular-nums; }
 .opening strong { position:absolute; left:6vw; bottom:6vw; height:1em; overflow:hidden; font:800 min(12.8vw,25svh)/1 var(--headline); text-transform:uppercase; }
-.opening i { display:block; font-style:normal; animation:roll-words 3.2s both; }
+.opening i { display:block; font-style:normal; animation:roll-words 1.6s both; }
 @keyframes roll-words { 0%,21% { transform:none; } 36%,55% {transform:translateY(-100%)} 72%,100% {transform:translateY(-200%)} }
 @media(prefers-reduced-motion:reduce) { .opening {display:none} .quotes figure,.partners img,.partners li::before { transition:none; } }
 

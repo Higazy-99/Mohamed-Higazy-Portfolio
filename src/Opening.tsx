@@ -9,12 +9,12 @@ export default function Opening() {
     let frame = 0;
     const tick = (now: number) => {
       const elapsed = Math.max(0, now - start);
-      if (elapsed > 3650) {
+      if (elapsed > 2000) {
         setProgress(null);
         try { sessionStorage.setItem('mh-opened', '1'); } catch { /* Optional */ }
         return;
       }
-      setProgress(Math.min(100, Math.floor(elapsed / 32)));
+      setProgress(Math.min(100, Math.floor(elapsed / 16)));
       frame = requestAnimationFrame(tick);
     };
     setProgress(0);

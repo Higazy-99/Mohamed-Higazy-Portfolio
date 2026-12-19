@@ -1,4 +1,4 @@
-import { Signal, Lettering } from './Signal';
+import { Lettering } from './Signal';
 import Opening from './Opening';
 import CoverArt from './CoverArt';
 import ScrollThread from './ScrollThread';
@@ -789,7 +789,6 @@ function App({ initialPath }: { initialPath?: string } = {}) {
 
   return (
     <>
-      <Signal/>
       <a className="skip-link" href="#main">Skip to content</a>
       {isCase && <>
         {pointerEffects && <Cursor />}

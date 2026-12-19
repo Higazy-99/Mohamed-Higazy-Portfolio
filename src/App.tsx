@@ -690,7 +690,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
           </div>
           <div className="pitch">
             <h2>Making complex<br/>services simple.</h2>
-            <p>I design government and enterprise services in Saudi Arabia, in Arabic and English, from research to clickable prototype.</p>
+            <p>Many users. Strict rules. Long journeys. I&nbsp;turn complex government and enterprise services into one clear experience.</p>
             <a href="#work">View selected work <ArrowDownRight size={19}/></a>
           </div>
         </div>

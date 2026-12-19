@@ -271,4 +271,5 @@
 /* "Arabic RTL screen" label on Arabic screenshots */
 .rtl-tag { display: inline-flex; align-items: center; width: fit-content; margin-top: 10px; padding: 3px 10px; border: 1px solid var(--line); border-radius: var(--btn-radius); font-size: 12px; font-weight: 600; letter-spacing: .02em; line-height: 1.5; color: var(--ink); }
 .cs-screen-text .rtl-tag { margin: 14px 0 0; }
-.bf-device .rtl-tag, .bf-dash .rtl-tag { display: flex; margin-inline: auto; }
+.bf-device { position: relative; }
+.bf-device .rtl-tag { position: absolute; top: 18px; left: 50%; z-index: 1; margin: 0; translate: -50% 0; white-space: nowrap; border-color: #ffffff40; background: rgb(11 12 13 / 0.85); color: #f6f7f2; font-size: 11px; pointer-events: none; }

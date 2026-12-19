@@ -13,13 +13,13 @@
 }
 .bf h4 { font-weight: 600; }
 .bf-sub { margin: clamp(40px, 5vw, 72px) 0 20px; font-family: var(--display); font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; }
-.bf-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: color-mix(in oklab, var(--accent) 10%, var(--surface)); color: var(--accent); }
+.bf-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--card-radius); background: color-mix(in oklab, var(--accent) 10%, var(--surface)); color: var(--accent); }
 .bf-ico.is-dark { background: color-mix(in oklab, var(--bg) 12%, transparent); color: var(--m-accent); }
 
 /* 01 overview */
 .bf-overview-text { font-family: var(--display); font-size: clamp(20px, 1.9vw, 28px); font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; }
 .bf-objectives { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.bf-objectives > li { position: relative; padding: clamp(20px, 2vw, 28px); border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-sm); transition: translate 400ms var(--ease), box-shadow 400ms var(--ease); }
+.bf-objectives > li { position: relative; padding: clamp(20px, 2vw, 28px); border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); box-shadow: var(--shadow-sm); transition: translate 400ms var(--ease), box-shadow 400ms var(--ease); }
 .bf-objectives > li:hover { translate: 0 -4px; box-shadow: var(--shadow-lg); }
 .bf-objectives b { position: absolute; top: clamp(20px, 2vw, 28px); right: clamp(20px, 2vw, 28px); font-family: var(--display); font-size: 16px; font-weight: 600; color: color-mix(in oklab, var(--ink) 62%, transparent); }
 .bf-objectives h4, .bf-objectives h3 { margin-top: 20px; font-family: var(--display); font-size: clamp(19px, 1.6vw, 23px); line-height: 1.15; letter-spacing: -0.03em; }
@@ -45,7 +45,7 @@
 
 /* 03 competitive analysis matrix */
 .bf-scroll-hint { display: none; margin-bottom: 10px; font-size: var(--fs-xs); color: var(--muted); }
-.bf-matrix-scroll { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.bf-matrix-scroll { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); box-shadow: var(--shadow-sm); }
 .bf-matrix-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .bf-matrix { width: 100%; min-width: 860px; border-collapse: collapse; text-align: center; font-size: var(--fs-sm); }
 .bf-matrix thead th { padding: 16px 12px; background: var(--accent); font-size: var(--fs-xs); font-weight: 600; line-height: 1.3; color: #fff; }
@@ -53,7 +53,7 @@
 .bf-matrix tbody tr { border-top: 1px solid var(--line); }
 .bf-matrix tbody th { width: 22%; padding-block: 16px; font-weight: 400; }
 .bf-matrix tbody th b { display: block; font-family: var(--display); font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
-.bf-matrix tbody th small { display: inline-block; margin-top: 4px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--muted); }
+.bf-matrix tbody th small { display: inline-block; margin-top: 4px; padding: 2px 10px; border: 1px solid var(--line); border-radius: var(--btn-radius); font-size: 12px; color: var(--muted); }
 .bf-matrix td { padding: 16px 8px; }
 .bf-m { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; }
 .bf-m svg { box-sizing: content-box; padding: 5px; border-radius: 50%; }
@@ -66,10 +66,10 @@
 .bf-matrix tr.is-ours { background: color-mix(in oklab, var(--accent) 9%, var(--surface)); }
 .bf-matrix tr.is-ours th b { color: var(--accent); }
 .bf-matrix tr.is-ours th small { border-color: var(--accent); background: var(--accent); color: #fff; }
-.bf-insight { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; margin-top: 16px; padding: 18px 22px; border-left: 4px solid var(--accent); border-radius: 0 16px 16px 0; background: color-mix(in oklab, var(--accent) 7%, var(--surface)); font-size: var(--fs-sm); line-height: 1.6; }
+.bf-insight { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; margin-top: 16px; padding: 18px 22px; border-left: 4px solid var(--accent); border-radius: 0 var(--card-radius) var(--card-radius) 0; background: color-mix(in oklab, var(--accent) 7%, var(--surface)); font-size: var(--fs-sm); line-height: 1.6; }
 .bf-insight svg { margin-top: 3px; color: var(--accent); }
 .bf-research { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.bf-research li { display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.bf-research li { display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); box-shadow: var(--shadow-sm); }
 .bf-research li > span { font-family: var(--display); font-size: 16px; font-weight: 600; color: var(--accent); }
 .bf-research p { margin-top: 8px; font-size: var(--fs-sm); line-height: 1.55; }
 .bf-research a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-top: auto; padding-top: 10px; font-size: var(--fs-xs); font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
@@ -85,7 +85,7 @@
 .bf-table.is-three tbody td:nth-child(2) { width: 30%; }
 
 /* 04 journey map: a grid, one column per stage and one row per layer (like the Fan-ID journey) */
-.bf-jm-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.bf-jm-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); box-shadow: var(--shadow-sm); }
 .bf-jm { display: grid; grid-template-columns: 148px repeat(4, minmax(210px, 1fr)); min-width: 1000px; }
 .bf-jm-row { display: contents; }
 .bf-jm-label { position: sticky; left: 0; z-index: 2; padding: 20px 16px 20px 24px; border-top: 1px solid var(--line); border-right: 1px solid var(--line); background: var(--surface); font-size: var(--fs-xs); font-weight: 600; color: var(--accent); }
@@ -104,7 +104,7 @@
 .bf-jm-cell ul:not(.bf-jm-tags) li, .bf-jm-cards dd li { position: relative; padding: 3px 0 3px 16px; }
 .bf-jm-cell ul:not(.bf-jm-tags) li::before, .bf-jm-cards dd li::before { content: ''; position: absolute; left: 0; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
 .bf-jm-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.bf-jm-tags li { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: var(--fs-xs); }
+.bf-jm-tags li { padding: 4px 12px; border: 1px solid var(--line); border-radius: var(--btn-radius); font-size: var(--fs-xs); }
 .bf-jm-cell.is-points { background: color-mix(in oklab, var(--bf-amber) 7%, var(--surface)); }
 .bf-jm-cell.is-org { background: color-mix(in oklab, var(--accent) 7%, var(--surface)); font-weight: 500; }
 .bf-jm-cards { display: none; }
@@ -121,7 +121,7 @@
 .bf-vr ul li, .bf-crowd-lists li, .bf-modules ul li, .bf-next ul li { position: relative; padding-left: 16px; font-size: var(--fs-sm); line-height: 1.6; }
 .bf-vr ul li::before, .bf-crowd-lists li::before, .bf-modules ul li::before, .bf-next ul li::before { content: ''; position: absolute; left: 0; top: 0.66em; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.5; }
 .bf-value { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; }
-.bf-value > div { padding: 18px 22px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 16px; background: var(--surface); }
+.bf-value > div { padding: 18px 22px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--card-radius); background: var(--surface); }
 .bf-value > div + div { border-left-color: var(--bf-coral); }
 .bf-value dt { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: var(--fs-xs); font-weight: 600; color: var(--accent); }
 .bf-value > div + div dt { color: var(--bf-coral); }
@@ -146,7 +146,7 @@
 .bf-device.is-hero { max-width: 264px; }
 
 /* VR: full-width teal panel, the phone stands out of it */
-.bf-vr { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(24px, 4vw, 72px); align-items: center; padding: clamp(24px, 4vw, 64px); border-radius: 28px; background: var(--accent); color: #fff; }
+.bf-vr { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(24px, 4vw, 72px); align-items: center; padding: clamp(24px, 4vw, 64px); border-radius: var(--card-radius); background: var(--accent); color: #fff; }
 .bf-vr .bf-fhead > span { color: var(--m-accent); }
 .bf-vr .bf-fhead p { color: rgb(255 255 255 / 0.78); }
 .bf-vr-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; margin-top: 28px; padding-top: 24px; border-top: 1px solid rgb(255 255 255 / 0.24); }
@@ -154,7 +154,7 @@
 .bf-vr-pair p { font-size: var(--fs-sm); line-height: 1.6; }
 .bf-vr-pair ul { display: grid; gap: 6px; margin-top: 8px; }
 .bf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-.bf-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 8px; border: 1px solid rgb(255 255 255 / 0.3); border-radius: 999px; font-size: var(--fs-sm); }
+.bf-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 8px; border: 1px solid rgb(255 255 255 / 0.3); border-radius: var(--btn-radius); font-size: var(--fs-sm); }
 .bf-chips b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #fff; font-size: 12px; color: var(--accent); }
 /* the phone stays inside the panel: it used to stick out over the section heading */
 .bf-vr > .bf-device { justify-self: center; margin-block: 0; }
@@ -164,10 +164,10 @@
 /* gamification: cards in a grid next to the home screen */
 .bf-game { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); gap: clamp(24px, 4vw, 72px); align-items: start; }
 .bf-game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
-.bf-game-grid li { padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.bf-game-grid li { padding: 20px; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); box-shadow: var(--shadow-sm); }
 .bf-game-grid h4 { margin-top: 14px; font-family: var(--display); font-size: 20px; letter-spacing: -0.02em; }
 .bf-game-grid p { margin-top: 6px; font-size: var(--fs-sm); line-height: 1.55; color: var(--muted); }
-.bf-note { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; margin-top: 12px; padding: 16px 20px; border-radius: 16px; background: color-mix(in oklab, var(--accent) 7%, var(--surface)); font-size: var(--fs-sm); line-height: 1.55; }
+.bf-note { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; margin-top: 12px; padding: 16px 20px; border-radius: var(--card-radius); background: color-mix(in oklab, var(--accent) 7%, var(--surface)); font-size: var(--fs-sm); line-height: 1.55; }
 .bf-note svg { margin-top: 4px; color: var(--accent); }
 .bf-game .bf-device { justify-self: center; }
 
@@ -177,7 +177,7 @@
 
 /* features 3 to 5: compact cards */
 .bf-compact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(96px, 11vw, 176px); padding-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--line); }
-.bf-compact > li { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.bf-compact > li { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); box-shadow: var(--shadow-sm); }
 .bf-compact-shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 150px); justify-content: center; align-items: center; gap: 12px; padding: 24px 16px; background: color-mix(in oklab, var(--accent) 7%, var(--surface)); }
 .bf-compact-shots .bf-device { max-width: none; padding: 5px; border-radius: 24px; }
 .bf-compact-shots .bf-device .cs-zoom { border-radius: 19px; }
@@ -187,7 +187,7 @@
 .bf-compact h3 svg { flex: none; color: var(--accent); }
 .bf-compact-body > p { margin-top: 10px; font-size: var(--fs-sm); line-height: 1.55; color: var(--muted); }
 .bf-tags { display: grid; gap: 6px; margin-top: 16px; }
-.bf-tags li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 8px 12px; border-radius: 12px; background: color-mix(in oklab, var(--accent) 8%, var(--surface)); font-size: var(--fs-xs); line-height: 1.4; }
+.bf-tags li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 8px 12px; border-radius: var(--btn-radius); background: color-mix(in oklab, var(--accent) 8%, var(--surface)); font-size: var(--fs-xs); line-height: 1.4; }
 .bf-tags li.is-org { background: color-mix(in oklab, var(--bf-coral) 8%, var(--surface)); }
 .bf-tags b { font-weight: 600; color: var(--accent); }
 .bf-tags .is-org b { color: #a8362c; }
@@ -196,12 +196,12 @@
 .bf-compact-note { display: block; margin-top: 12px; font-size: 12px; line-height: 1.4; color: var(--muted); }
 
 /* user flow: four phases, eight steps */
-.bf-phases-scroll { overflow-x: auto; padding: clamp(20px, 2.4vw, 36px); border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.bf-phases-scroll { overflow-x: auto; padding: clamp(20px, 2.4vw, 36px); border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); box-shadow: var(--shadow-sm); }
 .bf-phases-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .bf-phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; min-width: 980px; }
-.bf-phases > li { --c: var(--accent); position: relative; padding: 14px 14px 18px; border: 1.5px solid color-mix(in oklab, var(--c) 45%, transparent); border-radius: 18px; background: color-mix(in oklab, var(--c) 5%, var(--surface)); }
+.bf-phases > li { --c: var(--accent); position: relative; padding: 14px 14px 18px; border: 1.5px solid color-mix(in oklab, var(--c) 45%, transparent); border-radius: var(--card-radius); background: color-mix(in oklab, var(--c) 5%, var(--surface)); }
 .bf-phases > li:not(:last-child)::after { content: '→'; position: absolute; top: 50%; right: -23px; translate: 0 -50%; font-size: 18px; font-weight: 600; color: var(--muted); }
-.bf-phase-name { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--c); font-size: 12px; font-weight: 600; color: #fff; }
+.bf-phase-name { display: inline-block; padding: 3px 12px; border-radius: var(--btn-radius); background: var(--c); font-size: 12px; font-weight: 600; color: #fff; }
 .bf-phases ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 16px; }
 .bf-phases ol li { position: relative; text-align: center; }
 .bf-phases ol li:first-child::after { content: '→'; position: absolute; top: 20px; right: -18px; font-size: 16px; font-weight: 600; color: var(--c); }
@@ -211,10 +211,10 @@
 .bf-phases ol p { margin-top: 4px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
 
 /* 06 flow diagram: nodes joined by arrows */
-.bf-flow-wrap { padding: clamp(24px, 3vw, 48px) clamp(16px, 2.4vw, 40px); border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.bf-flow-wrap { padding: clamp(24px, 3vw, 48px) clamp(16px, 2.4vw, 40px); border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); box-shadow: var(--shadow-sm); }
 .bf-flow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0 28px; }
 .bf-flow > li { position: relative; }
-.bf-flow-node { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 148px; padding: 16px 10px; border: 1.5px solid var(--accent); border-radius: 18px; background: color-mix(in oklab, var(--accent) 5%, var(--surface)); text-align: center; }
+.bf-flow-node { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 148px; padding: 16px 10px; border: 1.5px solid var(--accent); border-radius: var(--card-radius); background: color-mix(in oklab, var(--accent) 5%, var(--surface)); text-align: center; }
 .bf-flow > li:first-child .bf-flow-node, .bf-flow > li:last-child .bf-flow-node { background: var(--accent); color: #fff; }
 .bf-flow-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm); }
 .bf-flow-node small { margin-top: 10px; font-size: 12px; font-weight: 600; opacity: 0.75; font-variant-numeric: tabular-nums; }
@@ -275,7 +275,7 @@
   /* journey: the grid becomes one card per stage */
   .bf-jm-scroll { display: none; }
   .bf-jm-cards { display: grid; gap: 12px; }
-  .bf-jm-cards > li { --c: var(--accent); padding: 18px; border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-sm); }
+  .bf-jm-cards > li { --c: var(--accent); padding: 18px; border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: var(--card-radius); background: var(--surface); box-shadow: var(--shadow-sm); }
   .bf-jm-cardhead { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; }
   .bf-jm-cardhead small { font-size: var(--fs-xs); font-weight: 600; color: var(--c); }
   .bf-jm-cardhead h3 { font-family: var(--display); font-size: 19px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
@@ -301,7 +301,7 @@
   .bf-table-wrap { overflow: visible; border: 0; background: none; box-shadow: none; }
   .bf-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
   .bf-table, .bf-table tbody, .bf-table tr, .bf-table th, .bf-table td { display: block; width: auto !important; }
-  .bf-table tbody tr { margin-bottom: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
+  .bf-table tbody tr { margin-bottom: 12px; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); overflow: hidden; }
   .bf-table tbody th { padding: 14px 16px 4px; font-size: 16px; }
   .bf-table td { padding: 6px 16px 12px; }
   .bf-table td::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 600; color: var(--muted); }
@@ -314,7 +314,7 @@
   .bf-sub { margin: 32px 0 14px; font-size: 20px; }
   .bf-overview-text { font-size: 18px; }
   .bf-objectives { grid-template-columns: 1fr; gap: 12px; }
-  .bf-objectives > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; padding: 16px; border-radius: 16px; }
+  .bf-objectives > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; padding: 16px; border-radius: var(--card-radius); }
   .bf-objectives .bf-ico { grid-row: span 2; width: 44px; height: 44px; }
   .bf-objectives b { display: none; }
   .bf-objectives h4, .bf-objectives h3 { margin-top: 0; font-size: 18px; }
@@ -329,15 +329,15 @@
   .bf-compare { border: 0; background: none; box-shadow: none; overflow: visible; }
   .bf-compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
   .bf-compare table, .bf-compare tbody, .bf-compare tr, .bf-compare tbody th, .bf-compare td { display: block; width: auto; }
-  .bf-compare tbody tr { margin-bottom: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
+  .bf-compare tbody tr { margin-bottom: 12px; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); overflow: hidden; }
   .bf-compare tbody th { padding: 14px 16px 6px; font-size: 18px; }
   .bf-compare td { padding: 8px 16px; }
   .bf-compare td.is-smart { padding: 12px 16px; }
-  .bf-flow-wrap { padding: 20px 16px; border-radius: 18px; }
+  .bf-flow-wrap { padding: 20px 16px; border-radius: var(--card-radius); }
   .bf-vr-shots .bf-device:last-child { margin-top: 32px; }
   .bf-entry figcaption { align-items: flex-start; font-size: 14px; }
   .bf-fhead h3 { font-size: 26px; }
-  .bf-vr { padding: 20px 16px 24px; border-radius: 20px; }
+  .bf-vr { padding: 20px 16px 24px; border-radius: var(--card-radius); }
   .bf-vr-pair, .bf-crowd-lists, .bf-game-grid, .bf-value { grid-template-columns: 1fr; }
   .bf-seg { display: flex; border-radius: var(--btn-radius); }
   .bf-seg button { flex: 1 1 100%; border-radius: var(--btn-radius); }

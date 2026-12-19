@@ -62,7 +62,7 @@ html { scroll-padding-top: var(--mobile-nav-offset); }
 /* aria-disabled instead of disabled, so the button keeps focus at the first / last card */
 .testi-nav .testi-arrows button[aria-disabled='true'] { opacity: 0.35; cursor: default; }
 .testi-nav .testi-arrows button[aria-disabled='true']:hover { background: var(--surface); color: var(--ink); }
-.testi-list:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-radius: 20px; }
+.testi-list:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-radius: var(--card-radius); }
 
 @media (prefers-reduced-motion: reduce) {
   /* the marquee is already still and wrapped (styles.css), so its Pause button has nothing to pause */

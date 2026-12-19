@@ -27,8 +27,8 @@
   .ps-body h3 { margin: 0; font-family: var(--display); font-size: 18px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
   .ps-body p { margin: 4px 0 0; font-size: var(--fs-sm); line-height: 1.5; color: var(--muted); }
   .ps-body b { font-weight: 600; color: var(--ink); }
-  .ps-extra { margin: 12px 0 0; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 12px; font-size: var(--fs-sm); line-height: 1.5; color: var(--muted); }
+  .ps-extra { margin: 12px 0 0; padding: 12px 14px; border: 1px dashed var(--line); border-radius: var(--card-radius); font-size: var(--fs-sm); line-height: 1.5; color: var(--muted); }
   .ps-options { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
-  .ps-options li { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: var(--fs-sm); line-height: 1.5; color: var(--muted); }
+  .ps-options li { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); font-size: var(--fs-sm); line-height: 1.5; color: var(--muted); }
   .ps-options b { display: block; }
 }

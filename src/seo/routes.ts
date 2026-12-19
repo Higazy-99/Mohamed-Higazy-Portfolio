@@ -26,7 +26,7 @@ export const routes: SeoRoute[] = [
     title: 'Wijha – Dispatch Engine | Mohamed Higazy',
     description: 'Wijha is an AI-powered dispatch engine that decides who should handle each work item, keeping every assignment traceable and human-controlled.',
     ogImage: '/og/wijha.jpg',
-    ogImageAlt: 'Wijha, an AI-powered dispatch engine: a UX concept by Mohamed Higazy',
+    ogImageAlt: 'Wijha, an AI-powered dispatch engine: a PoC by Mohamed Higazy',
     type: 'article',
   },
   {
@@ -58,7 +58,7 @@ export const routes: SeoRoute[] = [
     title: 'Smart Book Fair – Digital Visitor Experience | Mohamed Higazy',
     description: 'A concept for one end-to-end digital visitor experience at a book fair, from the QR scan to the exit survey: a live map with AR wayfinding to follow in phase 3, book signing slots, a rewards system, crowd management and an admin dashboard.',
     ogImage: '/og/smart-book-fair.jpg',
-    ogImageAlt: 'Smart Book Fair, a complete digital visitor experience: an experience design case by Mohamed Higazy',
+    ogImageAlt: 'Smart Book Fair, an end-to-end concept for the digital visitor experience: an experience design case by Mohamed Higazy',
     type: 'article',
   },
 ];

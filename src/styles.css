@@ -521,6 +521,7 @@ body { background: transparent; }
 /* Map */
 .cs-map { margin: clamp(32px, 4vw, 56px) 0 0; padding: clamp(16px, 2vw, 32px); border: 1px solid var(--line); border-radius: var(--card-radius); background: #fff; box-shadow: var(--shadow-sm); }
 .cs-map img { width: 100%; height: auto; }
+.cs-note { margin: 12px 0 0; font-size: var(--fs-xs); color: var(--muted); }
 
 /* Requirements */
 .cs-two.is-sticky > header { position: sticky; top: 112px; }

@@ -18,7 +18,10 @@
   .flow-cell { animation:grid-breathe 3.5s ease-in-out infinite; }
   .fold-mark { animation:float-box 3s ease-in-out infinite alternate; }
   .check-line { stroke-dasharray:1; animation:draw-check 3.5s ease-in-out infinite; }
+  .build-piece { animation:build-in 4.8s var(--ease) infinite both; }
 }
+/* Concept design: the pieces of a screen drop into the frame one by one, hold, then clear and start again. */
+@keyframes build-in { 0%,6% { opacity:0; translate:0 -16px; } 18%,80% { opacity:1; translate:0 0; } 92%,100% { opacity:0; translate:0 0; } }
 @media(prefers-reduced-motion:no-preference) and (min-width:1025px) and (min-height:680px),
 (prefers-reduced-motion:no-preference) and (max-width:760px) and (min-height:740px) {
   .hero-sequence { height:242svh; }

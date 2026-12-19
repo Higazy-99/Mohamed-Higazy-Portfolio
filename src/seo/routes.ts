@@ -6,7 +6,7 @@ export type SeoRoute = {
   path: string;
   title: string;
   description: string;
-  /** Path under the site root. Absolute URLs are built from the site address. */
+  /** Path under the site root. Absolute URLs are built from the site address. Bump the ?v= number whenever an image changes, so chat apps and social sites fetch it again instead of showing a cached copy. */
   ogImage: string;
   ogImageAlt: string;
   type: 'website' | 'article';
@@ -17,7 +17,7 @@ export const routes: SeoRoute[] = [
     path: '/',
     title: 'Mohamed Higazy – UX Designer',
     description: 'UX Designer in Giza, Egypt. User research, service design and digital products across web and mobile.',
-    ogImage: '/og/higazy-hero.jpg',
+    ogImage: '/og/higazy-hero.jpg?v=2',
     ogImageAlt: 'Mohamed Higazy, UX Designer',
     type: 'website',
   },
@@ -25,7 +25,7 @@ export const routes: SeoRoute[] = [
     path: '/work/wijha',
     title: 'Wijha – Dispatch Engine | Mohamed Higazy',
     description: 'Wijha is an AI-powered dispatch engine that decides who should handle each work item, keeping every assignment traceable and human-controlled.',
-    ogImage: '/og/wijha.jpg',
+    ogImage: '/og/wijha.jpg?v=2',
     ogImageAlt: 'Wijha, an AI-powered dispatch engine: a PoC by Mohamed Higazy',
     type: 'article',
   },
@@ -33,7 +33,7 @@ export const routes: SeoRoute[] = [
     path: '/work/stc-inspector',
     title: 'STC Inspector – Field Inspection MVP | Mohamed Higazy',
     description: 'An MVP that connects the inspector on site with the admin who assigns, reviews and closes every inspection.',
-    ogImage: '/og/stc-inspector.jpg',
+    ogImage: '/og/stc-inspector.jpg?v=2',
     ogImageAlt: 'STC Inspector, a field inspection MVP: a UX case study by Mohamed Higazy',
     type: 'article',
   },
@@ -41,7 +41,7 @@ export const routes: SeoRoute[] = [
     path: '/work/fan-id',
     title: 'Fan-ID – AFC Asian Cup | Mohamed Higazy',
     description: 'One Fan-ID for the AFC Under-23 Asian Cup 2026 and the AFC Asian Cup 2027. UX benchmarking, fan journey and principles, through to a proof of concept.',
-    ogImage: '/og/fan-id.jpg',
+    ogImage: '/og/fan-id.jpg?v=2',
     ogImageAlt: 'Fan-ID for the AFC Asian Cup: a UX case study by Mohamed Higazy',
     type: 'article',
   },
@@ -49,7 +49,7 @@ export const routes: SeoRoute[] = [
     path: '/work/film-saudi',
     title: 'Film Saudi – UX Audit | Mohamed Higazy',
     description: "A heuristic evaluation of the Film Saudi platform and the services it connects to, Daw and Abde'a, with findings rated by severity.",
-    ogImage: '/og/film-saudi.jpg',
+    ogImage: '/og/film-saudi.jpg?v=2',
     ogImageAlt: 'Film Saudi UX audit: a heuristic evaluation by Mohamed Higazy',
     type: 'article',
   },
@@ -57,7 +57,7 @@ export const routes: SeoRoute[] = [
     path: '/work/smart-book-fair',
     title: 'Smart Book Fair – Digital Visitor Experience | Mohamed Higazy',
     description: 'A concept for one end-to-end digital visitor experience at a book fair, from the QR scan to the exit survey: a live map with AR wayfinding to follow in phase 3, book signing slots, a rewards system, crowd management and an admin dashboard.',
-    ogImage: '/og/smart-book-fair.jpg',
+    ogImage: '/og/smart-book-fair.jpg?v=2',
     ogImageAlt: 'Smart Book Fair, an end-to-end concept for the digital visitor experience: an experience design case by Mohamed Higazy',
     type: 'article',
   },

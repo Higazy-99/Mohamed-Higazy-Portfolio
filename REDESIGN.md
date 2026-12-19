@@ -1,6 +1,6 @@
 # Portfolio redesign
 
-Independent working copy of the portfolio. The original repository is configured as fetch-only upstream.
+Portfolio redesign with an interactive homepage, motion and internal UX case studies. Production is deployed by the existing Vercel integration from the main branch.
 
 Run with Node 22 or newer.
 

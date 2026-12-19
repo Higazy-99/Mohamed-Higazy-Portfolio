@@ -60,10 +60,12 @@ export function NightSky() {
 export function PracticeShape({index}: {index:number}) {
   return <svg key={index} className="practice-shape" viewBox="0 0 200 200" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
     {index === 4 && <g>
-      <rect x="16" y="30" width="168" height="140" rx="12"/>
-      <path d="M16 54H184"/>
-      {[[28,66,36,92],[76,66,96,40],[76,116,44,42],[128,116,44,42]].map(([x,y,width,height],i) =>
-        <rect className="build-piece" key={i} x={x} y={y} width={width} height={height} rx="5" style={{animationDelay:i*.35+'s'}}/>)}
+      <path d="M16 178H184"/>
+      {[[28,138],[76,138],[124,138],[52,98],[100,98],[76,58]].map(([x,y],i) =>
+        <g className="build-piece" key={i} style={{animationDelay:i*.32+'s'}}>
+          <rect x={x} y={y} width="48" height="38" rx="5"/>
+          <path d={`M${x+14} ${y+19}h20`}/>
+        </g>)}
     </g>}
     {index === 5 && <g>
       <rect x="16" y="38" width="168" height="124" rx="12"/>

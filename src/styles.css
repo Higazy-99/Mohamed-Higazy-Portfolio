@@ -57,8 +57,8 @@ p { text-wrap: pretty; }
 
 /* ---------- Nav ---------- */
 .nav-wrap { position: fixed; top: 18px; left: 0; right: 0; display: flex; justify-content: center; z-index: 50; pointer-events: none; }
-.nav-pill { pointer-events: auto; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: var(--btn-radius); background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow-sm); }
-.nav-pill a { padding: 8px 24px; border-radius: var(--btn-radius); font-size: var(--fs-sm); font-weight: 500; text-transform: capitalize; transition: background-color 200ms var(--ease), color 200ms var(--ease), translate 250ms var(--ease); }
+.nav-pill { pointer-events: auto; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow-sm); }
+.nav-pill a { padding: 8px 24px; border-radius: 999px; font-size: var(--fs-sm); font-weight: 500; text-transform: capitalize; transition: background-color 200ms var(--ease), color 200ms var(--ease), translate 250ms var(--ease); }
 .nav-pill a:hover, .nav-pill a[aria-current='true'] { background: var(--ink); color: var(--bg); }
 
 /* ---------- Hero ---------- */

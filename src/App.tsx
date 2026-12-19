@@ -482,7 +482,7 @@ const stories: Record<string, string> = {
 const practice = [
   {name: 'Research & benchmarking', path: FANID_PATH, text: 'I compare how existing products handle a task. For Fan-ID, I looked at how tickets, identity checks and transport worked together across four tournaments.'},
   {name: 'Journey mapping & service design', path: BOOKFAIR_PATH, text: 'I map what a visitor needs alongside the work behind the scenes. At the book fair, that meant connecting a visitor’s route with live crowd information for organizers.'},
-  {name: 'Product flows & handoff', path: STC_PATH, text: 'I work through edge cases with developers. At STC, a review revealed that inspectors needed explicit confirmation after sending a violation.'},
+  {name: 'User flows & interaction design', path: STC_PATH, text: 'I turn business requirements into user stories, flows and screens. For STC, 44 user stories became one flow for two roles, inspector and admin, across 15 screens.'},
   {name: 'UX audits', path: FILM_PATH, text: 'I trace a task across the service, rate blockers by severity and propose fixes. For Film Saudi, four high-severity issues shaped the first round of recommendations.'},
   {name: 'AI-assisted prototyping', path: '', text: 'I turn proofs of concept into interactive prototypes with AI-assisted coding. I can try a flow, change how it responds to input and review the next version before handoff.'},
 ];

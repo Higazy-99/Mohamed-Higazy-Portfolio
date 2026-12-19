@@ -935,10 +935,17 @@ html:has(dialog[open]) .cursor-dot, html:has(dialog[open]) .cursor-ring { displa
 .fid-dec-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 64px); }
 .fid-dec-cols p { font-size: var(--fs-sm); line-height: 1.6; }
 .fid-dec .fid-links { margin-top: 0; }
+/* Two decision cards per row; an odd last card spans the row and keeps Why and Trade-off side by side. */
+.fid-dec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fid-dec > li { display: flex; flex-direction: column; }
+.fid-dec > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.fid-dec > li:not(:last-child:nth-child(odd)) .fid-dec-cols { grid-template-columns: 1fr; }
+.fid-dec > li > .fid-dec-cols { flex: 1 0 auto; align-content: start; }
 
 @media (max-width: 900px) {
   .fid-ck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fid-dec-cols { grid-template-columns: 1fr; }
+  .fid-dec { grid-template-columns: 1fr; }
+  .fid-dec-cols, .fid-dec > li:last-child:nth-child(odd) .fid-dec-cols { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
   .fid-ck-grid { grid-template-columns: 1fr; }

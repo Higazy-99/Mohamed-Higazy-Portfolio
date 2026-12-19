@@ -63,13 +63,13 @@ const meta = [
   { label: 'Team', value: 'With a Product Designer' },
   { label: 'Scope', value: 'Heuristic evaluation, journey, flows, IA' },
   { label: 'Tools', value: 'Miro' },
-  { label: 'Status', value: 'Audit delivered' },
+  { label: 'Status', value: 'Delivered, not yet tested' },
 ];
 
 const summary = [
   { label: 'The problem', text: "Where filmmakers get stuck across Film Saudi, Daw and Abde'a." },
   { label: 'What I did', text: "A heuristic evaluation of four areas, every issue rated by severity, and how the journey, flows and structure should work." },
-  { label: 'Outcome', text: "Audit delivered: ten findings, four of them High. Not yet validated with users." },
+  { label: 'Outcome', text: "Audit delivered: ten findings, four of them High. Not yet tested with users." },
 ];
 
 const stats = [
@@ -673,9 +673,9 @@ export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
 
       <section id="outcome" className="cs-section cs-close">
         <span className="eyebrow mk-ch">05 · Outcome</span>
-        <div className="cs-panel is-dark" data-reveal>
-          <span className="eyebrow">Status</span>
-          <p>Delivered as an audit report with severity-rated findings, recommendations and next steps. It is an expert review, and the improvements have not yet been validated with users.</p>
+        <div className="cs-panel" data-reveal>
+          <span className="eyebrow">Where it stands</span>
+          <p>Delivered as an audit report with severity-rated findings, recommendations and next steps. It is an expert review, and the improvements have not yet been tested with users.</p>
         </div>
         <div className="cs-panel" data-reveal>
           <span className="eyebrow">What I'd take forward</span>

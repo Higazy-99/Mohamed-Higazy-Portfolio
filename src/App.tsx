@@ -222,6 +222,32 @@ function useSpotlight(enabled: boolean) {
  * It is always shown near the top of the page and while keyboard focus is inside it.
  * Only transform / opacity change (see home-a11y.css), so nothing in the page moves.
  */
+/* Once the footer reaches the top of the screen, a floating bar would sit over its links (LinkedIn, Behance), so it steps aside until the reader scrolls back up. */
+function useStepAsideAtFooter(ref: RefObject<HTMLElement | null>, enabled = true) {
+  useEffect(() => {
+    const bar = ref.current;
+    if (!enabled || !bar) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const footer = document.querySelector('.studio-contact');
+      /* offsetTop and offsetHeight ignore the slide-away transform, so the bar doesn't flicker at the edge */
+      const away = !!footer && footer.getBoundingClientRect().top < bar.offsetTop + bar.offsetHeight + 48;
+      bar.toggleAttribute('data-footer', away);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      bar.removeAttribute('data-footer');
+    };
+  }, [ref, enabled]);
+}
+
 function useNavAutoHide(ref: RefObject<HTMLElement | null>, enabled: boolean) {
   useEffect(() => {
     const nav = ref.current;
@@ -556,6 +582,7 @@ function FloatingNav({ openMenu }: { openMenu: () => void }) {
   const dock = useRef<HTMLElement>(null);
   /* the same hide-on-scroll-down as the case pages, so the bar never sits over the text on a phone */
   useNavAutoHide(dock, true);
+  useStepAsideAtFooter(dock);
   useEffect(() => {
     const nodes = document.querySelectorAll('.studio > section:not(.stage), .studio-contact');
     const update = () => {
@@ -830,6 +857,7 @@ function App({ initialPath }: { initialPath?: string } = {}) {
   useSpotlight(pointerEffects);
   const navRef = useRef<HTMLElement>(null);
   useNavAutoHide(navRef, isCase);
+  useStepAsideAtFooter(navRef, isCase);
   // Runs after the opening screen has read the last visit, so it plays at most once per visit.
   useEffect(() => { markVisit(); }, [path]);
 

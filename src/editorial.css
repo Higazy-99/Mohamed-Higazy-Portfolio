@@ -1,5 +1,5 @@
 :root { --headline: Rockstar, sans-serif; --btn-radius: 0; --card-radius: 8px; /* Corners: actions (buttons, nav, filters, tags) are sharp; cards and images share one small radius; only icon-only arrow buttons are round. */ }
-.identity h1, .studio .slide h3, #main .cs-hero h1, #main .journey h2,
+.identity h1, .studio .slide h3, #main .cs-hero h1,
 .case-page .cs-finale h2, .studio-contact h2, .case-page .related-work-head h2 {
   font-family: var(--headline); font-weight: 800; font-synthesis: none;
   letter-spacing: 0; text-transform: uppercase; line-height: 1;

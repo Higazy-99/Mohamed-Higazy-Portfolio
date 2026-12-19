@@ -92,7 +92,7 @@
   .orbit-wheel { animation:orbit-turn 48s linear infinite; }
   .orbit-inner { animation:orbit-turn 36s linear infinite reverse; }
   .code-path { stroke-dasharray:1; animation:draw-check 4.5s ease-in-out infinite; }
-  .journey.is-pinned figure[data-active=true] figcaption h2 { animation:lift-mask .46s var(--ease) both; }
+  .journey.is-pinned figure[data-active=true] figcaption h3 { animation:lift-mask .46s var(--ease) both; }
   .journey.is-pinned figure[data-active=true] figcaption p { animation:enter .48s .07s var(--ease) both; }
   .journey.is-pinned figure[data-active] > div { transform:translate3d(calc(min(var(--offset),0) * 15%),0,0) scale(calc(.92 + var(--presence) * .08)); }
   .journey.is-pinned .journey-scenes figure { padding-inline:1.5%; }

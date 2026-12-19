@@ -93,7 +93,7 @@ export default function CaseJourney({ project }: { project: keyof typeof tours }
       </div>
       <div className="journey-scenes">
         {steps.map(([file, title, text], i) => <figure key={file} data-screen={file} data-active={active === i}>
-          <figcaption><span className="eyebrow">0{i + 1} / 0{steps.length}</span><h2>{title}</h2><p>{text}</p></figcaption>
+          <figcaption><span className="eyebrow">0{i + 1} / 0{steps.length}</span><h3>{title}</h3><p>{text}</p></figcaption>
           <div>{project === 'wijha' ? <WijhaWindow file={file as ScreenName}/> :
             <button className="screen-preview" aria-label={`Enlarge ${title}`} onClick={event => {
               const dialog = viewer.current!;

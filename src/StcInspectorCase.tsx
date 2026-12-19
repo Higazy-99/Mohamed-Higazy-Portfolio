@@ -23,7 +23,7 @@ const meta = [
 const summary = [
   { label: 'The problem', text: "Keeping the field inspector and the admin in step on one ticket, from assignment to the final report." },
   { label: 'What I did', text: "44 user stories, the inspector and admin flows, and design follow-through with the Product Designer and developers until delivery." },
-  { label: 'Outcome', text: "The inspection app went live. Post-launch data stays with the client." },
+  { label: 'Outcome', text: "Launched. Post-launch data stays with the client." },
 ];
 
 const stats = [
@@ -500,13 +500,13 @@ export default function StcInspectorCase({ onBack }: { onBack: () => void }) {
       <section id="outcome" className="cs-section cs-close">
         <span className="eyebrow mk-ch">05 · Outcome</span>
         <div className="cs-panel" data-reveal>
-          <span className="eyebrow">Status and next steps</span>
-          <p>The inspection app went live. As a consultancy team, we hand over at delivery, so post-launch data stays with the client. This study focuses on the workflow we delivered.</p>
+          <span className="eyebrow">Where it stands</span>
+          <p>Launched. As a consultancy team, we hand over at delivery, so post-launch data stays with the client. This study focuses on the workflow we delivered.</p>
           <p className="fid-gap">Not shown in these screens: Arabic and right-to-left layouts, offline use, and the Tickets, Audit and Settings areas of the app.</p>
         </div>
-        <div className="cs-panel is-dark" data-reveal>
-          <span className="eyebrow">What the reviews changed</span>
-          <p>Developer reviews added an explicit success state after a violation is sent.</p>
+        <div className="cs-panel" data-reveal>
+          <span className="eyebrow">What I'd take forward</span>
+          <p>Developer reviews added an explicit success state after a violation is sent. Next time I would bring developers into the flow reviews earlier, so gaps like this are caught in design, not at handoff.</p>
         </div>
       </section>
 

@@ -3,7 +3,7 @@ import CaseCover from './CaseCover';
 import { CaseSummary, useFoldList } from './MobileCase';
 import WijhaWindow, { type ScreenName } from './WijhaWindow';
 import CaseJourney from './CaseJourney';
-import { ArrowLeft, ArrowUpRight, ClipboardList, Eye, FileCheck, Hand, Maximize2, Percent, RefreshCw, ShieldCheck, SlidersHorizontal, ChevronDown, ToggleRight, UserX, X, type LucideIcon } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ClipboardList, Eye, FileCheck, Hand, Maximize2, Percent, RefreshCw, SlidersHorizontal, ChevronDown, ToggleRight, UserX, X, type LucideIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import './wijha-mobile.css';
 import './case-layers.css';
@@ -19,13 +19,13 @@ const meta = [
   { label: 'Role', value: 'UX Designer' },
   { label: 'Team', value: 'Solo' },
   { label: 'Sector', value: 'Service Ops' },
-  { label: 'Status', value: 'PoC delivered' },
+  { label: 'Status', value: 'Delivered, not yet tested' },
 ];
 
 const summary = [
   { label: 'The problem', text: "Deciding who should handle each work item once it enters the system, and why them." },
   { label: 'What I did', text: "UX flows, screen specification and interface design, working solo." },
-  { label: 'Outcome', text: "PoC delivered. Not yet validated with real operational scenarios." },
+  { label: 'Outcome', text: "Proof of concept delivered. Not yet tested in real operational scenarios." },
 ];
 
 const toc = [
@@ -41,7 +41,7 @@ const toc = [
 const problem = [
   { label: 'Project', text: 'Wijha is a dispatch engine designed to structure how work is assigned to the right resource. It evaluates eligibility, ranks suitable candidates, and supports the final assignment decision through configurable rules and an explainable decision record.' },
   { label: 'Context', text: 'The assignment step sits between incoming work and the people responsible for handling it. In the existing workflow, supervisors may need to consider operational rules, specialist availability, workload, and work-item requirements before deciding where work should go. The challenge was to turn that judgment into a structured process without removing human control.' },
-  { label: 'Key finding', text: 'The challenge was not simply choosing a specialist. It was making the assignment logic explicit: who is eligible, how candidates are ranked, what dispatch mode should be used, and why the final decision was made.' },
+  { label: 'The real question', text: 'The challenge was not simply choosing a specialist. It was making the assignment logic explicit: who is eligible, how candidates are ranked, what dispatch mode should be used, and why the final decision was made.' },
   { label: 'Users', text: 'The primary user is the distribution supervisor responsible for reviewing candidate recommendations and making or approving the final assignment decision. Administrators also need to configure the rules that shape how those recommendations are generated.' },
   { label: 'Design focus', text: 'The design focused on three things: making assignment reasoning visible, giving operations control over the rules that shape recommendations, and keeping a human decision point when the workflow requires it.' },
 ];
@@ -66,7 +66,7 @@ const workflow = [
 ];
 
 const stats = [
-  { value: '116', title: 'Locations nationwide', text: 'Branches spread across 116 regions and locations, each with varying specialization levels.' },
+  { value: '100+', title: 'Regions nationwide', text: 'Branches spread across more than 100 regions, each with varying specialization levels.' },
   { value: '80%', title: 'Core work type', text: 'Most of the distribution workload is tied to one work type, which defined the scope of the first phase.' },
   { value: '0', title: 'Unified mechanisms', text: 'No standardized distribution rules existed. Every assignment relied entirely on personal judgment.' },
   { value: '18×', title: 'Duration variance', text: 'The gap between the shortest and longest work item is 18-fold, making workload prediction nearly impossible without a system.' },
@@ -83,10 +83,9 @@ const requirements: { icon: LucideIcon; text: string }[] = [
   { icon: Eye, text: 'See the reasoning behind a recommendation before acting on it' },
   { icon: ClipboardList, text: 'Turn a manual judgment call into a structured, documented decision' },
   { icon: UserX, text: 'Know who was excluded from consideration, and why' },
-  { icon: SlidersHorizontal, text: 'Let operations leads tune rules without engineering support' },
+  { icon: SlidersHorizontal, text: 'Let operations leads tune the rules that shape dispatch, without engineering support' },
   { icon: ToggleRight, text: 'Keep a way to override a recommendation without leaving the flow' },
   { icon: Hand, text: 'Keep a human decision point where the workflow requires it' },
-  { icon: ShieldCheck, text: 'Give operations leads control over the rules that shape dispatch decisions' },
   { icon: RefreshCw, text: 'Use outcomes to inform future tuning of the decision logic' },
 ];
 
@@ -355,7 +354,7 @@ const decShots: DecShot[] = [
 
 const fold = [
   { id: 'fp-problem', label: 'The problem and the people behind the decision', meta: 'Overview · persona · 4 responsibilities · 3 pain points · 3-step workflow' },
-  { id: 'fp-trust', label: 'What the concept demonstrates and what had to be true', meta: '4 promises of the concept · 8 requirements' },
+  { id: 'fp-trust', label: 'What the concept demonstrates and what had to be true', meta: '4 promises of the concept · 7 requirements' },
   { id: 'fp-process', label: 'From concept to first UX direction', meta: '4 stages, from product alignment to the PoC screens' },
   { id: 'fp-decisions', label: 'All four decisions', meta: 'The decisions as written, without the screens' },
   { id: 'fp-stack', label: 'Designing within the stack', meta: '9 steps · upstream and side by side' },
@@ -432,7 +431,7 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
           </div>
         </header>
         <ol className="mk-chain" data-reveal aria-label="From concept to screens">
-          {[['4', 'Stages', 'concept to first direction'], ['8', 'Requirements', 'that could not be traded away'], ['4', 'Design decisions', 'from how the engine works'], ['4', 'PoC screens', 'one slice of the flow each']].map(([n, l, sub]) => (
+          {[['4', 'Stages', 'concept to first direction'], ['7', 'Requirements', 'that could not be traded away'], ['4', 'Design decisions', 'from how the engine works'], ['4', 'PoC screens', 'one slice of the flow each']].map(([n, l, sub]) => (
             <li key={l}><b>{n}</b><span>{l}</span><small>{sub}</small></li>
           ))}
         </ol>
@@ -444,7 +443,7 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
           <h2 id="wj-decs">Four decisions that shaped <em>the core experience</em></h2>
           <div className="mk-head-aside">
             <p>Each decision came from the way the dispatch engine works, not from a UI convention. The screens show where each one lives.</p>
-            <More to="fp-trust">See the eight requirements</More>
+            <More to="fp-trust">See the seven requirements</More>
           </div>
         </header>
         <ol className="mk-dec">
@@ -491,9 +490,9 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
 
       <section id="outcome" className="cs-section cs-close">
         <span className="eyebrow mk-ch">05 · Outcome</span>
-        <div className="cs-panel is-dark" data-reveal>
-          <span className="eyebrow">My contribution</span>
-          <p>UX flows, screen specification, and interface design for the Wijha PoC, translating a decision engine into an operational flow where supervisors can review recommendations, override when needed, and leave a traceable decision.</p>
+        <div className="cs-panel" data-reveal>
+          <span className="eyebrow">Where it stands</span>
+          <p>Delivered as a proof of concept: UX flows, screen specification and interface design that turn a decision engine into an operational flow, where supervisors can review recommendations, override when needed and leave a traceable decision. It has not been tested in real operational scenarios yet.</p>
         </div>
         <div className="cs-panel" data-reveal>
           <span className="eyebrow">What I'd take forward</span>
@@ -679,7 +678,7 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
           <button type="button" className="btn btn-solid" onClick={onBack} data-magnetic><ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" /> Back to portfolio</button>
           <a className="btn btn-line" href="#contact" data-magnetic>Let's talk <ArrowUpRight size={16} strokeWidth={1.6} aria-hidden="true" /></a>
         </div>
-        <p className="cs-disclaimer">A delivered PoC. Names and sector-specific details are generalised, and the persona is fictional.</p>
+        <p className="cs-disclaimer">A delivered proof of concept. Names and sector-specific details are generalised, and the persona is fictional.</p>
       </section>
     </article>
   );

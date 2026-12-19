@@ -22,13 +22,13 @@ const meta = [
   { label: 'Role', value: 'UX Designer' },
   { label: 'Team', value: 'With a Product Designer (UI)' },
   { label: 'Scope', value: 'Experience strategy, visitor journey, features and admin dashboard' },
-  { label: 'Status', value: 'Concept delivered' },
+  { label: 'Status', value: 'Delivered, not yet tested' },
 ];
 
 const summary = [
   { label: 'The problem', text: "Visitors needed one experience from the QR scan at the entrance to the exit survey, with crowd management built in." },
   { label: 'What I did', text: "The experience strategy, the four-stage visitor journey, the feature set and the dashboard modules. A Product Designer created the UI." },
-  { label: 'Outcome', text: "Concept delivered to the Commission in May 2025, not yet tested with visitors." },
+  { label: 'Outcome', text: "Concept delivered to the Commission in May 2025. Not yet tested with visitors." },
 ];
 
 const stats = [
@@ -344,7 +344,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
   return (
     <article className="cs bf mk" aria-labelledby="bf-title">
       <header className="cs-hero">
-        <p className="eyebrow">Experience design · Digital visitor experience · 2025</p>
+        <p className="eyebrow">Experience design · Digital visitor experience · Cultural events</p>
         <h1 id="bf-title">Smart Book Fair</h1>
         <p className="case-subtitle">An end-to-end concept for the digital visitor experience.</p>
         <p className="cs-lead">For the Literature, Publishing &amp; Translation Commission, I shaped how visitors move through the fair, from the QR scan at the entrance to the exit survey, and how organizers manage crowds and rewards from one dashboard.</p>
@@ -497,7 +497,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
 
       <section id="outcome" className="cs-section cs-close">
         <span className="eyebrow mk-ch">05 · Outcome</span>
-        <div className="cs-panel is-dark" data-reveal>
+        <div className="cs-panel" data-reveal>
           <span className="eyebrow">Where it stands</span>
           <p>Delivered to the Commission in May 2025 as an end-to-end concept: a four-stage visitor journey, five features, an admin dashboard and a phased plan, ready to move into detailed design. It has not been tested with visitors yet. The first step would be to validate the riskiest assumptions on site, starting with signing queues and entry, before any build.</p>
           <p className="fid-gap">Not yet covered here: usability testing, an English (left-to-right) version of the screens, consent flows, and the author's side of the signing experience.</p>
@@ -776,7 +776,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
           <button type="button" className="btn btn-solid" onClick={onBack} data-magnetic><ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" /> Back to portfolio</button>
           <a className="btn btn-line" href="#contact" data-magnetic>Let's talk <ArrowUpRight size={16} strokeWidth={1.6} aria-hidden="true" /></a>
         </div>
-        <p className="cs-disclaimer">A concept, not yet validated with visitors. Experience design work. The app screens and the dashboard were designed by the Product Designer on the team, except the exit survey screen, which was drawn for this case study, and one label on the check-in screen, which was edited to match the concept. The name and logo of the Literature, Publishing &amp; Translation Commission belong to their owner.</p>
+        <p className="cs-disclaimer">A concept, not yet tested with visitors. Experience design work. The app screens and the dashboard were designed by the Product Designer on the team, except the exit survey screen, which was drawn for this case study, and one label on the check-in screen, which was edited to match the concept. The name and logo of the Literature, Publishing &amp; Translation Commission belong to their owner.</p>
       </section>
     </article>
   );

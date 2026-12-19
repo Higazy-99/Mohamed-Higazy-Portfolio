@@ -20,13 +20,13 @@ const meta = [
   { label: 'Scope', value: 'Benchmarking, journey map, UX principles' },
   { label: 'Team', value: 'With a Product Designer (UI)' },
   { label: 'Tools', value: 'Figma, FigJam, Miro' },
-  { label: 'Status', value: 'Proof of concept delivered' },
+  { label: 'Status', value: 'Delivered, not yet tested' },
 ];
 
 const summary = [
   { label: 'The problem', text: "Fans cross airports, hotels, fan zones, metro lines and stadium gates, and one Fan-ID had to work at every one of them." },
   { label: 'What I did', text: "Benchmarking, the eight-stage fan journey and the UX principles. A Product Designer created the UI." },
-  { label: 'Outcome', text: "Proof of concept delivered, not yet tested with users." },
+  { label: 'Outcome', text: "Proof of concept delivered. Not yet tested with users." },
 ];
 
 const stats = [
@@ -663,14 +663,14 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
 
       <section id="outcome" className="cs-section cs-close">
         <span className="eyebrow mk-ch">05 · Outcome</span>
-        <div className="cs-panel is-dark" data-reveal>
-          <span className="eyebrow">My contribution</span>
-          <p>The UX research foundation, the 14-criteria benchmarking matrix, the eight-stage fan journey map and the UX principles, and following the design process until the proof of concept was delivered.</p>
+        <div className="cs-panel" data-reveal>
+          <span className="eyebrow">Where it stands</span>
+          <p>Delivered as a proof of concept, built on my UX research foundation, the 14-criteria benchmarking matrix, the eight-stage fan journey map and the UX principles. It has not been tested with users yet.</p>
+          <p className="fid-gap">Not yet shown in these seven screens: Arabic and right-to-left layouts, accessibility checks and consent flows.</p>
         </div>
         <div className="cs-panel" data-reveal>
-          <span className="eyebrow">Status and next steps</span>
-          <p>Delivered as a proof of concept, not yet tested with users. Next: validate the journey and the proof of concept with real fans across languages and abilities before build, starting with registration, verification and stadium entry.</p>
-          <p className="fid-gap">Not yet shown in these seven screens: Arabic and right-to-left layouts, accessibility checks and consent flows.</p>
+          <span className="eyebrow">What I'd take forward</span>
+          <p>Validate the journey and the proof of concept with real fans across languages and abilities before build, starting with registration, verification and stadium entry.</p>
         </div>
       </section>
 

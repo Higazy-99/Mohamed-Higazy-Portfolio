@@ -305,7 +305,7 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
     <article className="cs" aria-labelledby="cs-title">
       {/* ---- Hero ---- */}
       <header className="cs-hero">
-        <p className="eyebrow">PoC · Dispatch Engine · B2B SaaS</p>
+        <p className="eyebrow">PoC · Dispatch engine · B2B SaaS</p>
         <h1 id="cs-title">Wijha</h1>
         <p className="case-subtitle">Turning operational decisions into explainable assignments.</p>
         <p className="cs-lead">Wijha is an AI-powered dispatch engine that determines who should handle each work item. The AI ranks candidates on eligibility, fit, cost and balance, using the rules and weights that operations configure, while the final decision stays traceable and human-controlled.</p>

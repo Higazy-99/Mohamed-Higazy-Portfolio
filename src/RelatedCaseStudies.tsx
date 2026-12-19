@@ -58,7 +58,7 @@ export default function RelatedCaseStudies({ currentPath, onNavigate }: RelatedC
                 </span>
                 <span className="related-project-info">
                   <span>
-                    <span className="related-project-category"><span className="project-index">0{index+1}</span>{project.category}</span>
+                    <span className="related-project-category"><span className="project-index">{String(highlights.findIndex(item => item.project === project) + 1).padStart(2, '0')}</span>{project.category}</span>
                     <span className="related-project-title">{project.title}</span>
                   </span>
                   <span className="related-project-arrow" aria-hidden="true"><ArrowRight size={17} strokeWidth={1.7} /></span>

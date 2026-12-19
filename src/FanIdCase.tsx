@@ -1,4 +1,5 @@
 import CaseCover from './CaseCover';
+import { SeeAll } from './SeeAll';
 import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -522,7 +523,7 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
           <h2 id="fid-criteria">Fourteen criteria for <em>a fan identity platform</em></h2>
           <p>Every criterion is set out the same way: what it covers, the best practice observed across the tournaments, and why it matters for Fan-ID. Filter by group to focus.</p>
         </header>
-        <div data-reveal><CriteriaMatrix /></div>
+        <div data-reveal><SeeAll label="See all 14 criteria"><CriteriaMatrix /></SeeAll></div>
       </section>
 
       <section className="cs-section" id="standards" aria-labelledby="fid-standards">

@@ -1,4 +1,5 @@
 import { RtlTag } from './RtlTag';
+import { SeeAll } from './SeeAll';
 import CaseCover from './CaseCover';
 import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowUpRight, BarChart3, Bell, CalendarCheck, Check, CircleCheck, ClipboardList, Compass, DoorOpen, Gift, HeartHandshake, LayoutDashboard, Lightbulb, MapPin, MessageSquareText, Minus, Navigation, PenLine, QrCode, Search, Smartphone, Sparkles, Star, Target, Ticket, Trophy, UserCheck, Users, X, type LucideIcon } from 'lucide-react';
@@ -334,8 +335,10 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
           <h2 id="bf-start">What exists today, <em>and what to test</em></h2>
         </header>
         <h3 className="bf-sub bf-sub-first" data-reveal>Competitive analysis: five event and exhibition apps</h3>
+        <p className="bf-insight" data-reveal><Lightbulb size={18} strokeWidth={1.8} aria-hidden="true" /><span>No single platform covers all six capabilities. Event apps such as Whova, PheedLoop and Cvent cover the live map, rewards, booking and surveys, but none offers AR navigation, and crowd management is partial at best. Navigine covers indoor navigation, but not the event side. Smart Book Fair combines all six in one experience designed for book fairs, with AR arriving in phase 3.</span></p>
+        <SeeAll label="See the full comparison">
         <p className="bf-scroll-hint" id="bf-matrix-hint">Swipe sideways to see all six capabilities.</p>
-        <div className="bf-matrix-scroll" role="region" aria-label="Competitor feature comparison, scrolls sideways on small screens" aria-describedby="bf-matrix-hint" tabIndex={0} data-reveal>
+        <div className="bf-matrix-scroll" role="region" aria-label="Competitor feature comparison, scrolls sideways on small screens" aria-describedby="bf-matrix-hint" tabIndex={0}>
           <table className="bf-matrix">
             <caption className="sr-only">Six capabilities compared across five event and exhibition apps and Smart Book Fair</caption>
             <thead>
@@ -358,8 +361,8 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
             </tbody>
           </table>
         </div>
-        <small className="bf-compact-note" data-reveal>Feature comparison as of May 2025, based on each product's public website.</small>
-        <p className="bf-insight" data-reveal><Lightbulb size={18} strokeWidth={1.8} aria-hidden="true" /><span>No single platform covers all six capabilities. Event apps such as Whova, PheedLoop and Cvent cover the live map, rewards, booking and surveys, but none offers AR navigation, and crowd management is partial at best. Navigine covers indoor navigation, but not the event side. Smart Book Fair combines all six in one experience designed for book fairs, with AR arriving in phase 3.</span></p>
+        <small className="bf-compact-note">Feature comparison as of May 2025, based on each product's public website.</small>
+        </SeeAll>
 
         <h3 className="bf-sub" data-reveal>Public sources</h3>
         <ol className="bf-research">

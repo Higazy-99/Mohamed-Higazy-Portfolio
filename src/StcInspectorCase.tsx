@@ -1,4 +1,5 @@
 import CaseCover from './CaseCover';
+import { SeeAll } from './SeeAll';
 import CaseJourney from './CaseJourney';
 import { ArrowDown, ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
@@ -235,6 +236,7 @@ function Foundation() {
       </button>
       <ul className="stc-tasks" id="stc-tasks" aria-label="User tasks" hidden={!tasksOpen}>{role.tasks.map((t) => <li key={t}>{t}</li>)}</ul>
       <h3 className="stc-small-h">User stories</h3>
+      <SeeAll label={`See all ${total} user stories`}>
       <ol className="stc-map">
         {role.groups.map((g, gi) => {
           const key = `${roleId}-${gi}`;
@@ -260,6 +262,7 @@ function Foundation() {
           );
         })}
       </ol>
+      </SeeAll>
     </>
   );
 }

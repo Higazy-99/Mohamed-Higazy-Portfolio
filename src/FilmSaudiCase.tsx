@@ -1,4 +1,5 @@
 import CaseCover from './CaseCover';
+import { SeeAll } from './SeeAll';
 import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowRight, ArrowUpRight, BadgePercent, Building2, ChevronDown, ChevronLeft, ChevronRight, FileCheck2, MapPin, MoveHorizontal, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -680,12 +681,16 @@ export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
           <li className="is-page">Main page (tab in the navigation)</li><li className="is-sub">Sub page</li><li className="is-section">Section</li><li className="is-external">External link</li>
         </ul>
         <h3 className="fs-sub" data-reveal><Badge mode="tobe" /> The proposed structure</h3>
-        <figure className="fs-figure fs-ia-fig" data-reveal>
+        <div data-reveal>
+        <SeeAll label="See the full structure">
+        <figure className="fs-figure fs-ia-fig">
           <ScrollFigure label="Proposed structure, scrolls horizontally">
             <IaDiagram data={iaToBe} label="The proposed structure: the home page and its sections, above nine main tabs with their sections and sub pages" />
           </ScrollFigure>
           <IaList data={iaToBe} />
         </figure>
+        </SeeAll>
+        </div>
       </section>
 
       <section className="cs-section" id="next" aria-labelledby="fs-next">

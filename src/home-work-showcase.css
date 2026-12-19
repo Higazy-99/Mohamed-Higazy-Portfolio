@@ -71,7 +71,7 @@
   aspect-ratio: 1.02 / 1;
   overflow: hidden;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--card-radius);
   outline: 1px solid rgb(28 28 26 / 12%);
   outline-offset: -1px;
   background: #111114;
@@ -167,7 +167,7 @@
   margin-bottom: 13px;
   padding: 6px 11px;
   border: 1px solid rgb(255 255 255 / 26%);
-  border-radius: 999px;
+  border-radius: var(--btn-radius);
   color: #fff;
   font-size: 12px;
   line-height: 1;
@@ -214,7 +214,7 @@
   #work .work-title-group p { margin-top: 10px; font-size: 15px; }
   .cases-toggle { gap: 6px; font-size: 13px; }
   #work .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  #work .card { aspect-ratio: .88 / 1; border-radius: 9px; }
+  #work .card { aspect-ratio: .88 / 1; border-radius: var(--card-radius); }
   #work .card-info { padding: 15px; }
   #work .card-info h3 { font-size: clamp(18px, 4vw, 24px); }
   #work .card-info p { font-size: 12px; }

@@ -355,7 +355,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
                 <tr key={row.app} className={row.ours ? 'is-ours' : undefined}>
                   <th scope="row"><b>{row.app}</b><small>{row.kind}</small></th>
                   {row.cells.map(([mark, note], i) => (
-                    <td key={capabilities[i]}>
+                    <td key={capabilities[i]} data-label={capabilities[i]}>
                       <span className={`bf-m is-${mark}`}>
                         {mark === 'yes' ? <Check size={15} strokeWidth={2.6} aria-hidden="true" /> : mark === 'no' ? <X size={15} strokeWidth={2.6} aria-hidden="true" /> : <Minus size={15} strokeWidth={2.6} aria-hidden="true" />}
                         <span className={note || mark === 'partial' ? undefined : 'sr-only'}>{note ?? (mark === 'yes' ? 'Yes' : mark === 'no' ? 'No' : 'Partial')}</span>

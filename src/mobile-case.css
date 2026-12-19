@@ -26,3 +26,21 @@
 .fold-btn[aria-expanded='true'] svg { rotate: 180deg; }
 .fold-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .fold-btn svg { transition: none; } }
+
+/* 2 · Wide comparison tables become one card per row.
+   The Book Fair competitor matrix: one card per app, Smart Book Fair first. */
+@media (max-width: 760px) {
+  #main .bf-matrix-scroll:has(.bf-matrix) { overflow: visible; border: 0; background: none; box-shadow: none; }
+  #main .bf-scroll-hint:has(+ .bf-matrix-scroll .bf-matrix) { display: none; }
+  #main .bf-matrix { min-width: 0; text-align: left; }
+  #main .bf-matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #main .bf-matrix, #main .bf-matrix tbody, #main .bf-matrix tr, #main .bf-matrix th, #main .bf-matrix td { display: block; width: auto; }
+  #main .bf-matrix tbody { display: flex; flex-direction: column; gap: 12px; }
+  #main .bf-matrix tbody tr { border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); overflow: hidden; }
+  #main .bf-matrix tbody tr.is-ours { order: -1; border-color: var(--accent); }
+  #main .bf-matrix tbody th { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 16px; }
+  #main .bf-matrix tbody th small { margin-top: 0; }
+  #main .bf-matrix td { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 16px; border-top: 1px solid var(--line); }
+  #main .bf-matrix td::before { content: attr(data-label); font-size: 14px; line-height: 1.35; color: var(--ink); }
+  #main .bf-matrix td .bf-m { flex: none; text-align: right; }
+}

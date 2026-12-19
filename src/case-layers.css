@@ -44,7 +44,7 @@
 .mk-chain { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
 .mk-chain li { position: relative; display: flex; flex-direction: column; padding: 24px 28px 0 0; }
 .mk-chain li + li { padding-left: 28px; border-left: 1px solid var(--line); }
-.mk-chain li + li::before { content: "→"; position: absolute; left: -11px; top: 22px; width: 22px; text-align: center; background: var(--bg); color: var(--accent); font-size: 18px; }
+.mk-chain li + li::before { content: "→"; content: "→" / ""; position: absolute; left: -11px; top: 22px; width: 22px; text-align: center; background: var(--bg); color: var(--accent); font-size: 18px; }
 .mk-chain b { font-family: var(--display); font-size: clamp(56px, 7vw, 120px); font-weight: 600; line-height: .9; letter-spacing: -0.06em; color: var(--accent); }
 .mk-chain span { margin-top: 12px; font-size: clamp(17px, 1.4vw, 21px); font-weight: 600; }
 .mk-chain small { margin-top: 2px; font-size: var(--fs-xs); color: var(--muted); }

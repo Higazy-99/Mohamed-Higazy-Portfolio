@@ -16,7 +16,7 @@ export const routes: SeoRoute[] = [
   {
     path: '/',
     title: 'Mohamed Higazy – UX Designer',
-    description: 'UX Designer in Giza, Egypt. User research, service design and digital products across web and mobile.',
+    description: 'UX Designer in Giza, Egypt. I turn complex government and enterprise services, with many users and strict rules, into one clear experience.',
     ogImage: '/og/higazy-hero.jpg?v=2',
     ogImageAlt: 'Mohamed Higazy, UX Designer',
     type: 'website',
@@ -56,7 +56,7 @@ export const routes: SeoRoute[] = [
   {
     path: '/work/smart-book-fair',
     title: 'Smart Book Fair – Digital Visitor Experience | Mohamed Higazy',
-    description: 'A concept for one end-to-end digital visitor experience at a book fair, from the QR scan to the exit survey: a live map with AR wayfinding to follow in phase 3, book signing slots, a rewards system, crowd management and an admin dashboard.',
+    description: 'A concept for one digital visitor journey at a book fair, from the QR scan at the entrance to the exit survey, with a live map, signing slots and rewards.',
     ogImage: '/og/smart-book-fair.jpg?v=2',
     ogImageAlt: 'Smart Book Fair, an end-to-end concept for the digital visitor experience: an experience design case by Mohamed Higazy',
     type: 'article',

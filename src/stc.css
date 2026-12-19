@@ -102,7 +102,7 @@
 .stc-life ol { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; }
 .stc-life li { position: relative; padding: 6px 14px; border: 1px solid var(--line); border-radius: var(--btn-radius); background: color-mix(in oklab, var(--ink) 4%, var(--surface)); font-size: var(--fs-sm); font-weight: 500; }
 .stc-life li + li { margin-left: 18px; }
-.stc-life li + li::before { content: '→'; position: absolute; left: -19px; top: 50%; translate: 0 -52%; font-size: 15px; font-weight: 600; color: var(--accent); }
+.stc-life li + li::before { content: '→'; content: '→' / ''; position: absolute; left: -19px; top: 50%; translate: 0 -52%; font-size: 15px; font-weight: 600; color: var(--accent); }
 .stc-life li:last-child:not(.is-branch) { border-color: var(--accent); background: var(--accent); color: #fff; }
 .stc-life li.is-branch { display: inline-flex; gap: 6px; padding: 4px; border-style: dashed; border-color: var(--accent); background: transparent; }
 .stc-life li.is-branch b { padding: 3px 12px; border-radius: var(--btn-radius); background: color-mix(in oklab, var(--accent) 10%, var(--surface)); font-weight: 600; color: var(--accent); }

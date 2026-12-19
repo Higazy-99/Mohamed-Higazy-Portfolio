@@ -647,7 +647,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
         </aside>
         <dialog className="drawer" ref={menu} aria-label="Navigation" onClick={() => menu.current?.close()}>
           <button aria-label="Close menu"><X /></button>
-          <nav>{links}<a href="/cv.pdf?v=2" target="_blank" rel="noreferrer">Resume ↗</a></nav>
+          <nav>{links}<a href="/cv.pdf?v=2" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a></nav>
         </dialog>
         <header className="mast">
           <a className="wordmark" href="#top" aria-label="Higazy home"><HMark />IGAZY<span>.</span></a>

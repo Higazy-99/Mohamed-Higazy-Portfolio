@@ -200,11 +200,11 @@
 .bf-phases-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .bf-phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; min-width: 980px; }
 .bf-phases > li { --c: var(--accent); position: relative; padding: 14px 14px 18px; border: 1.5px solid color-mix(in oklab, var(--c) 45%, transparent); border-radius: var(--card-radius); background: color-mix(in oklab, var(--c) 5%, var(--surface)); }
-.bf-phases > li:not(:last-child)::after { content: '→'; position: absolute; top: 50%; right: -23px; translate: 0 -50%; font-size: 18px; font-weight: 600; color: var(--muted); }
+.bf-phases > li:not(:last-child)::after { content: '→'; content: '→' / ''; position: absolute; top: 50%; right: -23px; translate: 0 -50%; font-size: 18px; font-weight: 600; color: var(--muted); }
 .bf-phase-name { display: inline-block; padding: 3px 12px; border-radius: var(--btn-radius); background: var(--c); font-size: 12px; font-weight: 600; color: #fff; }
 .bf-phases ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 16px; }
 .bf-phases ol li { position: relative; text-align: center; }
-.bf-phases ol li:first-child::after { content: '→'; position: absolute; top: 20px; right: -18px; font-size: 16px; font-weight: 600; color: var(--c); }
+.bf-phases ol li:first-child::after { content: '→'; content: '→' / ''; position: absolute; top: 20px; right: -18px; font-size: 16px; font-weight: 600; color: var(--c); }
 .bf-step-ico { display: grid; place-items: center; width: 60px; height: 60px; margin: 0 auto; border: 2px solid var(--c); border-radius: 50%; background: var(--surface); color: var(--c); }
 .bf-phases ol small { display: block; margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--c); }
 .bf-phases ol h3 { font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }

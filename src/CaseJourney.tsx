@@ -4,34 +4,34 @@ import { useLayoutEffect, useRef, useState } from 'react';
 
 const tours = {
   'stc-inspector': [
-    ['m-home', 'Find the assignment', 'The inspector starts with the assigned visits on their phone.'],
-    ['m-inspection', 'Check the site', 'Each item on the inspection form corresponds to a hospitality requirement.'],
-    ['m-violation-sent', 'Confirm submission', 'A confirmation lets the inspector know the violation reached the team.'],
-    ['a-dashboard', 'Review activity', 'The admin monitors inspections from the desktop dashboard.'],
+    ['m-home', 'Find the assignment', 'The inspector starts with the assigned visits on their phone.', "Inspector app home: counters for new, completed and pending tickets, then a list of new tickets with priority labels."],
+    ['m-inspection', 'Check the site', 'Each item on the inspection form corresponds to a hospitality requirement.', "Inspection form for Golden Sands Hotel with a 13 percent progress ring, category tabs, checkboxes and fields, and Report violation and Next buttons."],
+    ['m-violation-sent', 'Confirm submission', 'A confirmation lets the inspector know the violation reached the team.', "Confirmation sheet: violation VM-0014 has been sent to the admin, with a Dismiss button."],
+    ['a-dashboard', 'Review activity', 'The admin monitors inspections from the desktop dashboard.', "Admin dashboard: four summary cards, a compliance trend chart, a map of regions and a table of the latest inspections."],
   ],
   'fan-id': [
-    ['phone-home', 'Plan a match day', 'The concept brings tournament services together before the fan reaches the stadium.'],
-    ['phone-booking', 'Book a match', 'Fans can move from the schedule to a ticket booking.'],
-    ['phone-seats', 'Pick a seat', 'A stadium map gives fans a spatial reference when choosing seats.'],
-    ['phone-pass', 'Show the pass', 'The digital Fan-ID is the last step at the gate.'],
+    ['phone-home', 'Plan a match day', 'The concept brings tournament services together before the fan reaches the stadium.', "Fan app home: a date strip, a match card with kick-off time and a Book now button, then the latest news."],
+    ['phone-booking', 'Book a match', 'Fans can move from the schedule to a ticket booking.', "Booking screen: a search field, sport filters and a list of AFC Asian Cup matches by date."],
+    ['phone-seats', 'Pick a seat', 'A stadium map gives fans a spatial reference when choosing seats.', "Seat selection: a stadium map with available seats, then three stand options with their prices."],
+    ['phone-pass', 'Show the pass', 'The digital Fan-ID is the last step at the gate.', "Digital Fan-ID pass with the fan's name, a QR code, a pass number and a Super fan badge."],
   ],
   'film-saudi': [
-    ['hero', 'Find a starting point', 'The audit starts on the archived homepage. The header and hero compete for attention.'],
-    ['incentive', 'Explore incentives', 'A filmmaker needs to understand which program fits the production before applying.'],
-    ['locations', 'Scout a location', 'I followed the path from the locations catalog to an individual listing.'],
-    ['daw', 'Cross to another service', 'An external service can interrupt the journey. I recommended a persistent route back.'],
+    ['hero', 'Find a starting point', 'The audit starts on the archived homepage. The header and hero compete for attention.', "The Film Saudi home page: a small utility row above the main navigation, and a small headline over a large photo."],
+    ['incentive', 'Explore incentives', 'A filmmaker needs to understand which program fits the production before applying.', "The Incentive Program page with a red heading, a large block of text and an image."],
+    ['locations', 'Scout a location', 'I followed the path from the locations catalog to an individual listing.', "The locations catalog: a filter sidebar and location cards, two per row."],
+    ['daw', 'Cross to another service', 'An external service can interrupt the journey. I recommended a persistent route back.', "The Daw platform, which looks different from Film Saudi and has no link back."],
   ],
   'wijha': [
-    ['operations-view', 'See the workload', 'The operations view brings available resources and recent assignments together.'],
-    ['layer-configuration', 'Define the rules', 'Teams configure how eligibility, fit, cost and balance shape the recommendation.'],
-    ['work-assignment', 'Assign the work', 'The supervisor reviews the suggested match before handing over the task.'],
-    ['assignment-decision', 'Trace a decision', 'The decision record makes it possible to revisit the reasons behind an assignment.'],
+    ['operations-view', 'See the workload', 'The operations view brings available resources and recent assignments together.', "Wijha operations overview: summary tiles, assignment charts, latest decisions and available resources."],
+    ['layer-configuration', 'Define the rules', 'Teams configure how eligibility, fit, cost and balance shape the recommendation.', "Wijha rule settings: eligibility rules, ranking weights, dispatch mode and decision layers."],
+    ['work-assignment', 'Assign the work', 'The supervisor reviews the suggested match before handing over the task.', "Wijha work assignment: ranked candidates, the top candidate's profile and the excluded candidates."],
+    ['assignment-decision', 'Trace a decision', 'The decision record makes it possible to revisit the reasons behind an assignment.', "Wijha assignment decision: the recommendation, alternatives, a decision summary, the decision record and a required reason field."],
   ],
   'book-fair': [
-    ['entry-point', 'Enter the fair', 'The visitor starts at the entrance with a QR scan.'],
-    ['phone-crowd-map', 'Find a quieter route', 'Crowd levels help visitors plan their next stop.'],
-    ['phone-signing-request', 'Join a signing', 'Readers book a time slot for a signing from their phone.'],
-    ['dashboard', 'Monitor the venue', 'Organizers see the wider picture across the fair from the dashboard.'],
+    ['entry-point', 'Enter the fair', 'The visitor starts at the entrance with a QR scan.', "A visitor holds a phone in front of a \"Scan here\" kiosk with a touch screen, next to shelves of books."],
+    ['phone-crowd-map', 'Find a quieter route', 'Crowd levels help visitors plan their next stop.', "Venue map on a phone: country pavilions marked with flags and a highlighted route to the next stop."],
+    ['phone-signing-request', 'Join a signing', 'Readers book a time slot for a signing from their phone.', "Author profile in Arabic with a photo, a 4.5 rating, a short bio and a button to request a signing."],
+    ['dashboard', 'Monitor the venue', 'Organizers see the wider picture across the fair from the dashboard.', "Organizer dashboard: four summary figures above a floor plan of the fair, with a heat map of crowded areas."],
   ],
 };
 
@@ -92,18 +92,18 @@ export default function CaseJourney({ project }: { project: keyof typeof tours }
         <div>{steps.map(([, title], i) => <button key={title} onClick={() => jump(i)} aria-label={title} aria-pressed={active === i}>0{i+1}<span>{title}</span></button>)}</div>
       </div>
       <div className="journey-scenes">
-        {steps.map(([file, title, text], i) => <figure key={file} data-screen={file} data-active={active === i}>
+        {steps.map(([file, title, text, alt], i) => <figure key={file} data-screen={file} data-active={active === i}>
           <figcaption><span className="eyebrow">0{i + 1} / 0{steps.length}</span><h3>{title}</h3><p>{text}</p></figcaption>
-          <div>{project === 'wijha' ? <WijhaWindow file={file as ScreenName}/> :
+          <div>{project === 'wijha' ? <WijhaWindow file={file as ScreenName} alt={alt}/> :
             <button className="screen-preview" aria-label={`Enlarge ${title}`} onClick={event => {
               const dialog = viewer.current!;
               const target = dialog.querySelector('img')!;
               target.src = event.currentTarget.querySelector('img')!.src;
-              target.alt = title;
+              target.alt = alt;
               dialog.showModal();
               dialog.scrollTop = 0;
             }}>
-              <img src={`/case/${project}/${file}.webp`} alt={title} loading="lazy"/>
+              <img src={`/case/${project}/${file}.webp`} alt={alt} loading="lazy"/>
               <span aria-hidden="true"><Expand size={20}/></span>
             </button>}</div>
         </figure>)}

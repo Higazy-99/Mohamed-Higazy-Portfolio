@@ -1,9 +1,9 @@
-/* Display face for every headline (var(--headline) in editorial.css). It is preloaded in index.html and blocks briefly instead of swapping, so no other face shows first. Rockstar Demo, free for personal use: see public/fonts/rockstar-license.txt. */
+/* Display face for every headline (var(--headline) in editorial.css). It is preloaded in index.html and swaps in: headings show at once in a heavy fallback (Impact where available) while it loads. Rockstar Demo, free for personal use: see public/fonts/rockstar-license.txt. */
 @font-face {
   font-family: Rockstar;
   src: url("/fonts/rockstar.woff2") format("woff2");
   font-weight: 800;
-  font-display: block;
+  font-display: swap;
 }
 @font-face {
   font-family: "DM Sans";

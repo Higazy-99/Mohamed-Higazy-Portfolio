@@ -141,7 +141,7 @@ const findings: Finding[] = [
     heuristics: ['Aesthetic and minimalist design', 'Consistency and standards'],
     issue: 'On the Incentive Program page, the bold red heading and the body text are not clearly separated. On the Daw Feature Film Track page, the description, the requirements and the conditions all look the same, in a plain white block on a black page.',
     impact: 'Users have to read every line to find the key rules, which causes fatigue and slows them down. The Daw page also does not match the look of the main site.',
-    rec: ['Increase the heading size and weight, and use a lighter gray for the body text, to build a clear hierarchy.', 'Align the Daw pages with the dark look and the color palette of the main site.', 'Use bolder headings and the accent colours for key numbers and rules, with more padding around the text.'],
+    rec: ['Increase the heading size and weight, and use a lighter gray for the body text, to build a clear hierarchy.', 'Align the Daw pages with the dark look and the color palette of the main site.', 'Use bolder headings and the accent colors for key numbers and rules, with more padding around the text.'],
     shots: [
       { src: 'incentive.webp', w: 1440, h: 1000, alt: 'The Incentive Program page with a red heading, a large text block and an image', caption: 'Incentive Program page' },
       { src: 'feature-track.webp', w: 452, h: 250, alt: 'The Feature Film Track terms in a white block on a black page', caption: 'Daw, Feature Film Track' },
@@ -213,7 +213,7 @@ const findings: Finding[] = [
   {
     n: 8, title: 'The Arabic language switch fails in some browsers', area: 'Navigation', severity: 'High',
     heuristics: ['Consistency and standards'],
-    issue: 'On the Abde\'a platform, switching to Arabic fails in some browsers, such as Chrome, and shows a display or technical error instead of the localised content.',
+    issue: 'On the Abde\'a platform, switching to Arabic fails in some browsers, such as Chrome, and shows a display or technical error instead of the localized content.',
     impact: 'Language switching is a basic feature that users expect to work everywhere. When it fails, they see the platform as broken or unreliable, which costs trust and can end the task.',
     rec: ['Run thorough cross-browser testing, so critical features, especially language switching, work on all officially supported browsers and devices before release.'],
     shots: [{ src: 'abdea-ar.webp', w: 448, h: 256, alt: 'The Abde\'a platform in Arabic', caption: 'Abde\'a in Arabic, the expected result' }],

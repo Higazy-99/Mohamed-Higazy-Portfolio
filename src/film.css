@@ -1,4 +1,4 @@
-/* Film Saudi UX audit case. Uses the site design system; only the accent and the severity colours are specific to this case. */
+/* Film Saudi UX audit case. Uses the site design system; only the accent and the severity colors are specific to this case. */
 
 .cs.film { --accent: #173a56; --m-accent: #8fb4d6; --sev-high: #c62828; --sev-med: #d99400; --sev-low: #3562b8; }
 .film .cs-meta { grid-template-columns: repeat(4, 1fr); row-gap: 20px; }

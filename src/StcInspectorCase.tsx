@@ -77,7 +77,7 @@ const roles: Role[] = [
       'Review and submit inspection report',
     ],
     groups: [
-      { name: 'Authenticate and initialise session', stories: [
+      { name: 'Authenticate and initialize session', stories: [
         'view a dashboard showing my assigned, accepted, and submitted tickets, so that I can keep track of all my tasks easily.',
         'see assignments plotted on a map view with distance indicators, so that I can prioritize nearby inspections efficiently.',
         'tap a ticket to review its full details (site name, type, contact, priority, and due time), so that I understand what’s required before accepting.',

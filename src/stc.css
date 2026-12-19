@@ -35,8 +35,8 @@
 .stc-roles small { display: block; margin-top: 16px; font-size: var(--fs-xs); font-weight: 600; color: var(--accent); }
 
 /* segmented controls */
-.stc-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
-.stc-seg button { min-height: 40px; padding: 8px 20px; border: 0; border-radius: 999px; background: transparent; font-size: var(--fs-sm); font-weight: 500; color: var(--ink); cursor: pointer; transition: background-color 200ms var(--ease), color 200ms var(--ease); }
+.stc-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: var(--btn-radius); background: var(--surface); }
+.stc-seg button { min-height: 40px; padding: 8px 20px; border: 0; border-radius: var(--btn-radius); background: transparent; font-size: var(--fs-sm); font-weight: 500; color: var(--ink); cursor: pointer; transition: background-color 200ms var(--ease), color 200ms var(--ease); }
 .has-cursor .stc-seg button { cursor: none; }
 .stc-seg button:hover { background: color-mix(in oklab, var(--accent) 8%, var(--surface)); }
 .stc-seg button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
@@ -137,7 +137,7 @@
 .stc-tags button:hover svg { translate: 0 2px; }
 .stc-tags button:focus-visible { outline-offset: 2px; }
 .stc-proto, #flows { scroll-margin-top: 96px; }
-.stc-more { margin-top: 12px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; font-size: var(--fs-xs); font-weight: 600; color: var(--accent); cursor: pointer; }
+.stc-more { margin-top: 12px; padding: 6px 14px; border: 1px solid var(--line); border-radius: var(--btn-radius); background: transparent; font-size: var(--fs-xs); font-weight: 600; color: var(--accent); cursor: pointer; }
 .has-cursor .stc-more { cursor: none; }
 .stc-more:hover { border-color: var(--accent); }
 .stc-tasks-btn { margin: 20px 0 0; }

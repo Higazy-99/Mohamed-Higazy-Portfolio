@@ -446,7 +446,7 @@ export default function StcInspectorCase({ onBack }: { onBack: () => void }) {
         </div>
         <div className="cs-panel" data-reveal>
           <span className="eyebrow">Status and next steps</span>
-          <p>The inspection app went live. I don’t have post-launch usage data, so this study focuses on the workflow we delivered.</p>
+          <p>The inspection app went live. As a consultancy team, we hand over at delivery, so post-launch data stays with the client. This study focuses on the workflow we delivered.</p>
           <p className="fid-gap">Not shown in these screens: Arabic and right-to-left layouts, offline use, and the Tickets, Audit and Settings areas of the app.</p>
         </div>
       </section>

@@ -225,6 +225,7 @@
 .studio-contact { grid-template-columns: 2fr 1fr; padding-bottom: 34px; background: #0b0c0d; }
 .studio-contact h2 { font: 400 clamp(62px,8vw,180px)/1.02 Anton, sans-serif; text-transform: uppercase; color: var(--accent); letter-spacing: -.012em; }
 .studio-contact > div:first-child a { font-size: clamp(17px,2vw,40px); letter-spacing: -.02em; }
+.studio-contact .availability { margin: 8px 0 18px; max-width: 46ch; font-size: clamp(15px,1.2vw,19px); line-height: 1.5; color: #bfc0ba; }
 .studio-contact nav { display: grid; }
 .studio-contact nav a { border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
 .studio-contact nav a, .studio-contact .signature a { margin: 0; color: white; }

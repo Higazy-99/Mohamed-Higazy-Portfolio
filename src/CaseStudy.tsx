@@ -12,7 +12,7 @@ const BASE = '/case/wijha';
 
 const meta = [
   { label: 'Project', value: 'Wijha – Dispatch Engine UX Design' },
-  { label: 'Role', value: 'CX / UX Designer' },
+  { label: 'Role', value: 'UX Designer' },
   { label: 'Sector', value: 'Service Ops' },
   { label: 'Type', value: 'UX concept · In progress' },
 ];
@@ -36,10 +36,10 @@ const problem = [
 ];
 
 const responsibilities = [
-  { title: 'Work Assignment & Routing', text: 'Registers incoming work items and routes them to the appropriate specialised team.' },
-  { title: 'Evaluating Resource Fit', text: 'Assesses specialised experience, current active workload, past performance speed, and skill match.' },
-  { title: 'Exceptions & Redistribution', text: 'Coordinates overrides due to sudden unavailability, leaves of absence, or potential conflicts of interest.' },
-  { title: 'Monitoring Availability', text: 'Tracks active leaves, specialised training schedules, temporary transfers, and current field presence.' },
+  { title: 'Work assignment and routing', text: 'Registers incoming work items and routes them to the appropriate specialised team.' },
+  { title: 'Evaluating resource fit', text: 'Assesses specialised experience, current active workload, past performance speed, and skill match.' },
+  { title: 'Exceptions and redistribution', text: 'Coordinates overrides due to sudden unavailability, leaves of absence, or potential conflicts of interest.' },
+  { title: 'Monitoring availability', text: 'Tracks active leaves, specialised training schedules, temporary transfers, and current field presence.' },
 ];
 
 const pains = [
@@ -80,10 +80,10 @@ const requirements: { icon: LucideIcon; text: string }[] = [
 ];
 
 const stages = [
-  { title: 'Align with Product', text: 'Aligned directly with the product team to understand the concept, scope, and intended role of Wijha before shaping the UX direction.' },
+  { title: 'Align with product', text: 'Aligned directly with the product team to understand the concept, scope, and intended role of Wijha before shaping the UX direction.' },
   { title: 'Explicit decision logic', text: 'Reviewed stakeholder questions and operational context to clarify the assignment problem and identify what the experience needed to make explicit.' },
-  { title: 'AI-Assisted Exploration', text: 'Used AI-assisted tools to rapidly explore early structures, interaction directions, and alternative ways to represent the dispatch concept.' },
-  { title: 'Shape the Initial Concept', text: 'Synthesised the explored directions into a preliminary UX concept, expressed through four POC screens rather than a final production design.' },
+  { title: 'AI-assisted exploration', text: 'Used AI-assisted tools to rapidly explore early structures, interaction directions, and alternative ways to represent the dispatch concept.' },
+  { title: 'Shape the initial concept', text: 'Synthesised the explored directions into a preliminary UX concept, expressed through four POC screens rather than a final production design.' },
 ];
 
 const decisions: { icon: LucideIcon; title: string; text: string }[] = [
@@ -110,19 +110,19 @@ type Screen = { id: string; title: string; subtitle: string; file: ScreenName; a
 const screens: Screen[] = [
   {
     id: 'operations',
-    title: 'Operations View',
+    title: 'Operations view',
     subtitle: 'The full picture before any action.',
     file: 'operations-view',
     alt: 'Wijha operations overview: summary tiles, assignment charts, latest decisions and available resources',
     points: [
-      { title: 'How cases are assigned', text: 'The ring chart compares automatic assignments with recommendations. The bars show how many cases each region handles.' },
-      { title: 'Investigator availability', text: 'Supervisors can check specialisation, city and current workload before assigning another case.' },
+      { title: 'How work items are assigned', text: 'The ring chart compares automatic assignments with recommendations. The bars show how many work items each region handles.' },
+      { title: 'Specialist availability', text: 'Supervisors can check specialisation, city and current workload before assigning another work item.' },
       { title: 'Outcomes sit next to volume', text: 'Showing recent decisions alongside active workload builds trust. Supervisors see the system working, not just claiming to.' },
     ],
   },
   {
     id: 'layers',
-    title: 'Layer Configuration',
+    title: 'Layer configuration',
     subtitle: 'Where judgement becomes configuration.',
     file: 'layer-configuration',
     alt: 'Wijha dispatch rules and layer configuration: eligibility rules, ranking weights, dispatch mode and decision layers',
@@ -134,19 +134,19 @@ const screens: Screen[] = [
   },
   {
     id: 'assignment',
-    title: 'Work Assignment',
+    title: 'Work assignment',
     subtitle: "See who qualifies, who ranks highest, and who didn't make it.",
     file: 'work-assignment',
     alt: 'Wijha work assignment: ranked eligible candidates, the top candidate profile and excluded candidates',
     points: [
-      { title: 'Top candidate gets a full profile card', text: 'The person a supervisor is about to act on deserves more than a table row.' },
-      { title: 'Ineligible rows stay visible, greyed', text: 'Showing who almost made it turns “trust me” into “see for yourself.”' },
+      { title: 'The top candidate gets a full profile card', text: 'The supervisor sees fit, workload and completion rate before assigning.' },
+      { title: 'Ineligible rows stay visible, greyed', text: 'Excluded candidates stay on screen with the rule that removed them, so the supervisor can check the logic.' },
       { title: 'Completion rate sits next to workload', text: "Fit isn't just specialty match. It's demonstrated capacity." },
     ],
   },
   {
     id: 'decision',
-    title: 'Assignment Decision',
+    title: 'Assignment decision',
     subtitle: 'The moment a supervisor commits, and the record begins.',
     file: 'assignment-decision',
     alt: 'Wijha assignment decision: recommendation, alternatives, decision summary, decision record and required reason field',

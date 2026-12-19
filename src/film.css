@@ -149,7 +149,7 @@
 .jm-opp { font-size: var(--fs-sm); font-weight: 500; line-height: 1.55; }
 .jm-cards { display: none; }
 .jm-tools { display: flex; justify-content: flex-end; margin-bottom: 12px; }
-.jm-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; font-size: var(--fs-sm); color: var(--ink); cursor: pointer; transition: border-color 200ms var(--ease); }
+.jm-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--btn-radius); background: transparent; font-size: var(--fs-sm); color: var(--ink); cursor: pointer; transition: border-color 200ms var(--ease); }
 .has-cursor .jm-btn { cursor: none; }
 .jm-btn:hover { border-color: var(--ink); }
 .jm-btn svg { transition: rotate 200ms var(--ease); }
@@ -614,8 +614,8 @@ html.is-modal:has(.film .fsd[open]) { scrollbar-gutter: stable; }
 /* ---------- Journey map and user flows share one section, with a switch ---------- */
 .fs-view-top { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: clamp(20px, 2.4vw, 32px); }
 .fs-view-top .eyebrow { margin-bottom: 0; }
-.fs-seg { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
-.fs-seg button { min-height: 44px; padding: 8px 20px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: var(--fs-sm); font-weight: 500; color: var(--ink); cursor: pointer; transition: background-color 200ms var(--ease), color 200ms var(--ease); }
+.fs-seg { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: var(--btn-radius); background: var(--surface); }
+.fs-seg button { min-height: 44px; padding: 8px 20px; border: 0; border-radius: var(--btn-radius); background: transparent; font: inherit; font-size: var(--fs-sm); font-weight: 500; color: var(--ink); cursor: pointer; transition: background-color 200ms var(--ease), color 200ms var(--ease); }
 .has-cursor .fs-seg button { cursor: none; }
 .fs-seg button:hover { background: color-mix(in oklab, var(--accent) 8%, var(--surface)); }
 .fs-seg button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }

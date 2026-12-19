@@ -1,4 +1,4 @@
-:root { --headline: Rockstar, Anton, sans-serif; }
+:root { --headline: Rockstar, Anton, sans-serif; --btn-radius: 0; /* Every text button is sharp, like the hero buttons. */ }
 .identity h1, .studio .slide h3, #main .cs-hero h1, #main .journey h2,
 .case-page .cs-finale h2, .studio-contact h2, .case-page .related-work-head h2 {
   font-family: var(--headline); font-weight: 800; font-synthesis: none;
@@ -52,7 +52,7 @@
   margin: auto; background: #17191b; border-radius: 14px; border: 1px solid #fff3; overscroll-behavior: contain;
 }
 .screen-detail::backdrop { background: #000d; }
-.screen-detail button { position: sticky; top: 6px; display: block; margin: 6px 0 8px auto; border-radius: 22px; background: var(--accent); color: #101112; padding: 10px 18px; }
+.screen-detail button { position: sticky; top: 6px; display: block; margin: 6px 0 8px auto; border-radius: var(--btn-radius); background: var(--accent); color: #101112; padding: 10px 18px; }
 .journey .screen-detail img { max-height: none; max-width: 100%; width: auto; margin: auto; }
 html:has(.screen-detail[open]) { overflow: hidden; }
 
@@ -210,7 +210,7 @@ html:has(.screen-detail[open]) { overflow: hidden; }
 .opening.finished { clip-path:inset(0 0 100%); }
 .opening > span { position:absolute; top:5vw; right:6vw; font:500 clamp(32px,7vw,125px)/1 'DM Sans',sans-serif; font-variant-numeric:tabular-nums; }
 .opening strong { position:absolute; left:6vw; bottom:6vw; height:1em; overflow:hidden; font:800 min(12.8vw,25svh)/1 var(--headline); text-transform:uppercase; }
-.opening i { display:block; font-style:normal; animation:roll-words 3.2s both; }
+.opening i { display:block; font-style:normal; animation:roll-words 1.6s both; }
 @keyframes roll-words { 0%,21% { transform:none; } 36%,55% {transform:translateY(-100%)} 72%,100% {transform:translateY(-200%)} }
 @media(prefers-reduced-motion:reduce) { .opening {display:none} .quotes figure,.partners img,.partners li::before { transition:none; } }
 

@@ -60,13 +60,11 @@
 .orbit g { transform-origin: center; }
 .orbit-wheel > circle:first-child { opacity:.55; }
 .hero-lab { display:none; }
-.signal { display:flex; align-items:center; gap:8px; position:fixed; z-index:90; bottom:18px; right:18px; padding:10px 14px; border:1px solid #ffffff38; color:#e2e5dc; border-radius:30px; background:#141618ef; cursor:pointer; font:500 13px 'DM Sans',sans-serif; }
-.signal[aria-pressed=true],.signal:hover { color:#d6ff3c; border-color:#d6ff3c80; }
 .letter-word,.letter-word > span { display:inline-block; }
 .practice details p:last-child { padding-bottom:24px; }
 .journey-index button span { display:none; }
 @media(min-width:1160px) {
-  .journey-index button { width:auto; padding:0 16px; border-radius:30px; font-size:13px; transition:background .25s,color .25s; }
+  .journey-index button { width:auto; padding:0 16px; border-radius:var(--btn-radius); font-size:13px; transition:background .25s,color .25s; }
   .journey-index button span { display:inline; margin-left:8px; }
   .journey-index > span { max-width:16ch; }
 }
@@ -86,8 +84,6 @@
 .case-page .related-project-title { line-height:1.35; }
 @media(max-width:1024px) and (orientation:portrait), (max-width:760px) {
   .orbit { top:auto; bottom:6%; width:min(88vw,40svh); translate:-50% 0; }
-  .signal { padding:11px; bottom:10px; right:9px; }
-  .signal span {display:none}
   .stage .strip { padding-right:55px; }
   .stage .spot { min-width:0; }
   .stage .spot strong { font-size:clamp(13px,3.8vw,18px); }

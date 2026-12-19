@@ -1,3 +1,4 @@
+import { RtlTag } from './RtlTag';
 import CaseCover from './CaseCover';
 import WijhaWindow, { type ScreenName } from './WijhaWindow';
 import CaseJourney from './CaseJourney';
@@ -500,6 +501,7 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
                 <span>{String(index + 1).padStart(2, '0')} / 04</span>
                 <h3 id={`cs-${screen.id}`}>{screen.title}</h3>
                 <p className="cs-screen-sub">{screen.subtitle}</p>
+                <RtlTag/>
                 <ul className="cs-points">
                   {screen.points.map((point) => <li key={point.title}><h4>{point.title}</h4><p>{point.text}</p></li>)}
                 </ul>

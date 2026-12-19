@@ -3,6 +3,13 @@
   src: url("/fonts/anton.woff2") format("woff2");
   font-display: swap;
 }
+/* Display face for headlines (var(--headline) in editorial.css); Anton stays as its fallback. Rockstar Demo, free for personal use: see public/fonts/rockstar-license.txt. */
+@font-face {
+  font-family: Rockstar;
+  src: url("/fonts/rockstar.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
 @font-face {
   font-family: "DM Sans";
   src: url("/fonts/dm-sans.woff2") format("woff2");

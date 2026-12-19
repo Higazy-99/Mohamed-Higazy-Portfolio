@@ -244,26 +244,33 @@ function Curve() {
 }
 
 function JourneyGrid() {
-  const rows: { label: string; render: (stage: Stage) => ReactNode }[] = [
-    { label: 'Story', render: (s) => <p>{s.story}</p> },
-    { label: 'Actions', render: (s) => <ul>{s.actions.map((a) => <li key={a}>{a}</li>)}</ul> },
+  const [open, setOpen] = useState(false);
+  /* Collapsed, the map shows each stage, how the fan feels and the emotion curve; the rest opens with one button, as in the Film Saudi journey. */
+  const rows: { label: string; detail?: boolean; render: (stage: Stage) => ReactNode }[] = [
+    { label: 'Story', detail: true, render: (s) => <p>{s.story}</p> },
+    { label: 'Actions', detail: true, render: (s) => <ul>{s.actions.map((a) => <li key={a}>{a}</li>)}</ul> },
     { label: 'Feelings', render: (s) => <p className="fid-feeling">{s.feeling}</p> },
-    { label: 'Touchpoints', render: (s) => <ul className="fid-tags">{s.touchpoints.map((a) => <li key={a}>{a}</li>)}</ul> },
-    { label: 'Pain points', render: (s) => <ul className="fid-pains">{s.pains.map((a) => <li key={a}>{a}</li>)}</ul> },
+    { label: 'Touchpoints', detail: true, render: (s) => <ul className="fid-tags">{s.touchpoints.map((a) => <li key={a}>{a}</li>)}</ul> },
+    { label: 'Pain points', detail: true, render: (s) => <ul className="fid-pains">{s.pains.map((a) => <li key={a}>{a}</li>)}</ul> },
   ];
   const insight = { label: 'Benchmark insight', render: (s: Stage) => <p className="fid-insight">{s.insight}</p> };
   const [atEnd, setAtEnd] = useState(false);
   return (
     <div className="fid-journey-block">
-    <p className="fid-scroll-hint" id="fid-journey-hint">Scroll sideways to see all eight stages</p>
+    <div className="jm-tools fid-journey-tools">
+      <p className="fid-scroll-hint" id="fid-journey-hint">Scroll sideways to see all eight stages</p>
+      <button type="button" className="jm-btn" aria-expanded={open} aria-controls="fid-journey-grid" onClick={() => setOpen((v) => !v)} data-magnetic>
+        {open ? 'Hide full journey' : 'Show full journey'}
+      </button>
+    </div>
     <div className="fid-journey-frame" data-end={atEnd ? 'true' : undefined}>
     <div className="fid-journey-scroll" tabIndex={0} role="region" aria-labelledby="fid-journey" aria-describedby="fid-journey-hint" onScroll={(e) => { const el = e.currentTarget; setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 8); }}>
-      <div className="fid-journey">
+      <div className="fid-journey" id="fid-journey-grid">
         <div className="fid-label fid-corner">Stage</div>
         {stages.map((stage, index) => (
           <div key={stage.name} className="fid-cell fid-stage"><span>{String(index + 1).padStart(2, '0')}</span><h3>{stage.name}</h3></div>
         ))}
-        {rows.map((row) => (
+        {rows.filter((row) => open || !row.detail).map((row) => (
           <div key={row.label} className="fid-row">
             <div className="fid-label">{row.label}</div>
             {stages.map((stage) => <div key={stage.name} className="fid-cell">{row.render(stage)}</div>)}
@@ -271,10 +278,10 @@ function JourneyGrid() {
         ))}
         <div className="fid-label">Emotion</div>
         <Curve />
-        <div className="fid-row">
+        {open && <div className="fid-row">
           <div className="fid-label">{insight.label}</div>
           {stages.map((stage) => <div key={stage.name} className="fid-cell">{insight.render(stage)}</div>)}
-        </div>
+        </div>}
       </div>
     </div>
     </div>
@@ -290,13 +297,16 @@ function JourneyCards() {
           <div className="fid-stage-top"><span>{String(index + 1).padStart(2, '0')}</span><h3>{stage.name}</h3></div>
           <div className="fid-meter" role="img" aria-label={`Emotion: ${stage.feeling}`}><i style={{ width: `${Math.round(stage.mood * 100)}%` }} /></div>
           <p className="fid-feeling">{stage.feeling}</p>
-          <p>{stage.story}</p>
-          <dl>
-            <div><dt>Actions</dt><dd>{stage.actions.join(' · ')}</dd></div>
-            <div><dt>Touchpoints</dt><dd>{stage.touchpoints.join(' · ')}</dd></div>
-            <div><dt>Pain points</dt><dd>{stage.pains.join(' · ')}</dd></div>
-            <div><dt>Benchmark insight</dt><dd>{stage.insight}</dd></div>
-          </dl>
+          <details className="fid-more">
+            <summary className="btn btn-line"><span className="when-closed">See details</span><span className="when-open">Hide details</span><span className="sr-only"> for {stage.name}</span></summary>
+            <p>{stage.story}</p>
+            <dl>
+              <div><dt>Actions</dt><dd>{stage.actions.join(' · ')}</dd></div>
+              <div><dt>Touchpoints</dt><dd>{stage.touchpoints.join(' · ')}</dd></div>
+              <div><dt>Pain points</dt><dd>{stage.pains.join(' · ')}</dd></div>
+              <div><dt>Benchmark insight</dt><dd>{stage.insight}</dd></div>
+            </dl>
+          </details>
         </li>
       ))}
     </ol>

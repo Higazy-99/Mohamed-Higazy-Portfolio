@@ -707,7 +707,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
         <div className="partners">
           <h3>Teams I’ve worked with</h3>
           <ul data-reveal>{clients.map((client, i) =>
-            <li key={client.name} tabIndex={0} style={{transitionDelay: (i % 7) * 65 + "ms"}}><img loading="lazy" src={client.src} alt={client.name}/></li>)}</ul>
+            <li key={client.name} style={{transitionDelay: (i % 7) * 65 + "ms"}}><img loading="lazy" src={client.src} alt={client.name}/></li>)}</ul>
         </div>
       </section>
       <section id="process" className="practice">

@@ -5,8 +5,10 @@ import { CaseSummary, useFoldList } from './MobileCase';
 import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowUpRight, BarChart3, Bell, CalendarCheck, Check, CircleCheck, ClipboardList, Compass, DoorOpen, Gift, HeartHandshake, LayoutDashboard, Lightbulb, MapPin, MessageSquareText, Minus, Navigation, PenLine, QrCode, Search, Smartphone, Sparkles, Star, Target, Ticket, Trophy, UserCheck, Users, X, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { Zoomable } from './CaseStudy';
 import './bookfair.css';
+import './case-layers.css';
 
 /* Experience design case: Smart Book Fair, an end-to-end concept for the digital visitor experience (concept delivered May 2025).
    One chain runs through the page: problem -> objective -> feature -> measure. A concept: no results, targets or decisions are claimed.
@@ -20,13 +22,13 @@ const meta = [
   { label: 'Role', value: 'UX Designer' },
   { label: 'Team', value: 'With a Product Designer (UI)' },
   { label: 'Scope', value: 'Experience strategy, visitor journey, features and admin dashboard' },
-  { label: 'Status', value: 'Concept delivered' },
+  { label: 'Status', value: 'Delivered, not yet tested' },
 ];
 
 const summary = [
   { label: 'The problem', text: "Visitors needed one experience from the QR scan at the entrance to the exit survey, with crowd management built in." },
   { label: 'What I did', text: "The experience strategy, the four-stage visitor journey, the feature set and the dashboard modules. A Product Designer created the UI." },
-  { label: 'Outcome', text: "Concept delivered to the Commission in May 2025, not yet tested with visitors." },
+  { label: 'Outcome', text: "Concept delivered to the Commission in May 2025. Not yet tested with visitors." },
 ];
 
 const stats = [
@@ -265,340 +267,217 @@ function FeatureHead({ index, id, title, lead, solves, badge, onDark }: { index:
   );
 }
 
+/* Smart Book Fair in two layers: the story stays open, the original sections fold under "Full process". */
+
+const mkToc = [
+  ['context', 'Context'],
+  ['role', 'My role'],
+  ['decisions-key', 'Decisions'],
+  ['measures', 'Measures'],
+  ['outcome', 'Outcome'],
+  ['process', 'Full process'],
+];
+
+type BfPin = { x: number; y: number; note: string };
+type BfShot = { key: keyof typeof shots; label: string; top?: boolean; pin: BfPin };
+type BfStage =
+  | { kind: 'web'; label: string; src: string; alt: string; w: number; h: number; pins: BfPin[] }
+  | { kind: 'pair'; shots: BfShot[] }
+  | { kind: 'solo'; key: keyof typeof shots; label: string; top?: boolean; pins: BfPin[] };
+
+/* Each decision with the problem it answers and the screens where it shows. */
+const decStages: { solves: string; stage: BfStage }[] = [
+  { solves: 'Journey stage 01 · Entry point', stage: { kind: 'web', label: 'The entry point', src: 'entry-point.webp', w: 2000, h: 1125, alt: 'A visitor holds a phone in front of a "Scan here" kiosk with a touch screen, next to shelves of books.', pins: [
+    { x: 36, y: 50, note: 'On arrival, the visitor scans the QR code, and the digital experience starts.' },
+    { x: 61, y: 66, note: 'A Scan here kiosk at the entrance.' },
+  ] } },
+  { solves: compact[0].solves, stage: { kind: 'pair', shots: [
+    { key: 'request', label: 'Request a signing', pin: { x: 48, y: 92, note: 'Visitors book a timed slot at a book signing in the app and receive a digital ticket.' } },
+    { key: 'checkin', label: 'Check in at the slot', pin: { x: 66, y: 54.6, note: "The countdown is the time left until the visitor's slot opens, and the figure beside it is their place in that group's check-in order." } },
+  ] } },
+  { solves: wayfinding.solves, stage: { kind: 'pair', shots: [
+    { key: 'map', label: 'Live map', pin: { x: 66, y: 79, note: 'The live map shows the pavilions as flags, with a route from where the visitor stands to the chosen pavilion.' } },
+    { key: 'ar', label: 'AR guidance · phase 3', pin: { x: 16, y: 51.6, note: 'In phase 3, AR guidance is added on top: a camera view with arrows on the floor.' } },
+  ] } },
+  { solves: rewards.solves, stage: { kind: 'solo', key: 'home', label: 'Home · points and competitions', top: true, pins: [
+    { x: 95, y: 39, note: "The visitor's level and points total." },
+    { x: 50, y: 33.9, note: 'Competitions sit on the home screen, next to the points.' },
+  ] } },
+];
+
+const fold = [
+  { id: 'fp-overview', label: 'Overview, context and objectives', meta: 'The brief · 4 objectives · a secondary loyalty objective' },
+  { id: 'fp-start', label: 'Starting point: competitors, sources and assumptions', meta: '5 apps × 6 capabilities · 3 public sources · 5 assumptions to validate' },
+  { id: 'fp-journey', label: 'Walkthrough, visitor journey and user flow', meta: 'Guided walkthrough · 4-stage journey map · signing flow in 8 steps' },
+  { id: 'fp-features', label: 'Five features in detail', meta: 'Each with its screens, value for visitor and organizer, and a measure' },
+  { id: 'fp-dashboard', label: 'The admin dashboard', meta: '6 modules, each fed by a feature' },
+  { id: 'fp-phasing', label: 'Phasing', meta: '3 phases, from the QR ticket to AR wayfinding' },
+  { id: 'fp-risks', label: 'Risks and open questions', meta: '7 things that could go wrong, with a mitigation each' },
+];
+
 function BookFairCase({ onBack }: { onBack: () => void }) {
   const riskFold = useFoldList('bf-risk');
   const [view, setView] = useState<'journey' | 'flow'>('journey');
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const setFold = (id: string, value: boolean) => setOpen((o) => ({ ...o, [id]: value }));
+  const allOpen = fold.every((f) => open[f.id]);
+  const reveal = (id: string) => {
+    setFold(id, true);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.getElementById(id)?.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => el.classList.add('is-visible', 'in', 'revealed'));
+      document.getElementById(id)?.scrollIntoView({ block: 'start' });
+    }));
+  };
+  const More = ({ to, children }: { to: string; children: string }) => (
+    <button type="button" className="stc-more mk-more" onClick={() => reveal(to)} data-magnetic>{children} <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></button>
+  );
+  const mkMeta = meta.filter((m) => ['Year', 'Role', 'Team', 'Status'].includes(m.label));
+  const phone = (key: keyof typeof shots, top: boolean | undefined, pins: BfPin[], start: number) => {
+    const s = shots[key];
+    return (
+      <div className={`mk-frame${top ? ' is-top' : ''}`}>
+        <img src={`${BASE}/${s.src}`} alt={s.alt} width={s.w} height={s.h} loading="lazy" />
+        {pins.map((p, i) => <span key={p.note} className="mk-pin" style={{ left: `${p.x}%`, top: `${p.y}%` }} aria-hidden="true">{start + i}</span>)}
+      </div>
+    );
+  };
   return (
-    <article className="cs bf" aria-labelledby="bf-title">
+    <article className="cs bf mk" aria-labelledby="bf-title">
       <header className="cs-hero">
-        <p className="eyebrow">Experience design · Digital visitor experience · 2025</p>
+        <p className="eyebrow">Experience design · Digital visitor experience · Cultural events</p>
         <h1 id="bf-title">Smart Book Fair</h1>
         <p className="case-subtitle">An end-to-end concept for the digital visitor experience.</p>
         <p className="cs-lead">For the Literature, Publishing &amp; Translation Commission, I shaped how visitors move through the fair, from the QR scan at the entrance to the exit survey, and how organizers manage crowds and rewards from one dashboard.</p>
         <CaseSummary items={summary}/>
         <dl className="cs-meta">
-          {meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
+          {mkMeta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
         <CaseCover project="book-fair"/>
-        <dl className="fid-stats bf-stats">
-          {stats.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
+        <dl className="mk-tldr" aria-label="In short">
+          {summary.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.text}</dd></div>)}
         </dl>
         <nav className="cs-toc" aria-label="In this case study">
-          <a href="#walkthrough">Walkthrough</a>
-          {toc.map(([id, label]) => <a key={id} href={`#${id}`} data-magnetic>{label}</a>)}
-          <a href="#outcome">Outcome</a>
+          {mkToc.map(([id, label]) => <a key={id} href={`#${id}`} data-magnetic>{label}</a>)}
         </nav>
+        <p className="mk-read">The story reads in about 5 minutes. The full concept is folded at the end.</p>
       </header>
-      <CaseJourney project="book-fair"/>
 
-      {/* 01 Overview */}
-      <section className="cs-section" id="overview" aria-labelledby="bf-overview">
-        <div className="cs-two">
-          <header data-reveal>
-            <span className="eyebrow">01 · Overview</span>
-            <h2 id="bf-overview">From the QR scan <em>to the exit</em></h2>
-          </header>
-          <p className="bf-overview-text" data-reveal>Digital tools that give visitors ease of access, navigation and interaction with the fair, with rewards and crowd management built in. The experience starts with the QR scan at the entrance and continues until the exit survey.</p>
-        </div>
-        <h3 className="bf-sub" data-reveal>Context</h3>
-        <p className="bf-context" data-reveal>A concept I developed for the Literature, Publishing &amp; Translation Commission and delivered in May 2025. The goal was to give the Commission one end-to-end visitor experience to align on before any detailed design or build. The phasing is my recommendation, not part of the original brief.</p>
-        <h3 className="bf-sub" data-reveal>Four objectives</h3>
-        <ol className="bf-objectives is-four">
-          {objectives.map((item, index) => (
-            <li key={item.title} data-reveal style={{ transitionDelay: `${index * 80}ms` }}>
-              <span className="bf-ico" aria-hidden="true"><item.icon size={22} strokeWidth={1.6} /></span>
-              <b>{num(index)}</b>
-              <h4>{item.title}</h4>
-              <p>{item.text}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="bf-note" data-reveal><HeartHandshake size={16} strokeWidth={1.8} aria-hidden="true" /><span>A secondary objective, strengthening loyalty to the fairs, is tied to one touchpoint only: the offers at the exit, such as discounts for the next fair or offers from partner bookshops.</span></p>
-      </section>
-
-      {/* 02 Challenge: dark band, each problem linked to its objective */}
-      <section className="cs-band bf-challenge" id="challenge" aria-labelledby="bf-challenge">
-        <div className="cs-band-inner">
-          <span className="eyebrow" data-reveal>02 · The challenge</span>
-          <h2 id="bf-challenge" data-reveal>Four problems the experience sets out to solve</h2>
-          <ol className="bf-problems">
-            {challenges.map((item, index) => (
-              <li key={item.title} data-reveal style={{ transitionDelay: `${(index % 2) * 80}ms` }}>
-                <span className="bf-problem-no" aria-hidden="true">{num(index)}</span>
-                <span className="bf-ico is-dark" aria-hidden="true"><item.icon size={22} strokeWidth={1.6} /></span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-                <p className="bf-problem-goal"><b>Objective</b>{item.objective}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 03 Starting point: what exists, and what has to be tested */}
-      <section className="cs-section" id="start" aria-labelledby="bf-start">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">03 · Starting point</span>
-          <h2 id="bf-start">What exists today, <em>and what to test</em></h2>
+      <section className="cs-section" id="context" aria-labelledby="bf-context">
+        <header className="mk-head" data-reveal>
+          <span className="eyebrow">01 · Context</span>
+          <h2 id="bf-context">Four problems, <em>one visitor experience</em></h2>
+          <div className="mk-head-aside">
+            <p>A concept I developed for the Literature, Publishing &amp; Translation Commission and delivered in May 2025. The goal was to give the Commission one end-to-end visitor experience to align on before any detailed design or build.</p>
+            <p className="mk-small">The experience starts with the QR scan at the entrance and continues until the exit survey.</p>
+          </div>
         </header>
-        <h3 className="bf-sub bf-sub-first" data-reveal>Competitive analysis: five event and exhibition apps</h3>
-        <p className="bf-insight" data-reveal><Lightbulb size={18} strokeWidth={1.8} aria-hidden="true" /><span>No single platform covers all six capabilities. Event apps such as Whova, PheedLoop and Cvent cover the live map, rewards, booking and surveys, but none offers AR navigation, and crowd management is partial at best. Navigine covers indoor navigation, but not the event side. Smart Book Fair combines all six in one experience designed for book fairs, with AR arriving in phase 3.</span></p>
-        <SeeAll label="See the full comparison">
-        <p className="bf-scroll-hint" id="bf-matrix-hint">Swipe sideways to see all six capabilities.</p>
-        <div className="bf-matrix-scroll" role="region" aria-label="Competitor feature comparison, scrolls sideways on small screens" aria-describedby="bf-matrix-hint" tabIndex={0}>
-          <table className="bf-matrix">
-            <caption className="sr-only">Six capabilities compared across five event and exhibition apps and Smart Book Fair</caption>
-            <thead>
-              <tr><th scope="col">App</th>{capabilities.map((name) => <th key={name} scope="col">{name}</th>)}</tr>
-            </thead>
-            <tbody>
-              {matrix.map((row) => (
-                <tr key={row.app} className={row.ours ? 'is-ours' : undefined}>
-                  <th scope="row"><b>{row.app}</b><small>{row.kind}</small></th>
-                  {row.cells.map(([mark, note], i) => (
-                    <td key={capabilities[i]} data-label={capabilities[i]}>
-                      <span className={`bf-m is-${mark}`}>
-                        {mark === 'yes' ? <Check size={15} strokeWidth={2.6} aria-hidden="true" /> : mark === 'no' ? <X size={15} strokeWidth={2.6} aria-hidden="true" /> : <Minus size={15} strokeWidth={2.6} aria-hidden="true" />}
-                        <span className={note || mark === 'partial' ? undefined : 'sr-only'}>{note ?? (mark === 'yes' ? 'Yes' : mark === 'no' ? 'No' : 'Partial')}</span>
-                      </span>
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <small className="bf-compact-note">Feature comparison as of May 2025, based on each product's public website.</small>
-        </SeeAll>
-
-        <h3 className="bf-sub" data-reveal>Public sources</h3>
-        <ol className="bf-research">
-          {research.map((item, index) => (
-            <li key={item.source} data-reveal style={{ transitionDelay: `${index * 80}ms` }}>
-              <span>{num(index)}</span>
-              <p>{item.text}</p>
-              <a href={item.href} target="_blank" rel="noopener noreferrer">Source: {item.source}<span className="sr-only"> (opens in a new tab)</span> <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" /></a>
-            </li>
-          ))}
-        </ol>
-
-        <h3 className="bf-sub" data-reveal>Assumptions and how I would validate them</h3>
-        <div className="bf-matrix-scroll bf-table-wrap" data-reveal>
-          <table className="bf-table">
-            <caption className="sr-only">Five assumptions behind the concept and how each would be validated</caption>
-            <thead><tr><th scope="col">Assumption</th><th scope="col">How I would validate it</th></tr></thead>
-            <tbody>
-              {assumptions.map((row) => (
-                <tr key={row.assumption}>
-                  <th scope="row">{row.assumption}</th>
-                  <td data-label="How I would validate it">{row.test}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* 04 Key decisions */}
-      <section className="cs-section" id="decisions" aria-labelledby="bf-decisions">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">04 · Key decisions</span>
-          <h2 id="bf-decisions">Four decisions, <em>and what each one costs</em></h2>
-        </header>
-        <ol className="bf-objectives is-two">
-          {decisions.map((item, index) => (
-            <li key={item.title} data-reveal style={{ transitionDelay: `${(index % 2) * 80}ms` }}>
+        <ol className="mk-probs" data-reveal>
+          {challenges.map((item, index) => (
+            <li key={item.title}>
               <span className="bf-ico" aria-hidden="true"><item.icon size={22} strokeWidth={1.6} /></span>
               <b>{num(index)}</b>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
-              <p className="bf-tradeoff"><strong>Trade-off</strong> {item.tradeoff}</p>
+              <p className="mk-obj"><small>Objective</small>{item.objective}</p>
             </li>
+          ))}
+        </ol>
+        <div className="mk-foot" data-reveal>
+          <p>One chain runs through the concept: each problem has an objective, a feature that answers it and a measure of success.</p>
+          <More to="fp-start">See what exists today</More>
+        </div>
+      </section>
+
+      <section className="cs-section mk-role" id="role" aria-labelledby="bf-role">
+        <header className="mk-head" data-reveal>
+          <span className="eyebrow">02 · My role</span>
+          <h2 id="bf-role">The experience strategy, <em>end to end</em></h2>
+          <div className="mk-head-aside">
+            <p>I shaped the experience strategy, the four-stage visitor journey, the feature set and the six dashboard modules. The phasing is my recommendation, not part of the original brief.</p>
+            <p className="mk-small">The UI screens were designed by the Product Designer on the team.</p>
+            <More to="fp-journey">See the visitor journey</More>
+          </div>
+        </header>
+        <ol className="mk-chain" data-reveal aria-label="From journey to phases">
+          {[['4', 'Journey stages', 'QR scan to exit survey'], ['5', 'Key features', 'each with a measure'], ['6', 'Dashboard modules', 'fed by the features'], ['3', 'Phases', 'my recommendation']].map(([n, l, sub]) => (
+            <li key={l}><b>{n}</b><span>{l}</span><small>{sub}</small></li>
           ))}
         </ol>
       </section>
 
-      {/* 05 Journey map: four stages, 01 to 04 */}
-      <section className="cs-section" id="journey" aria-labelledby="bf-journey">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">05 · Visitor journey and user flow</span>
-          <h2 id="bf-journey">The visitor journey, <em>from the QR scan to the exit</em></h2>
-          <p>The journey shows the full concept across all three phases. Features that arrive later are marked with their phase.</p>
+      <section className="cs-section mk-decs" id="decisions-key" aria-labelledby="bf-decs">
+        <header className="mk-head" data-reveal>
+          <span className="eyebrow">03 · Key decisions</span>
+          <h2 id="bf-decs">Four decisions, <em>and what each one costs</em></h2>
+          <div className="mk-head-aside">
+            <p>Each decision comes with what it costs. The screens show where each one lands.</p>
+            <More to="fp-features">See the five features in detail</More>
+          </div>
         </header>
-        <div className="bf-seg" role="group" aria-label="Journey view" data-reveal>
-          <button type="button" aria-pressed={view === 'journey'} aria-controls="bf-view-journey" onClick={() => setView('journey')} data-magnetic>Journey map</button>
-          <button type="button" aria-pressed={view === 'flow'} aria-controls="bf-view-flow" onClick={() => setView('flow')} data-magnetic>User flow: booking a book signing</button>
-        </div>
-        <div id="bf-view-journey" hidden={view !== 'journey'}>
-        <div className="bf-jm-scroll" role="region" aria-label="Visitor journey map, scrolls sideways on small screens" tabIndex={0}>
-          <div className="bf-jm" role="table" aria-label="Visitor journey map: four stages from the QR scan to the exit">
-            <div className="bf-jm-row" role="row">
-              <div className="bf-jm-label" role="columnheader">Stage</div>
-              {journey.map((stage, index) => (
-                <div key={stage.title} className={`bf-jm-cell bf-jm-stage is-s${index + 1}`} role="columnheader">
-                  <span className="bf-jm-ico" aria-hidden="true"><stage.icon size={20} strokeWidth={1.7} /></span>
-                  <small>{stageNo(index)} · {stage.tag}</small>
-                  <h3>{stage.title}</h3>
+        <ol className="mk-dec">
+          {decisions.map((item, index) => {
+            const { solves, stage } = decStages[index];
+            return (
+              <li key={item.title} className={`mk-find${index % 2 ? ' is-flip' : ''}`}>
+                <div className="mk-dec-txt" data-reveal>
+                  <span className="mk-dec-n">{num(index)}</span>
+                  <h3>{item.title}</h3>
+                  <p className="mk-tags"><span>{solves}</span></p>
+                  <p className="mk-we">{item.text}</p>
+                  <dl className="mk-why"><div><dt>Trade-off</dt><dd>{item.tradeoff}</dd></div></dl>
                 </div>
-              ))}
-            </div>
-            <div className="bf-jm-row" role="row">
-              <div className="bf-jm-label" role="rowheader">The visitor</div>
-              {journey.map((stage) => <div key={stage.title} className="bf-jm-cell" role="cell"><ul>{stage.does.map((item) => <li key={item}>{item}</li>)}</ul></div>)}
-            </div>
-            <div className="bf-jm-row" role="row">
-              <div className="bf-jm-label" role="rowheader">The app</div>
-              {journey.map((stage) => <div key={stage.title} className="bf-jm-cell" role="cell"><ul>{stage.app.map((item) => <li key={item}>{item}</li>)}</ul></div>)}
-            </div>
-            <div className="bf-jm-row" role="row">
-              <div className="bf-jm-label" role="rowheader">Touchpoints</div>
-              {journey.map((stage) => <div key={stage.title} className="bf-jm-cell" role="cell"><ul className="bf-jm-tags">{stage.touchpoints.map((item) => <li key={item}>{item}</li>)}</ul></div>)}
-            </div>
-            <div className="bf-jm-row" role="row">
-              <div className="bf-jm-label" role="rowheader">Points and rewards</div>
-              {journey.map((stage) => <div key={stage.title} className="bf-jm-cell is-points" role="cell"><p>{stage.points}</p></div>)}
-            </div>
-            <div className="bf-jm-row" role="row">
-              <div className="bf-jm-label" role="rowheader">For the organizer</div>
-              {journey.map((stage) => <div key={stage.title} className="bf-jm-cell is-org" role="cell"><p>{stage.organizer}</p></div>)}
-            </div>
-          </div>
-        </div>
-        <ol className="bf-jm-cards">
-          {journey.map((stage, index) => (
-            <li key={stage.title} className={`is-s${index + 1}`}>
-              <div className="bf-jm-cardhead"><span className="bf-jm-ico" aria-hidden="true"><stage.icon size={20} strokeWidth={1.7} /></span><div><small>{stageNo(index)} · {stage.tag}</small><h3>{stage.title}</h3></div></div>
-              <dl>
-                <div><dt>The visitor</dt><dd><ul>{stage.does.map((item) => <li key={item}>{item}</li>)}</ul></dd></div>
-                <div><dt>The app</dt><dd><ul>{stage.app.map((item) => <li key={item}>{item}</li>)}</ul></dd></div>
-                <div><dt>Touchpoints</dt><dd>{stage.touchpoints.join(' · ')}</dd></div>
-                <div><dt>Points and rewards</dt><dd>{stage.points}</dd></div>
-                <div><dt>For the organizer</dt><dd>{stage.organizer}</dd></div>
-              </dl>
-            </li>
-          ))}
-        </ol>
-        </div>
-        <div id="bf-view-flow" hidden={view !== 'flow'}>
-          <div className="bf-phases-scroll" role="region" aria-label="User flow: booking a book signing, scrolls sideways on small screens" tabIndex={0}>
-            <ol className="bf-phases">
-              {flowPhases.map((phase, p) => (
-                <li key={phase.phase} className={`is-s${p + 1}`}>
-                  <span className="bf-phase-name">{p + 1} · {phase.phase}</span>
-                  <ol>
-                    {phase.steps.map((step, i) => (
-                      <li key={step.title}>
-                        <span className="bf-step-ico" aria-hidden="true"><step.icon size={24} strokeWidth={1.7} /></span>
-                        <small>Step {p * 2 + i + 1}</small>
-                        <h3>{step.title}</h3>
-                        <p>{step.text}</p>
-                      </li>
+                {stage.kind === 'web' && (
+                  <div className="mk-stage is-one" data-reveal>
+                    <figure>
+                      <figcaption className="mk-shot-label">{stage.label}</figcaption>
+                      <div className="mk-frame is-web">
+                        <img src={`${BASE}/${stage.src}`} alt={stage.alt} width={stage.w} height={stage.h} loading="lazy" />
+                        {stage.pins.map((p, i) => <span key={p.note} className="mk-pin" style={{ left: `${p.x}%`, top: `${p.y}%` }} aria-hidden="true">{i + 1}</span>)}
+                      </div>
+                      <ol className="mk-pin-notes">{stage.pins.map((p, i) => <li key={p.note}><b aria-hidden="true">{i + 1}</b>{p.note}</li>)}</ol>
+                    </figure>
+                  </div>
+                )}
+                {stage.kind === 'pair' && (
+                  <div className="mk-stage is-phone" data-reveal>
+                    {stage.shots.map((shot, si) => (
+                      <figure key={shot.key}>
+                        <figcaption className="mk-shot-label">{shot.label}</figcaption>
+                        {phone(shot.key, shot.top, [shot.pin], si + 1)}
+                        <p className="mk-shot-note"><b aria-hidden="true">{si + 1}</b>{shot.pin.note}</p>
+                      </figure>
                     ))}
-                  </ol>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <p className="bf-insight"><Lightbulb size={18} strokeWidth={1.8} aria-hidden="true" /><span>One flow connects four parts of the concept: book signing, the live map, the rewards system and micro-ratings. This is what makes the experience one system, not separate features.</span></p>
-        </div>
-        <figure className="bf-entry" data-reveal>
-          <Zoomable src={`${BASE}/entry-point.webp`} alt='A visitor holds a phone in front of a "Scan here" kiosk with a touch screen, next to shelves of books. The logos of the Literature, Publishing & Translation Commission and of the Riyadh International Book Fair are on the wall.' w={2000} h={1125} />
-          <figcaption><QrCode size={16} strokeWidth={1.8} aria-hidden="true" /> The entry point. On arrival, the visitor scans the QR code, and the digital experience starts.</figcaption>
-        </figure>
+                  </div>
+                )}
+                {stage.kind === 'solo' && (
+                  <div className="mk-stage is-phone is-solo" data-reveal>
+                    <figure>
+                      <figcaption className="mk-shot-label">{stage.label}</figcaption>
+                      {phone(stage.key, stage.top, stage.pins, 1)}
+                    </figure>
+                    <ol className="mk-pin-notes">{stage.pins.map((p, i) => <li key={p.note}><b aria-hidden="true">{i + 1}</b>{p.note}</li>)}</ol>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
       </section>
 
-      {/* 06 Key features: a different layout for each */}
-      <section className="cs-section" id="features" aria-labelledby="bf-features">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">06 · Features, dashboard and measures</span>
-          <h2 id="bf-features">Five features, <em>each with a measure of success</em></h2>
+      <section className="cs-section" id="measures" aria-labelledby="bf-measures">
+        <header className="mk-head" data-reveal>
+          <span className="eyebrow">04 · Measures</span>
+          <h2 id="bf-measures">Four problems, <em>four sets of measures</em></h2>
+          <div className="mk-head-aside">
+            <p>The admin dashboard follows the whole experience in real time, so the fair's management team can make quick decisions based on real data.</p>
+            <p className="mk-small">Proposed measures. No targets are set until a baseline is measured on site.</p>
+            <More to="fp-dashboard">See the six dashboard modules</More>
+          </div>
         </header>
-
-        {/* Live map and AR: full width, the phone is the hero */}
-        <article className="bf-vr" aria-labelledby="bf-f-ar" data-reveal>
-          <div className="bf-vr-text">
-            <FeatureHead index={0} id="bf-f-ar" title="Live map and AR wayfinding" lead="One scan opens a guided route to the first stand." solves={wayfinding.solves} badge="Map: phase 1 · AR: phase 3" onDark />
-            <div className="bf-vr-pair">
-              <div><h4>The problem</h4><p>{wayfinding.problem}</p></div>
-              <div><h4>The solution</h4><p>{wayfinding.solution}</p><ul>{wayfinding.can.map((item) => <li key={item}>{item}</li>)}</ul></div>
-            </div>
-            <ol className="bf-chips" aria-label="Steps to reach a publisher">
-              {wayfinding.steps.map((step, i) => <li key={step}><b>{i + 1}</b>{step}</li>)}
-            </ol>
-          </div>
-          <Device shot={shots.ar} className="is-hero" />
-        </article>
-        <Value visitor={wayfinding.visitor} organizer={wayfinding.organizer} kpi={wayfinding.kpi} />
-
-        {/* Rewards system: split screen, the app on one half and four cards on the other */}
-        <article className="bf-game" aria-labelledby="bf-f-game">
-          <div data-reveal>
-            <FeatureHead index={1} id="bf-f-game" title="Rewards system" lead="Points, challenges and rewards that turn visitors into participants." solves={rewards.solves} badge="Phase 2" />
-            <ul className="bf-game-grid">
-              {rewards.cards.map((card) => (
-                <li key={card.title}>
-                  <span className="bf-ico" aria-hidden="true"><card.icon size={20} strokeWidth={1.6} /></span>
-                  <h4>{card.title}</h4>
-                  <p>{card.text}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="bf-note"><Star size={16} strokeWidth={1.8} aria-hidden="true" /> {rewards.later}</p>
-          </div>
-          <Device shot={shots.home} className="is-tall" />
-        </article>
-        <Value visitor={rewards.visitor} organizer={rewards.organizer} kpi={rewards.kpi} />
-
-        {/* Book signing, crowd management and ratings: three compact cards */}
-        <ul className="bf-compact">
-          {compact.map((item, index) => (
-            <li key={item.id} data-reveal style={{ transitionDelay: `${index * 80}ms` }}>
-              <div className={`bf-compact-shots${item.shots.length > 1 ? ' has-two' : ''}`}>
-                {item.shots.map((key) => <Device key={key} shot={shots[key]} />)}
-              </div>
-              <div className="bf-compact-body">
-                <span className="bf-compact-no">Feature {num(index + 2)}</span>
-                <h3><item.icon size={20} strokeWidth={1.7} aria-hidden="true" /> {item.title}</h3>
-                {item.badge && <ul className="bf-jm-tags" aria-label="Arrives in"><li>{item.badge}</li></ul>}
-                <p className="bf-solves">{item.solves}</p>
-                <p>{item.text}</p>
-                <ul className="bf-tags" aria-label="Added value and success measure">
-                  <li><b>Visitor</b>{item.visitor}</li>
-                  <li className="is-org"><b>Organizer</b>{item.organizer}</li>
-                  <li className="is-kpi"><b>Measure</b>{item.kpi}</li>
-                </ul>
-                {item.note && <small className="bf-compact-note">{item.note}</small>}
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        {/* Admin dashboard, part of chapter 06 */}
-        <div className="bf-part" id="dashboard">
-        <h3 className="bf-sub" id="bf-dashboard" data-reveal>The admin dashboard: the whole experience, followed in real time</h3>
-        <p className="bf-context" data-reveal>Enabling the fair's management team to follow every detail of the digital experience in real time, and to make quick decisions based on real data that help improve organization and interaction.</p>
-        <figure className="bf-dash" data-reveal>
+        <figure className="bf-dash mk-dash" data-reveal>
           <Zoomable src={`${BASE}/dashboard.webp`} alt="Admin dashboard: four summary figures with trend lines above a floor plan of the fair, with a heat map that marks the crowded areas in red and yellow" w={2000} h={1203} />
           <RtlTag/>
         </figure>
-        <ol className="bf-modules">
-          {dashboard.map((item, index) => (
-            <li key={item.title} data-reveal style={{ transitionDelay: `${(index % 3) * 80}ms` }}>
-              <span>{num(index)}</span>
-              <h3>{item.title}</h3>
-              <p className="bf-feeds">{item.feeds}</p>
-              {item.lead && <p>{item.lead}</p>}
-              <ul>{item.items.map((text) => <li key={text}>{text}</li>)}</ul>
-            </li>
-          ))}
-        </ol>
-        <Value visitor="Not directly visible, but its effect on the visitor is large in terms of organization, speed of response and a smooth experience." organizer="One interface to monitor everything: visitor numbers, congestion points, the level of interaction, ratings and more, which lets the organizing team make quick decisions and improve performance in real time." />
-        </div>
-
-        {/* Measuring success, part of chapter 06: proposed measures, no targets */}
-        <div className="bf-part" id="metrics">
-        <h3 className="bf-sub" id="bf-metrics" data-reveal>Measuring success: four problems, four sets of measures</h3>
-        <p className="bf-context" data-reveal>Proposed measures. No targets are set until a baseline is measured on site.</p>
         <div className="bf-matrix-scroll bf-table-wrap" data-reveal>
           <table className="bf-table is-three">
             <caption className="sr-only">Each problem, the feature that answers it and the proposed measure</caption>
@@ -614,45 +493,10 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
             </tbody>
           </table>
         </div>
-        <h3 className="bf-sub" data-reveal>Phasing</h3>
-        <ol className="bf-next">
-          {phases.map((item, index) => (
-            <li key={item.title} data-reveal style={{ transitionDelay: `${index * 80}ms` }}>
-              <span>{index + 1}</span>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        </div>
-      </section>
-
-      {/* 07 Risks and open questions */}
-      <section className="cs-section" id="risks" aria-labelledby="bf-risks">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">07 · Risks and open questions</span>
-          <h2 id="bf-risks">Seven things that could go <em>wrong</em></h2>
-        </header>
-        <ol className="bf-next">
-          {risks.map((item, index) => (
-            <li key={item.title} data-reveal style={{ transitionDelay: `${(index % 3) * 80}ms` }}>
-              <span>{num(index)}</span>
-              <div>
-                {riskFold.head(index, item.title)}
-                <div {...riskFold.body(index)}><p>{item.text}</p></div>
-              </div>
-            </li>
-          ))}
-        </ol>
       </section>
 
       <section id="outcome" className="cs-section cs-close">
-        <div className="cs-panel is-dark" data-reveal>
-          <span className="eyebrow">My contribution</span>
-          <p>The experience strategy, the four-stage visitor journey, the feature set and the six dashboard modules, shaped into one concept for the Commission. The UI screens were designed by the Product Designer on the team.</p>
-        </div>
+        <span className="eyebrow mk-ch">05 · Outcome</span>
         <div className="cs-panel" data-reveal>
           <span className="eyebrow">Where it stands</span>
           <p>Delivered to the Commission in May 2025 as an end-to-end concept: a four-stage visitor journey, five features, an admin dashboard and a phased plan, ready to move into detailed design. It has not been tested with visitors yet. The first step would be to validate the riskiest assumptions on site, starting with signing queues and entry, before any build.</p>
@@ -664,6 +508,266 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
         </div>
       </section>
 
+      <section className="mk-process" id="process" aria-labelledby="bf-process">
+        <header className="section-head">
+          <span className="eyebrow">Full process</span>
+          <h2 id="bf-process">The full concept, <em>as it was</em></h2>
+          <p>The original sections, unchanged. Open what you want to check.</p>
+          <button type="button" className="btn btn-line mk-all" onClick={() => setOpen(Object.fromEntries(fold.map((f) => [f.id, !allOpen])))} data-magnetic>{allOpen ? 'Close all' : 'Open all'}</button>
+        </header>
+        {fold.map((f, i) => (
+          <details key={f.id} id={f.id} className="mk-fold" open={!!open[f.id]} onToggle={(e) => setFold(f.id, (e.currentTarget as HTMLDetailsElement).open)}>
+            <summary>
+              <span className="mk-letter">{String.fromCharCode(65 + i)}</span>
+              <span className="mk-sum"><b>{f.label}</b><small>{f.meta}</small></span>
+              <span className="mk-plus" aria-hidden="true">+</span>
+            </summary>
+            <div className="mk-in">
+              {f.id === 'fp-overview' && (<>
+                <p className="bf-overview-text">Digital tools that give visitors ease of access, navigation and interaction with the fair, with rewards and crowd management built in. The experience starts with the QR scan at the entrance and continues until the exit survey.</p>
+                <h3 className="bf-sub">Context</h3>
+                <p className="bf-context">A concept I developed for the Literature, Publishing &amp; Translation Commission and delivered in May 2025. The goal was to give the Commission one end-to-end visitor experience to align on before any detailed design or build. The phasing is my recommendation, not part of the original brief.</p>
+                <h3 className="bf-sub">Four objectives</h3>
+                <ol className="bf-objectives is-four">
+                  {objectives.map((item, index) => (
+                    <li key={item.title} data-reveal>
+                      <span className="bf-ico" aria-hidden="true"><item.icon size={22} strokeWidth={1.6} /></span>
+                      <b>{num(index)}</b>
+                      <h4>{item.title}</h4>
+                      <p>{item.text}</p>
+                    </li>
+                  ))}
+                </ol>
+                <p className="bf-note"><HeartHandshake size={16} strokeWidth={1.8} aria-hidden="true" /><span>A secondary objective, strengthening loyalty to the fairs, is tied to one touchpoint only: the offers at the exit, such as discounts for the next fair or offers from partner bookshops.</span></p>
+              </>)}
+              {f.id === 'fp-start' && (<>
+                <h3 className="bf-sub bf-sub-first">Competitive analysis: five event and exhibition apps</h3>
+                <p className="bf-insight"><Lightbulb size={18} strokeWidth={1.8} aria-hidden="true" /><span>No single platform covers all six capabilities. Event apps such as Whova, PheedLoop and Cvent cover the live map, rewards, booking and surveys, but none offers AR navigation, and crowd management is partial at best. Navigine covers indoor navigation, but not the event side. Smart Book Fair combines all six in one experience designed for book fairs, with AR arriving in phase 3.</span></p>
+                <SeeAll label="See the full comparison">
+                  <p className="bf-scroll-hint" id="bf-matrix-hint">Swipe sideways to see all six capabilities.</p>
+                  <div className="bf-matrix-scroll" role="region" aria-label="Competitor feature comparison, scrolls sideways on small screens" aria-describedby="bf-matrix-hint" tabIndex={0}>
+                    <table className="bf-matrix">
+                      <caption className="sr-only">Six capabilities compared across five event and exhibition apps and Smart Book Fair</caption>
+                      <thead>
+                        <tr><th scope="col">App</th>{capabilities.map((name) => <th key={name} scope="col">{name}</th>)}</tr>
+                      </thead>
+                      <tbody>
+                        {matrix.map((row) => (
+                          <tr key={row.app} className={row.ours ? 'is-ours' : undefined}>
+                            <th scope="row"><b>{row.app}</b><small>{row.kind}</small></th>
+                            {row.cells.map(([mark, note], ci) => (
+                              <td key={capabilities[ci]} data-label={capabilities[ci]}>
+                                <span className={`bf-m is-${mark}`}>
+                                  {mark === 'yes' ? <Check size={15} strokeWidth={2.6} aria-hidden="true" /> : mark === 'no' ? <X size={15} strokeWidth={2.6} aria-hidden="true" /> : <Minus size={15} strokeWidth={2.6} aria-hidden="true" />}
+                                  <span className={note || mark === 'partial' ? undefined : 'sr-only'}>{note ?? (mark === 'yes' ? 'Yes' : mark === 'no' ? 'No' : 'Partial')}</span>
+                                </span>
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <small className="bf-compact-note">Feature comparison as of May 2025, based on each product's public website.</small>
+                </SeeAll>
+                <h3 className="bf-sub">Public sources</h3>
+                <ol className="bf-research">
+                  {research.map((item, index) => (
+                    <li key={item.source} data-reveal>
+                      <span>{num(index)}</span>
+                      <p>{item.text}</p>
+                      <a href={item.href} target="_blank" rel="noopener noreferrer">Source: {item.source}<span className="sr-only"> (opens in a new tab)</span> <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" /></a>
+                    </li>
+                  ))}
+                </ol>
+                <h3 className="bf-sub">Assumptions and how I would validate them</h3>
+                <div className="bf-matrix-scroll bf-table-wrap">
+                  <table className="bf-table">
+                    <caption className="sr-only">Five assumptions behind the concept and how each would be validated</caption>
+                    <thead><tr><th scope="col">Assumption</th><th scope="col">How I would validate it</th></tr></thead>
+                    <tbody>
+                      {assumptions.map((row) => (
+                        <tr key={row.assumption}><th scope="row">{row.assumption}</th><td data-label="How I would validate it">{row.test}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>)}
+              {f.id === 'fp-journey' && open[f.id] && (<>
+                <CaseJourney project="book-fair"/>
+                <p className="cs-muted">The journey shows the full concept across all three phases. Features that arrive later are marked with their phase.</p>
+                <div className="bf-seg" role="group" aria-label="Journey view">
+                  <button type="button" aria-pressed={view === 'journey'} aria-controls="bf-view-journey" onClick={() => setView('journey')} data-magnetic>Journey map</button>
+                  <button type="button" aria-pressed={view === 'flow'} aria-controls="bf-view-flow" onClick={() => setView('flow')} data-magnetic>User flow: booking a book signing</button>
+                </div>
+                <div id="bf-view-journey" hidden={view !== 'journey'}>
+                  <div className="bf-jm-scroll" role="region" aria-label="Visitor journey map, scrolls sideways on small screens" tabIndex={0}>
+                    <div className="bf-jm" role="table" aria-label="Visitor journey map: four stages from the QR scan to the exit">
+                      <div className="bf-jm-row" role="row">
+                        <div className="bf-jm-label" role="columnheader">Stage</div>
+                        {journey.map((stage, index) => (
+                          <div key={stage.title} className={`bf-jm-cell bf-jm-stage is-s${index + 1}`} role="columnheader">
+                            <span className="bf-jm-ico" aria-hidden="true"><stage.icon size={20} strokeWidth={1.7} /></span>
+                            <small>{stageNo(index)} · {stage.tag}</small>
+                            <h3>{stage.title}</h3>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="bf-jm-row" role="row">
+                        <div className="bf-jm-label" role="rowheader">The visitor</div>
+                        {journey.map((stage) => <div key={stage.title} className="bf-jm-cell" role="cell"><ul>{stage.does.map((item) => <li key={item}>{item}</li>)}</ul></div>)}
+                      </div>
+                      <div className="bf-jm-row" role="row">
+                        <div className="bf-jm-label" role="rowheader">The app</div>
+                        {journey.map((stage) => <div key={stage.title} className="bf-jm-cell" role="cell"><ul>{stage.app.map((item) => <li key={item}>{item}</li>)}</ul></div>)}
+                      </div>
+                      <div className="bf-jm-row" role="row">
+                        <div className="bf-jm-label" role="rowheader">Touchpoints</div>
+                        {journey.map((stage) => <div key={stage.title} className="bf-jm-cell" role="cell"><ul className="bf-jm-tags">{stage.touchpoints.map((item) => <li key={item}>{item}</li>)}</ul></div>)}
+                      </div>
+                      <div className="bf-jm-row" role="row">
+                        <div className="bf-jm-label" role="rowheader">Points and rewards</div>
+                        {journey.map((stage) => <div key={stage.title} className="bf-jm-cell is-points" role="cell"><p>{stage.points}</p></div>)}
+                      </div>
+                      <div className="bf-jm-row" role="row">
+                        <div className="bf-jm-label" role="rowheader">For the organizer</div>
+                        {journey.map((stage) => <div key={stage.title} className="bf-jm-cell is-org" role="cell"><p>{stage.organizer}</p></div>)}
+                      </div>
+                    </div>
+                  </div>
+                  <ol className="bf-jm-cards">
+                    {journey.map((stage, index) => (
+                      <li key={stage.title} className={`is-s${index + 1}`}>
+                        <div className="bf-jm-cardhead"><span className="bf-jm-ico" aria-hidden="true"><stage.icon size={20} strokeWidth={1.7} /></span><div><small>{stageNo(index)} · {stage.tag}</small><h3>{stage.title}</h3></div></div>
+                        <dl>
+                          <div><dt>The visitor</dt><dd><ul>{stage.does.map((item) => <li key={item}>{item}</li>)}</ul></dd></div>
+                          <div><dt>The app</dt><dd><ul>{stage.app.map((item) => <li key={item}>{item}</li>)}</ul></dd></div>
+                          <div><dt>Touchpoints</dt><dd>{stage.touchpoints.join(' · ')}</dd></div>
+                          <div><dt>Points and rewards</dt><dd>{stage.points}</dd></div>
+                          <div><dt>For the organizer</dt><dd>{stage.organizer}</dd></div>
+                        </dl>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+                <div id="bf-view-flow" hidden={view !== 'flow'}>
+                  <div className="bf-phases-scroll" role="region" aria-label="User flow: booking a book signing, scrolls sideways on small screens" tabIndex={0}>
+                    <ol className="bf-phases">
+                      {flowPhases.map((phase, p) => (
+                        <li key={phase.phase} className={`is-s${p + 1}`}>
+                          <span className="bf-phase-name">{p + 1} · {phase.phase}</span>
+                          <ol>
+                            {phase.steps.map((step, si) => (
+                              <li key={step.title}>
+                                <span className="bf-step-ico" aria-hidden="true"><step.icon size={24} strokeWidth={1.7} /></span>
+                                <small>Step {p * 2 + si + 1}</small>
+                                <h3>{step.title}</h3>
+                                <p>{step.text}</p>
+                              </li>
+                            ))}
+                          </ol>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                  <p className="bf-insight"><Lightbulb size={18} strokeWidth={1.8} aria-hidden="true" /><span>One flow connects four parts of the concept: book signing, the live map, the rewards system and micro-ratings. This is what makes the experience one system, not separate features.</span></p>
+                </div>
+              </>)}
+              {f.id === 'fp-features' && (<>
+                <article className="bf-vr" aria-labelledby="bf-f-ar">
+                  <div className="bf-vr-text">
+                    <FeatureHead index={0} id="bf-f-ar" title="Live map and AR wayfinding" lead="One scan opens a guided route to the first stand." solves={wayfinding.solves} badge="Map: phase 1 · AR: phase 3" onDark />
+                    <div className="bf-vr-pair">
+                      <div><h4>The problem</h4><p>{wayfinding.problem}</p></div>
+                      <div><h4>The solution</h4><p>{wayfinding.solution}</p><ul>{wayfinding.can.map((item) => <li key={item}>{item}</li>)}</ul></div>
+                    </div>
+                    <ol className="bf-chips" aria-label="Steps to reach a publisher">
+                      {wayfinding.steps.map((step, si) => <li key={step}><b>{si + 1}</b>{step}</li>)}
+                    </ol>
+                  </div>
+                  <Device shot={shots.ar} className="is-hero" />
+                </article>
+                <Value visitor={wayfinding.visitor} organizer={wayfinding.organizer} kpi={wayfinding.kpi} />
+                <article className="bf-game" aria-labelledby="bf-f-game">
+                  <div>
+                    <FeatureHead index={1} id="bf-f-game" title="Rewards system" lead="Points, challenges and rewards that turn visitors into participants." solves={rewards.solves} badge="Phase 2" />
+                    <ul className="bf-game-grid">
+                      {rewards.cards.map((card) => (
+                        <li key={card.title}><span className="bf-ico" aria-hidden="true"><card.icon size={20} strokeWidth={1.6} /></span><h4>{card.title}</h4><p>{card.text}</p></li>
+                      ))}
+                    </ul>
+                    <p className="bf-note"><Star size={16} strokeWidth={1.8} aria-hidden="true" /> {rewards.later}</p>
+                  </div>
+                  <Device shot={shots.home} className="is-tall" />
+                </article>
+                <Value visitor={rewards.visitor} organizer={rewards.organizer} kpi={rewards.kpi} />
+                <ul className="bf-compact">
+                  {compact.map((item, index) => (
+                    <li key={item.id} data-reveal>
+                      <div className={`bf-compact-shots${item.shots.length > 1 ? ' has-two' : ''}`}>
+                        {item.shots.map((key) => <Device key={key} shot={shots[key]} />)}
+                      </div>
+                      <div className="bf-compact-body">
+                        <span className="bf-compact-no">Feature {num(index + 2)}</span>
+                        <h3><item.icon size={20} strokeWidth={1.7} aria-hidden="true" /> {item.title}</h3>
+                        {item.badge && <ul className="bf-jm-tags" aria-label="Arrives in"><li>{item.badge}</li></ul>}
+                        <p className="bf-solves">{item.solves}</p>
+                        <p>{item.text}</p>
+                        <ul className="bf-tags" aria-label="Added value and success measure">
+                          <li><b>Visitor</b>{item.visitor}</li>
+                          <li className="is-org"><b>Organizer</b>{item.organizer}</li>
+                          <li className="is-kpi"><b>Measure</b>{item.kpi}</li>
+                        </ul>
+                        {item.note && <small className="bf-compact-note">{item.note}</small>}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <figure className="bf-entry">
+                  <Zoomable src={`${BASE}/entry-point.webp`} alt='A visitor holds a phone in front of a "Scan here" kiosk with a touch screen, next to shelves of books. The logos of the Literature, Publishing & Translation Commission and of the Riyadh International Book Fair are on the wall.' w={2000} h={1125} />
+                  <figcaption><QrCode size={16} strokeWidth={1.8} aria-hidden="true" /> The entry point. On arrival, the visitor scans the QR code, and the digital experience starts.</figcaption>
+                </figure>
+              </>)}
+              {f.id === 'fp-dashboard' && (<>
+                <p className="bf-context">Enabling the fair's management team to follow every detail of the digital experience in real time, and to make quick decisions based on real data that help improve organization and interaction.</p>
+                <ol className="bf-modules">
+                  {dashboard.map((item, index) => (
+                    <li key={item.title} data-reveal>
+                      <span>{num(index)}</span>
+                      <h3>{item.title}</h3>
+                      <p className="bf-feeds">{item.feeds}</p>
+                      {item.lead && <p>{item.lead}</p>}
+                      <ul>{item.items.map((text) => <li key={text}>{text}</li>)}</ul>
+                    </li>
+                  ))}
+                </ol>
+                <Value visitor="Not directly visible, but its effect on the visitor is large in terms of organization, speed of response and a smooth experience." organizer="One interface to monitor everything: visitor numbers, congestion points, the level of interaction, ratings and more, which lets the organizing team make quick decisions and improve performance in real time." />
+              </>)}
+              {f.id === 'fp-phasing' && (
+                <ol className="bf-next">
+                  {phases.map((item, index) => (
+                    <li key={item.title} data-reveal><span>{index + 1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></li>
+                  ))}
+                </ol>
+              )}
+              {f.id === 'fp-risks' && (
+                <ol className="bf-next">
+                  {risks.map((item, index) => (
+                    <li key={item.title} data-reveal>
+                      <span>{num(index)}</span>
+                      <div>
+                        {riskFold.head(index, item.title)}
+                        <div {...riskFold.body(index)}><p>{item.text}</p></div>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          </details>
+        ))}
+      </section>
+
       <section className="cs-finale">
         <span className="eyebrow">Smart Book Fair · Digital Visitor Experience</span>
         <h2 data-reveal>From a QR scan to <em>a managed fair.</em></h2>
@@ -672,7 +776,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
           <button type="button" className="btn btn-solid" onClick={onBack} data-magnetic><ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" /> Back to portfolio</button>
           <a className="btn btn-line" href="#contact" data-magnetic>Let's talk <ArrowUpRight size={16} strokeWidth={1.6} aria-hidden="true" /></a>
         </div>
-        <p className="cs-disclaimer">A concept, not yet validated with visitors. Experience design work. The app screens and the dashboard were designed by the Product Designer on the team, except the exit survey screen, which was drawn for this case study, and one label on the check-in screen, which was edited to match the concept. The name and logo of the Literature, Publishing &amp; Translation Commission belong to their owner.</p>
+        <p className="cs-disclaimer">A concept, not yet tested with visitors. Experience design work. The app screens and the dashboard were designed by the Product Designer on the team, except the exit survey screen, which was drawn for this case study, and one label on the check-in screen, which was edited to match the concept. The name and logo of the Literature, Publishing &amp; Translation Commission belong to their owner.</p>
       </section>
     </article>
   );

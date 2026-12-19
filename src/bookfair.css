@@ -366,7 +366,7 @@
 .bf-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-bottom: 24px; padding: 4px; border: 1px solid var(--line); border-radius: var(--btn-radius); background: var(--surface); }
 .bf-seg button { min-height: 44px; padding: 8px 20px; border: 0; border-radius: var(--btn-radius); background: transparent; font: inherit; font-size: var(--fs-sm); font-weight: 500; color: var(--ink); cursor: pointer; transition: background-color 200ms var(--ease), color 200ms var(--ease); }
 .bf-seg button:hover { background: color-mix(in oklab, var(--accent) 8%, var(--surface)); }
-.bf-seg button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+.bf-seg button[aria-pressed='true'] { background: var(--accent); color: #0b0c0d; }
 .bf-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #journey > [hidden] { display: none; }
 @media (max-width: 720px) {

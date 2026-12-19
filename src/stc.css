@@ -38,10 +38,10 @@
 .stc-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: var(--btn-radius); background: var(--surface); }
 .stc-seg button { min-height: 40px; padding: 8px 20px; border: 0; border-radius: var(--btn-radius); background: transparent; font-size: var(--fs-sm); font-weight: 500; color: var(--ink); cursor: pointer; transition: background-color 200ms var(--ease), color 200ms var(--ease); }
 .stc-seg button:hover { background: color-mix(in oklab, var(--accent) 8%, var(--surface)); }
-.stc-seg button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+.stc-seg button[aria-pressed='true'] { background: var(--accent); color: #0b0c0d; }
 .stc-seg.is-paths { background: transparent; border-color: transparent; padding: 0; }
 .stc-seg.is-paths button { border: 1px solid var(--line); background: var(--surface); }
-.stc-seg.is-paths button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: #fff; }
+.stc-seg.is-paths button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: #0b0c0d; }
 .stc-seg.is-score { margin-top: 16px; }
 
 /* UX foundation */

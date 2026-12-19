@@ -1,5 +1,5 @@
 :root { --headline: Rockstar, sans-serif; --btn-radius: 0; --card-radius: 8px; /* Corners: actions (buttons, nav, filters, tags) are sharp; cards and images share one small radius; only icon-only arrow buttons are round. */ }
-.identity h1, .studio .slide h3, #main .cs-hero h1, #main .journey h2,
+.identity h1, .studio .slide h3, #main .cs-hero h1,
 .case-page .cs-finale h2, .studio-contact h2, .case-page .related-work-head h2 {
   font-family: var(--headline); font-weight: 800; font-synthesis: none;
   letter-spacing: 0; text-transform: uppercase; line-height: 1;
@@ -173,9 +173,12 @@ html:has(.screen-detail[open]) { overflow: hidden; }
 .spot picture { width:min(15vw,calc(var(--bar) * 1.35)); height:calc(var(--bar) - 18px); display:grid; place-items:center; }
 .spot picture img { width:100%; height:100%; object-fit:contain; min-height:0; }
 .spot picture { grid-template: minmax(0,1fr) / minmax(0,1fr); }
-.artwork[data-project] { --ratio:1; position:relative; isolation:isolate; display:grid; place-items:center; background-size:0; }
-.artwork::before { content:''; position:absolute; inset:-15%; background-image:inherit; background-size:cover; background-position:center; filter:blur(24px) brightness(.55); z-index:-1; }
-.artwork > img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+/* Selected work: every cover in the same 4:3 frame, cropped to fill it, with no blurred bands. */
+.artwork[data-project] { --ratio:1.3333; position:relative; isolation:isolate; display:block; background:#17191b; background-image:none !important; }
+.artwork > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:var(--focus,50% 50%); }
+.artwork[data-project="smart-book-fair"] { --focus:50% 22%; }
+.artwork > .wijha-art { position:absolute; top:0; left:-4%; height:100%; width:auto; max-width:none; aspect-ratio:1656/980; }
+.artwork > .wijha-art img { width:100%; height:100%; object-fit:cover; }
 .wijha-art { display:block; position:relative; width:100%; aspect-ratio:1656/980; overflow:hidden; }
 .wijha-word { position:absolute; left:71.93%; top:24.1%; width:1.82%; height:1.93%; background:#056c67; transform:skewY(-6deg); }
 .wijha-word::before { content:''; position:absolute; inset:9% 6%; background:url('/case/wijha/cover.webp') 8.65% 41.15% / 684% auto no-repeat; mix-blend-mode:screen; }

@@ -102,7 +102,7 @@
 }
 .journey-index button:is(:hover,[aria-pressed=true]) { color: #0b0c0d; background: var(--accent); }
 .journey figure { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0,1.5fr); gap: 5vw; align-items: center; margin: 0; padding-block: 36px; }
-#main .journey h2 { font: 800 clamp(42px,4.6vw,88px)/1.1 var(--headline); text-transform: uppercase; letter-spacing: -.01em; }
+#main .journey h3 { font: 600 clamp(36px,3.6vw,64px)/1.06 var(--display); letter-spacing: -.035em; text-transform: none; text-wrap: balance; }
 .journey p { color: var(--muted); font-size: clamp(17px,1.35vw,24px); max-width: 35ch; margin: 20px 0 0; }
 .journey img { max-height: 62svh; width: 100%; object-fit: contain; }
 .journey.is-pinned { height: 360svh; }
@@ -125,7 +125,7 @@
   .journey-index button { width: 38px; height: 38px; }
   .journey img { max-height: 43svh; }
   .journey p { font-size: 16px; margin-top: 10px; }
-  #main .journey h2 { font-size: clamp(28px,8vw,44px); }
+  #main .journey h3 { font-size: clamp(28px,8vw,40px); }
   .is-pinned .journey-inner { padding-top: 76px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -177,10 +177,9 @@
   border: 0; border-top: 1px solid var(--line); padding: 36px 0; border-radius: 0; box-shadow: none;
   --ink: #f6fafb; --bg: #0b0c0d;
 }
-#main .cs-close .eyebrow { color: var(--accent); font: 800 clamp(28px,3vw,62px)/1.12 var(--headline); letter-spacing: 0; }
+#main .cs-close .eyebrow { color: var(--accent); font: 500 clamp(24px,2.2vw,40px)/1.12 var(--display); letter-spacing: -.02em; text-transform: none; }
 #main .cs-close p { grid-column: 2; margin: 0; font-size: clamp(17px,1.42vw,26px); }
 #main .cs-close p.fid-gap { font-size: 16px; color: var(--muted); }
-/* The dark "My contribution" panel has a fill, so it needs an inner inset; the plain panels stay flush with the page. */
 #main .cs .cs-close .cs-panel.is-dark { padding: clamp(28px,3vw,48px) clamp(20px,2.6vw,48px); border-top: 0; border-radius: var(--card-radius); }
 #main :is(.stc-pains li:not(.is-out) small,.stc-badge,.stc-seg.is-paths button[aria-pressed=true],.stc-life li:last-child:not(.is-branch),.stc-tags button:hover,.fs-sev,.fs-badge.is-tobe,.fs-dot,.fs-stagechip,.fl-delta span,.fl-list h4 span,.fl-list ol li.is-new em,.fs-rec li .fsd-rn,.bf-matrix thead th,.bf-matrix tr.is-ours th small,.bf-table thead th,.bf-flow > li:first-child .bf-flow-node,.bf-flow > li:last-child .bf-flow-node,.fs-legend .is-external,.fs-legend .is-sub,.ia-list li.is-sub,.ia-list li.is-external) { color: #111; }
 @media (max-width: 760px) {
@@ -283,3 +282,9 @@
 .see-all-btn:hover svg { color: inherit; }
 .see-all-body { margin-top: 20px; }
 @media (prefers-reduced-motion: reduce) { .see-all-btn, .see-all-btn svg { transition: none; } }
+
+/* Selected work: the pinned scroll settles on one project instead of stopping between two. */
+.work-track.pinned { position: relative; }
+/* the negative margin cancels the page scroll-padding, so a snap lands exactly where jump() scrolls to */
+.snap-mark { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-margin-top: calc(-1 * var(--mobile-nav-offset, 88px)); pointer-events: none; }
+html:has(.work-track.pinned) { scroll-snap-type: y proximity; }

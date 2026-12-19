@@ -92,14 +92,15 @@
   .orbit-wheel { animation:orbit-turn 48s linear infinite; }
   .orbit-inner { animation:orbit-turn 36s linear infinite reverse; }
   .code-path { stroke-dasharray:1; animation:draw-check 4.5s ease-in-out infinite; }
-  .journey.is-pinned figure[data-active=true] figcaption h2 { animation:lift-mask .46s var(--ease) both; }
+  .journey.is-pinned figure[data-active=true] figcaption h3 { animation:lift-mask .46s var(--ease) both; }
   .journey.is-pinned figure[data-active=true] figcaption p { animation:enter .48s .07s var(--ease) both; }
   .journey.is-pinned figure[data-active] > div { transform:translate3d(calc(min(var(--offset),0) * 15%),0,0) scale(calc(.92 + var(--presence) * .08)); }
   .journey.is-pinned .journey-scenes figure { padding-inline:1.5%; }
   .journey .screen-preview:hover span { transform:scale(1.1); }
   .case-page .related-project-arrow { transition:rotate .4s var(--ease), background .3s; }
   @supports (animation-timeline:view()) {
-    .letter-word > span { animation:gather linear both; animation-timeline:view(); }
+    /* the letters settle while the heading is still well inside the screen, so the footer heading never stays mid-move over the line below */
+    .letter-word > span { animation:gather linear both; animation-timeline:view(); animation-range:entry 0% cover 35%; }
     .letter-word > span:nth-child(even) { --lift:-.65em; }
     .studio .track-record div,.practice details, .studio .bio p + p,.quotes blockquote,.studio-contact nav a,
     .case-page .cs-section :is(.cs-panel,.cs-screen,.cs-left > header,.cs-right > figure,.cs-stats,.stc-stats,.fid-stats),

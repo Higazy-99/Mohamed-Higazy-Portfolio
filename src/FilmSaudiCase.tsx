@@ -7,6 +7,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import { FlowDiagram, FlowList, IaDiagram, IaList, JourneyMap, flowDeltas, flowFacts, iaToBe } from './FilmDiagrams';
 import './film.css';
+import './case-layers.css';
 
 /* UX audit case study: Film Saudi. Heuristic evaluation of film.sa and its connected platforms (Daw, Abde'a). */
 
@@ -62,13 +63,13 @@ const meta = [
   { label: 'Team', value: 'With a Product Designer' },
   { label: 'Scope', value: 'Heuristic evaluation, journey, flows, IA' },
   { label: 'Tools', value: 'Miro' },
-  { label: 'Status', value: 'Audit delivered' },
+  { label: 'Status', value: 'Delivered, not yet tested' },
 ];
 
 const summary = [
   { label: 'The problem', text: "Where filmmakers get stuck across Film Saudi, Daw and Abde'a." },
   { label: 'What I did', text: "A heuristic evaluation of four areas, every issue rated by severity, and how the journey, flows and structure should work." },
-  { label: 'Outcome', text: "Audit delivered: ten findings, four of them High. Not yet validated with users." },
+  { label: 'Outcome', text: "Audit delivered: ten findings, four of them High. Not yet tested with users." },
 ];
 
 const stats = [
@@ -494,6 +495,29 @@ function FlowLegend() {
   );
 }
 
+/* Film Saudi in two layers: the story stays open, the original sections fold under "Full process". */
+
+const mkToc = [
+  ['context', 'Context'],
+  ['role', 'My role'],
+  ['findings-key', 'Key findings'],
+  ['fix-order', 'Fix order'],
+  ['outcome', 'Outcome'],
+  ['process', 'Full process'],
+];
+
+const keyIds = [1, 7, 9];
+
+const fold = [
+  { id: 'fp-context', label: 'The case in three steps and the audit facts', meta: 'Situation, findings, proposal · when and how the audit ran' },
+  { id: 'fp-method', label: 'Method: scope, tasks and severity', meta: '4 areas · 4 task scenarios · 2 severity levels' },
+  { id: 'fp-asis', label: 'Walkthrough, journey and flows today', meta: 'Audit walkthrough · as-is journey map · 6 current paths' },
+  { id: 'fp-findings', label: 'All ten findings', meta: '4 High · 6 Medium, by area and journey stage, with screens' },
+  { id: 'fp-tobe', label: 'How it should work', meta: 'Improved journey with a fifth stage · 6 redrawn paths' },
+  { id: 'fp-ia', label: 'Proposed structure', meta: '9 main tabs, with a clear exit to Abde\'a' },
+  { id: 'fp-themes', label: 'Themes and recommendations', meta: '4 patterns behind the findings · validation steps' },
+];
+
 export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
   const planFold = useFoldList('fs-plan');
   const [asisView, setAsisView] = useState<View>('journey');
@@ -503,8 +527,23 @@ export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
   const openF: OpenFn = (n, from) => { opener.current = from ?? (document.activeElement as HTMLElement | null); setOpenFinding(n); };
   const closeF = () => setOpenFinding(null);
   const stepF = (dir: 1 | -1) => setOpenFinding((cur) => (cur === null ? cur : ((cur - 1 + dir + findings.length) % findings.length) + 1));
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const setFold = (id: string, value: boolean) => setOpen((o) => ({ ...o, [id]: value }));
+  const allOpen = fold.every((f) => open[f.id]);
+  const reveal = (id: string) => {
+    setFold(id, true);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.getElementById(id)?.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
+      document.getElementById(id)?.scrollIntoView({ block: 'start' });
+    }));
+  };
+  const More = ({ to, children }: { to: string; children: string }) => (
+    <button type="button" className="stc-more mk-more" onClick={() => reveal(to)} data-magnetic>{children} <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></button>
+  );
+  const mkMeta = meta.filter((m) => ['Year', 'Role', 'Team', 'Status'].includes(m.label));
+  const keyFindings = keyIds.map((n) => findings.find((f) => f.n === n)!);
   return (
-    <article className="cs film" aria-labelledby="fs-title">
+    <article className="cs film mk" aria-labelledby="fs-title">
       <header className="cs-hero">
         <p className="eyebrow">UX audit · Heuristic evaluation · Film industry platform</p>
         <h1 id="fs-title">Film Saudi</h1>
@@ -512,27 +551,27 @@ export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
         <p className="cs-lead">A heuristic evaluation of the Film Saudi platform and the services it connects to, Daw and Abde'a. I reviewed four areas against Nielsen's usability heuristics, rated every issue by severity, and mapped how the journey, the flows and the structure should work.</p>
         <CaseSummary items={summary}/>
         <dl className="cs-meta fs-meta">
-          {meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
+          {mkMeta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
         <CaseCover project="film-saudi"/>
-        <dl className="fid-stats fs-stats">
-          {stats.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
+        <dl className="mk-tldr" aria-label="In short">
+          {summary.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.text}</dd></div>)}
         </dl>
         <nav className="cs-toc" aria-label="In this case study">
-          <a href="#walkthrough">Walkthrough</a>
-          {toc.map(([id, label]) => <a key={id} href={`#${id}`} data-magnetic>{label}</a>)}
-          <a href="#outcome">Outcome</a>
+          {mkToc.map(([id, label]) => <a key={id} href={`#${id}`} data-magnetic>{label}</a>)}
         </nav>
+        <p className="mk-read">The story reads in about 5 minutes. The full audit is folded at the end.</p>
       </header>
-      <CaseJourney project="film-saudi"/>
 
       <section className="cs-section" id="context" aria-labelledby="fs-context">
-        <header className="section-head" data-reveal>
+        <header className="mk-head" data-reveal>
           <span className="eyebrow">01 · Context</span>
           <h2 id="fs-context">Four things a filmmaker <em>comes here to do</em></h2>
-          <p>Film Saudi is an initiative of the Saudi Film Commission that supports local and international productions in Saudi Arabia. It brings together the incentive programs, filming locations and service providers, and it links out to Daw and to Abde'a, the platform for cultural licenses and permits.</p>
+          <div className="mk-head-aside">
+            <p>Film Saudi is an initiative of the Saudi Film Commission that supports local and international productions in Saudi Arabia. It brings together the incentive programs, filming locations and service providers, and it links out to Daw and to Abde'a, the platform for cultural licenses and permits.</p>
+          </div>
         </header>
-        <ol className="fs-goals" data-reveal>
+        <ol className="fs-goals mk-goals" data-reveal>
           {goals.map((g, i) => (
             <li key={g.title}>
               <span className="fs-goal-icon" aria-hidden="true"><g.icon size={22} strokeWidth={1.5} /></span>
@@ -542,200 +581,245 @@ export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
             </li>
           ))}
         </ol>
-        <p className="fs-lead-in" data-reveal>These four goals are the spine of this case study. The journey, the flows and the findings all follow them.</p>
-        <ol className="fs-glance" aria-label="The case study in three steps" data-reveal>
-          {story.map((item, i) => (
-            <li key={item.label}>
-              <span>{String(i + 1).padStart(2, '0')}</span>
-              <h3>{item.label}</h3>
-              <p>{item.text}</p>
-            </li>
-          ))}
-        </ol>
-        <dl className="cs-facts fs-facts2" data-reveal>
-          <div><dt>The audit</dt><dd>Carried out in November 2025, as an expert review of the Film Saudi website and the connected platforms.</dd></div>
-          <div><dt>My role</dt><dd>UX Designer. I led the heuristic evaluation, rated the issues and wrote the recommendations. A Product Designer worked with me on the evaluation.</dd></div>
-        </dl>
+        <div className="mk-foot" data-reveal>
+          <p>These four goals are the spine of this case study. The journey, the flows and the findings all follow them.</p>
+          <More to="fp-context">See the audit facts</More>
+        </div>
       </section>
 
-      <section className="cs-section" id="method" aria-labelledby="fs-method">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">02 · Method</span>
-          <h2 id="fs-method">Four areas, four tasks, <em>one usability checklist</em></h2>
-          <p>A heuristic evaluation is an expert review: I walk through the product against Jakob Nielsen's ten well-known usability principles and record every place where the design breaks one. It is a fast way to find problems, and each finding is a hypothesis to validate. The principle behind each finding is shown on its card.</p>
+      <section className="cs-section mk-role" id="role" aria-labelledby="fs-role">
+        <header className="mk-head" data-reveal>
+          <span className="eyebrow">02 · My role</span>
+          <h2 id="fs-role">Four areas, four tasks, <em>one usability checklist</em></h2>
+          <div className="mk-head-aside">
+            <p>I led the heuristic evaluation, rated the issues and wrote the recommendations. A Product Designer worked with me on the evaluation.</p>
+            <p className="mk-small">I walked through the product against Jakob Nielsen's ten usability principles and recorded every place where the design breaks one. Each finding is a hypothesis to validate.</p>
+            <More to="fp-method">See the scope, tasks and scale</More>
+          </div>
         </header>
-        <h3 className="fs-sub" data-reveal>What I reviewed</h3>
-        <ol className="fs-scope is-compact" data-reveal>
-          {scope.map((item, index) => (
-            <li key={item.area}>
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              <h4>{item.area}</h4>
-              <p className="fs-pages">{item.pages}</p>
-              <p>{item.goal}</p>
-            </li>
+        <ol className="mk-chain" data-reveal aria-label="From review to findings">
+          {[['4', 'Areas reviewed', 'navigation to forms'], ['4', 'Task scenarios', 'walked through end to end'], ['10', 'Findings', 'each rated by severity'], ['4', 'High severity', 'they can stop a task']].map(([n, l, sub]) => (
+            <li key={l}><b>{n}</b><span>{l}</span><small>{sub}</small></li>
           ))}
         </ol>
-        <h3 className="fs-sub" data-reveal>Four tasks I walked through</h3>
-        <ol className="fs-tasks is-compact" data-reveal>
-          {tasks.map((task, index) => (
-            <li key={task.title}>
-              <details>
-                <summary>
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                  <h4>{task.title}</h4>
-                  <small>{task.steps.length} steps</small>
-                  <ChevronDown size={18} strokeWidth={1.8} aria-hidden="true" />
-                </summary>
-                <ol>{task.steps.map((step) => <li key={step}>{step}</li>)}</ol>
-              </details>
-            </li>
-          ))}
-        </ol>
-        <h3 className="fs-sub" data-reveal>How I rated severity</h3>
-        <ul className="fs-scale is-compact" data-reveal>
-          {scale.map((item) => <li key={item.level}><Sev level={item.level as 'High' | 'Medium' | 'Low'} /><p>{item.text}</p></li>)}
-        </ul>
       </section>
 
-      <section className="cs-section" id="as-is" aria-label="The journey and the paths today">
-        <div className="fs-view-top" data-reveal>
-          <span className="eyebrow">03 · <Badge mode="asis" /> How it works today</span>
-          <ViewSwitch label="As-is view" value={asisView} onChange={setAsisView} ids={['journey-today', 'flows-today']} />
-        </div>
-        <div id="journey-today" hidden={asisView !== 'journey'}>
-          <header className="section-head">
-            <h2 id="fs-jt">What filmmakers do today, <em>and what blocks them</em></h2>
-            <p>Mapping the journey shows where the friction is. The first two stages carry nine of the thirteen blockers recorded. And there is no stage for what happens after a request is submitted: users cannot follow it from account settings.</p>
-          </header>
-          <JourneyMap mode="asis" />
-          <p className="cs-note">The emotion line follows the feelings row of the audit board: confused, confused, overwhelmed, confused.</p>
-        </div>
-        <div id="flows-today" hidden={asisView !== 'flows'}>
-          <header className="section-head">
-            <h2 id="fs-ft">Five paths that work today, <em>and one that is missing</em></h2>
-            <p>Every path starts on the home page and ends with a check on whether the task was completed. Two things stand out: the program path asks users to apply twice, and there is no path at all for changing account details.</p>
-          </header>
-          <FlowLegend />
-          <figure className="fs-figure">
-            <ScrollFigure label="Current user flow, scrolls horizontally">
-              <FlowDiagram mode="asis" />
-            </ScrollFigure>
-            <FlowList mode="asis" />
-            <figcaption>Six paths run in parallel from the home page. In the program path, users without an account first create one, upload files and verify their data, then log in.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section className="cs-section" id="findings" aria-labelledby="fs-findings">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">04 · <Badge mode="asis" /> The findings</span>
-          <h2 id="fs-findings">Ten places where the journey breaks, <em>four that stop the task</em></h2>
-          <p>Findings are grouped by the journey stage where they appear. Open any card to read the full finding: the issue, why it matters, the recommendation, the heuristics it breaks, and the screen.</p>
+      <section className="cs-section mk-decs" id="findings-key" aria-labelledby="fs-key">
+        <header className="mk-head" data-reveal>
+          <span className="eyebrow">03 · Key findings</span>
+          <h2 id="fs-key">Ten places where the journey breaks, <em>four that stop the task</em></h2>
+          <div className="mk-head-aside">
+            <p>Three of the four High findings, with their screens. Finding 08 and the six Medium findings are in the full list below.</p>
+            <More to="fp-findings">See all ten findings</More>
+          </div>
         </header>
-        <div className="fs-overview" data-reveal>
+        <div className="mk-heat" data-reveal>
+          <p className="mk-heat-cap">All ten findings by area and severity. Select a number to open the finding.</p>
           <FindingsMap onOpen={openF} />
-          <p className="fs-overview-note">Navigation carries three of the four High findings, and the fourth is in Forms. The Incentive Program and Discovery areas have Medium findings only.</p>
         </div>
-        <div data-reveal><FindingsCarousel onOpen={openF} /></div>
+        <ol className="mk-dec">
+          {keyFindings.map((f, index) => {
+            const shot = f.shots[0];
+            const pins = (f.callouts ?? []).filter((c) => (c.shot ?? 0) === 0);
+            return (
+              <li key={f.n} className={`mk-find${index % 2 ? ' is-flip' : ''}`}>
+                <div className="mk-dec-txt" data-reveal>
+                  <span className="mk-dec-n">{String(f.n).padStart(2, '0')}</span>
+                  <h3>{f.title}</h3>
+                  <p className="mk-tags"><Sev level={f.severity} /><span>{f.area}</span><span>{stageOf(f.n).title}</span></p>
+                  <p className="mk-we">{f.issue}</p>
+                  <dl className="mk-why">
+                    <div><dt>Why it matters</dt><dd>{f.impact}</dd></div>
+                    <div><dt>Recommendation</dt><dd>{f.rec[0]}</dd></div>
+                  </dl>
+                  <button type="button" className="stc-more mk-more" onClick={(e) => openF(f.n, e.currentTarget)} data-magnetic>Open the full finding<span className="sr-only">: {f.title}</span> <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" /></button>
+                </div>
+                <div className="mk-stage is-one" data-reveal>
+                  <figure>
+                    <figcaption className="mk-shot-label">{shot.caption}</figcaption>
+                    <div className="mk-frame is-web">
+                      <img src={`${BASE}/${shot.src}`} alt={shot.alt} width={shot.w} height={shot.h} loading="lazy" />
+                      {pins.map((c, i) => <span key={`${c.id}-${c.x}`} className="mk-box" style={{ left: `${c.x}%`, top: `${c.y}%`, width: `${c.w}%`, height: `${c.h}%` }} aria-hidden="true"><i className="mk-pin">{i + 1}</i></span>)}
+                    </div>
+                    <ol className="mk-pin-notes">
+                      {pins.map((c, i) => <li key={`${c.id}-${c.label}`}><b aria-hidden="true">{i + 1}</b>{c.label}</li>)}
+                    </ol>
+                  </figure>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       </section>
 
-      <section className="cs-section fs-turn" id="to-be" aria-labelledby="fs-turn">
-        <div data-reveal>
-          <Badge mode="tobe" />
-          <h2 id="fs-turn">That was the as-is. <em>This is how it should work.</em></h2>
-          <p>The rest of the case study redraws the journey, the flows and the structure. Each one follows the same four goals, so the before and after can be compared side by side.</p>
-        </div>
-      </section>
-
-      <section className="cs-section fs-tight" id="to-be-views" aria-label="The improved journey and paths">
-        <div className="fs-view-top" data-reveal>
-          <span className="eyebrow">05 · <Badge mode="tobe" /> How it should work</span>
-          <ViewSwitch label="To-be view" value={tobeView} onChange={setTobeView} ids={['journey-tobe', 'flows-tobe']} />
-        </div>
-        <div id="journey-tobe" hidden={tobeView !== 'journey'}>
-          <header className="section-head">
-            <h2 id="fs-jb">After users apply, <em>the journey should not stop</em></h2>
-            <p>The four stages stay, and a fifth is added: following requests and managing the account, so users are not left guessing after they submit. Each stage ends with one opportunity, a concrete improvement to design.</p>
-          </header>
-          <JourneyMap mode="tobe" />
-          <p className="cs-note">On the audit board every stage of the improved journey shows the same relieved face. The line here separates the stages that still carry a pain point (2, 3 and 4, relieved but with some effort) from those that do not (1 and 5).</p>
-        </div>
-        <div id="flows-tobe" hidden={tobeView !== 'flows'}>
-          <header className="section-head">
-            <h2 id="fs-fb">Ten steps change, <em>and one path is new</em></h2>
-            <p>The paths keep the same structure, so users are not asked to relearn the platform. {flowFacts.changed} steps are new or changed, the repeated Apply is removed, and a new path lets users edit their details. What changes is listed under the diagram.</p>
-          </header>
-          <FlowLegend />
-          <figure className="fs-figure">
-            <ScrollFigure label="To-be user flow, scrolls horizontally">
-              <FlowDiagram mode="tobe" />
-            </ScrollFigure>
-            <FlowList mode="tobe" />
-            <figcaption>Same layout as the current flow, so each path can be read against its before. Scroll sideways on smaller screens to see the end of the flow.</figcaption>
-          </figure>
-          <ul className="fs-deltas">
-            {flowDeltas.map((d) => <li key={d.goal}><b>{d.goal}</b><span>{d.text}</span></li>)}
-          </ul>
-        </div>
-      </section>
-
-      <section className="cs-section" id="ia" aria-labelledby="fs-ia">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">06 · Structure</span>
-          <h2 id="fs-ia">One structure, <em>with a clear exit to Abde'a</em></h2>
-          <p>The proposed information architecture organizes the platform into nine main tabs, with the sections and sub pages under each. Daw comes inside as a sub page, and Abde'a stays external but clearly marked, so users always know when they are leaving the platform.</p>
+      <section className="cs-section" id="fix-order" aria-labelledby="fs-fix">
+        <header className="mk-head" data-reveal>
+          <span className="eyebrow">04 · Fix order</span>
+          <h2 id="fs-fix">High findings first, <em>then validate with users</em></h2>
+          <div className="mk-head-aside">
+            <p>High findings first, because they stop users from completing a task. Medium improvements follow, and every change should be validated with users. The numbers point back to the findings.</p>
+            <More to="fp-tobe">See how it should work</More>
+          </div>
         </header>
-        <ul className="fs-legend" aria-label="Legend" data-reveal>
-          <li className="is-page">Main page (tab in the navigation)</li><li className="is-sub">Sub page</li><li className="is-section">Section</li><li className="is-external">External link</li>
-        </ul>
-        <h3 className="fs-sub" data-reveal><Badge mode="tobe" /> The proposed structure</h3>
-        <div data-reveal>
-        <SeeAll label="See the full structure">
-        <figure className="fs-figure fs-ia-fig">
-          <ScrollFigure label="Proposed structure, scrolls horizontally">
-            <IaDiagram data={iaToBe} label="The proposed structure: the home page and its sections, above nine main tabs with their sections and sub pages" />
-          </ScrollFigure>
-          <IaList data={iaToBe} />
-        </figure>
-        </SeeAll>
-        </div>
-      </section>
-
-      <section className="cs-section" id="next" aria-labelledby="fs-next">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">07 · Themes and recommendations</span>
-          <h2 id="fs-next">Four patterns behind the ten findings, <em>and what to do about each</em></h2>
-          <p>High findings first, because they stop users from completing a task. Medium improvements follow, and every change should be validated with users. The numbers point back to the findings.</p>
-        </header>
-        <ol className="fs-plan">
-          {plan.map((item, index) => (
-            <li key={item.title} data-reveal style={{ transitionDelay: `${(index % 2) * 80}ms` }}>
-              <div className="fs-plan-head"><span>{String(index + 1).padStart(2, '0')}</span>{planFold.head(index, item.title)}</div>
-              <div {...planFold.body(index)}>
-              <p>{item.text}</p>
-              <h4>What to do</h4>
-              <ul>
-                {item.fixes.map((fix) => <li key={fix.text}><Sev level={fix.tone} /><span>{fix.text}</span></li>)}
-              </ul>
-              </div>
+        <ol className="mk-road" data-reveal>
+          {roadmap.map((col, i) => (
+            <li key={col.label} className={`is-${col.tone.toLowerCase()}`}>
+              <div className="mk-road-head"><span className="mk-road-n">{String(i + 1).padStart(2, '0')}</span><h3>{col.label}</h3>{col.tone !== 'Low' && <Sev level={col.tone as 'High' | 'Medium'} />}</div>
+              <ul>{col.items.map((item) => <li key={item}>{item}</li>)}</ul>
             </li>
           ))}
         </ol>
-        <div className="fs-validate" data-reveal>
-          <h3>{validate.label}</h3>
-          <ol>{validate.items.map((item) => <li key={item}>{item}</li>)}</ol>
-        </div>
       </section>
 
       <section id="outcome" className="cs-section cs-close">
-        <div className="cs-panel is-dark" data-reveal>
-          <span className="eyebrow">Status</span>
-          <p>Delivered as an audit report with severity-rated findings, recommendations and next steps. It is an expert review, and the improvements have not yet been validated with users.</p>
+        <span className="eyebrow mk-ch">05 · Outcome</span>
+        <div className="cs-panel" data-reveal>
+          <span className="eyebrow">Where it stands</span>
+          <p>Delivered as an audit report with severity-rated findings, recommendations and next steps. It is an expert review, and the improvements have not yet been tested with users.</p>
         </div>
         <div className="cs-panel" data-reveal>
           <span className="eyebrow">What I'd take forward</span>
           <p>Fix the four High findings first, then test the changes with filmmakers on the four task scenarios, to confirm that the friction is gone.</p>
         </div>
+      </section>
+
+      <section className="mk-process" id="process" aria-labelledby="fs-process">
+        <header className="section-head">
+          <span className="eyebrow">Full process</span>
+          <h2 id="fs-process">The full audit, <em>as it was</em></h2>
+          <p>The original sections, unchanged. Open what you want to check.</p>
+          <button type="button" className="btn btn-line mk-all" onClick={() => setOpen(Object.fromEntries(fold.map((f) => [f.id, !allOpen])))} data-magnetic>{allOpen ? 'Close all' : 'Open all'}</button>
+        </header>
+        {fold.map((f, i) => (
+          <details key={f.id} id={f.id} className="mk-fold" open={!!open[f.id]} onToggle={(e) => setFold(f.id, (e.currentTarget as HTMLDetailsElement).open)}>
+            <summary>
+              <span className="mk-letter">{String.fromCharCode(65 + i)}</span>
+              <span className="mk-sum"><b>{f.label}</b><small>{f.meta}</small></span>
+              <span className="mk-plus" aria-hidden="true">+</span>
+            </summary>
+            <div className="mk-in">
+              {f.id === 'fp-context' && (<>
+                <ol className="fs-glance" aria-label="The case study in three steps">
+                  {story.map((item, k) => (
+                    <li key={item.label}><span>{String(k + 1).padStart(2, '0')}</span><h3>{item.label}</h3><p>{item.text}</p></li>
+                  ))}
+                </ol>
+                <dl className="cs-facts fs-facts2">
+                  <div><dt>The audit</dt><dd>Carried out in November 2025, as an expert review of the Film Saudi website and the connected platforms.</dd></div>
+                  <div><dt>My role</dt><dd>UX Designer. I led the heuristic evaluation, rated the issues and wrote the recommendations. A Product Designer worked with me on the evaluation.</dd></div>
+                </dl>
+              </>)}
+              {f.id === 'fp-method' && (<>
+                <h3 className="fs-sub">What I reviewed</h3>
+                <ol className="fs-scope is-compact">
+                  {scope.map((item, index) => (
+                    <li key={item.area}><span>{String(index + 1).padStart(2, '0')}</span><h4>{item.area}</h4><p className="fs-pages">{item.pages}</p><p>{item.goal}</p></li>
+                  ))}
+                </ol>
+                <h3 className="fs-sub">Four tasks I walked through</h3>
+                <ol className="fs-tasks is-compact">
+                  {tasks.map((task, index) => (
+                    <li key={task.title}>
+                      <details>
+                        <summary><span>{String(index + 1).padStart(2, '0')}</span><h4>{task.title}</h4><small>{task.steps.length} steps</small><ChevronDown size={18} strokeWidth={1.8} aria-hidden="true" /></summary>
+                        <ol>{task.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+                      </details>
+                    </li>
+                  ))}
+                </ol>
+                <h3 className="fs-sub">How I rated severity</h3>
+                <ul className="fs-scale is-compact">
+                  {scale.map((item) => <li key={item.level}><Sev level={item.level as 'High' | 'Medium' | 'Low'} /><p>{item.text}</p></li>)}
+                </ul>
+              </>)}
+              {f.id === 'fp-asis' && (<>
+                {open[f.id] && <CaseJourney project="film-saudi"/>}
+                <div className="fs-view-top">
+                  <span className="eyebrow"><Badge mode="asis" /> How it works today</span>
+                  <ViewSwitch label="As-is view" value={asisView} onChange={setAsisView} ids={['journey-today', 'flows-today']} />
+                </div>
+                <div id="journey-today" hidden={asisView !== 'journey'}>
+                  <header className="section-head">
+                    <h2 id="fs-jt">What filmmakers do today, <em>and what blocks them</em></h2>
+                    <p>Mapping the journey shows where the friction is. The first two stages carry nine of the thirteen blockers recorded. And there is no stage for what happens after a request is submitted: users cannot follow it from account settings.</p>
+                  </header>
+                  <JourneyMap mode="asis" />
+                  <p className="cs-note">The emotion line follows the feelings row of the audit board: confused, confused, overwhelmed, confused.</p>
+                </div>
+                <div id="flows-today" hidden={asisView !== 'flows'}>
+                  <header className="section-head">
+                    <h2 id="fs-ft">Five paths that work today, <em>and one that is missing</em></h2>
+                    <p>Every path starts on the home page and ends with a check on whether the task was completed. Two things stand out: the program path asks users to apply twice, and there is no path at all for changing account details.</p>
+                  </header>
+                  <FlowLegend />
+                  <figure className="fs-figure">
+                    <ScrollFigure label="Current user flow, scrolls horizontally"><FlowDiagram mode="asis" /></ScrollFigure>
+                    <FlowList mode="asis" />
+                    <figcaption>Six paths run in parallel from the home page. In the program path, users without an account first create one, upload files and verify their data, then log in.</figcaption>
+                  </figure>
+                </div>
+              </>)}
+              {f.id === 'fp-findings' && (<>
+                <p className="mk-note">Findings are grouped by the journey stage where they appear. Open any card to read the full finding: the issue, why it matters, the recommendation, the heuristics it breaks, and the screen.</p>
+                <div className="fs-overview">
+                  <FindingsMap onOpen={openF} />
+                  <p className="fs-overview-note">Navigation carries three of the four High findings, and the fourth is in Forms. The Incentive Program and Discovery areas have Medium findings only.</p>
+                </div>
+                <FindingsCarousel onOpen={openF} />
+              </>)}
+              {f.id === 'fp-tobe' && (<>
+                <div className="fs-view-top">
+                  <span className="eyebrow"><Badge mode="tobe" /> How it should work</span>
+                  <ViewSwitch label="To-be view" value={tobeView} onChange={setTobeView} ids={['journey-tobe', 'flows-tobe']} />
+                </div>
+                <div id="journey-tobe" hidden={tobeView !== 'journey'}>
+                  <header className="section-head">
+                    <h2 id="fs-jb">After users apply, <em>the journey should not stop</em></h2>
+                    <p>The four stages stay, and a fifth is added: following requests and managing the account, so users are not left guessing after they submit. Each stage ends with one opportunity, a concrete improvement to design.</p>
+                  </header>
+                  <JourneyMap mode="tobe" />
+                  <p className="cs-note">On the audit board every stage of the improved journey shows the same relieved face. The line here separates the stages that still carry a pain point (2, 3 and 4, relieved but with some effort) from those that do not (1 and 5).</p>
+                </div>
+                <div id="flows-tobe" hidden={tobeView !== 'flows'}>
+                  <header className="section-head">
+                    <h2 id="fs-fb">Ten steps change, <em>and one path is new</em></h2>
+                    <p>The paths keep the same structure, so users are not asked to relearn the platform. {flowFacts.changed} steps are new or changed, the repeated Apply is removed, and a new path lets users edit their details. What changes is listed under the diagram.</p>
+                  </header>
+                  <FlowLegend />
+                  <figure className="fs-figure">
+                    <ScrollFigure label="To-be user flow, scrolls horizontally"><FlowDiagram mode="tobe" /></ScrollFigure>
+                    <FlowList mode="tobe" />
+                    <figcaption>Same layout as the current flow, so each path can be read against its before. Scroll sideways on smaller screens to see the end of the flow.</figcaption>
+                  </figure>
+                  <ul className="fs-deltas">{flowDeltas.map((d) => <li key={d.goal}><b>{d.goal}</b><span>{d.text}</span></li>)}</ul>
+                </div>
+              </>)}
+              {f.id === 'fp-ia' && (<>
+                <p className="mk-note">The proposed information architecture organizes the platform into nine main tabs, with the sections and sub pages under each. Daw comes inside as a sub page, and Abde'a stays external but clearly marked, so users always know when they are leaving the platform.</p>
+                <ul className="fs-legend" aria-label="Legend"><li className="is-page">Main page (tab in the navigation)</li><li className="is-sub">Sub page</li><li className="is-section">Section</li><li className="is-external">External link</li></ul>
+                <figure className="fs-figure fs-ia-fig">
+                  <ScrollFigure label="Proposed structure, scrolls horizontally"><IaDiagram data={iaToBe} label="The proposed structure: the home page and its sections, above nine main tabs with their sections and sub pages" /></ScrollFigure>
+                  <IaList data={iaToBe} />
+                </figure>
+              </>)}
+              {f.id === 'fp-themes' && (<>
+                <ol className="fs-plan">
+                  {plan.map((item, index) => (
+                    <li key={item.title}>
+                      <div className="fs-plan-head"><span>{String(index + 1).padStart(2, '0')}</span>{planFold.head(index, item.title)}</div>
+                      <div {...planFold.body(index)}>
+                        <p>{item.text}</p>
+                        <h4>What to do</h4>
+                        <ul>{item.fixes.map((fix) => <li key={fix.text}><Sev level={fix.tone} /><span>{fix.text}</span></li>)}</ul>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <div className="fs-validate"><h3>{validate.label}</h3><ol>{validate.items.map((item) => <li key={item}>{item}</li>)}</ol></div>
+              </>)}
+            </div>
+          </details>
+        ))}
       </section>
 
       <section className="cs-finale">

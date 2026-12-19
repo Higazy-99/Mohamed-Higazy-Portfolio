@@ -175,7 +175,6 @@
   overflow: hidden;
   border-radius: var(--card-radius);
 }
-.artwork[data-project="wijha"] { --ratio: 1.69; }
 .artwork img { width: 100%; height: 100%; object-fit: cover; }
 
 .story { padding-top: 24px; }
@@ -213,8 +212,9 @@
   margin-top: 22px;
 }
 .partners, .signature { grid-column: 1/-1; padding-top: 36px; border-top: 1px solid var(--rule); }
-.partners ul { display: grid; grid-template-columns: repeat(7,1fr); gap: 34px 4vw; margin-top: 40px; }
-.partners img { width: 100%; height: 54px; object-fit: contain; filter: brightness(0) invert(1); opacity: .82; }
+.partners ul { display: grid; grid-template-columns: repeat(7,1fr); gap: 34px 4vw; margin-top: 40px; align-items: center; }
+.partners li { display: grid; place-items: center; min-height: 58px; }
+.partners img { width: auto; max-width: 100%; height: calc(var(--logo-h, 46) * 1px); object-fit: contain; filter: brightness(0) invert(1); opacity: .82; }
 .practice a { margin-bottom: 26px; }
 .studio #testimonials .pager { margin-top: 32px; }
 .studio #testimonials button { display: grid; place-items: center; color: white; background: transparent; cursor: pointer; }
@@ -273,7 +273,7 @@
   .bio, .practice, .studio #testimonials, .studio-contact { grid-template-columns: minmax(0,1fr); gap: 34px; }
   .studio #work, .bio, .practice, .studio #testimonials, .studio-contact { padding: 58px 6vw; }
   .partners ul { grid-template-columns: repeat(3,1fr); gap: 26px; }
-  .partners img { height: 42px; }
+  .partners img { height: calc(var(--logo-h, 46) * .78px); }
   .signature .clocks { display: none; }
   .studio-contact { padding-bottom: 26px; }
   .studio-contact nav a { padding: 16px 0; }
@@ -305,7 +305,7 @@
 .dock svg { width: 19px; height: 19px; }
 .dock button { display: none; background: transparent; border: none; cursor: pointer; }
 .dock a:hover { background: #ffffff15; }
-.dock a[aria-current], .dock a:nth-last-child(2) { color: var(--accent); }
+.dock a[aria-current] { color: var(--accent); }
 .dock a[aria-current] { background: #ffffff0d; }
 .studio #work { padding-block: 0; scroll-margin-top: calc(-1 * var(--mobile-nav-offset)); }
 .gallery-frame { padding: 90px 0 62px; }
@@ -367,7 +367,7 @@
   .dock a:not(:first-child,:nth-last-child(2)) { display: none; }
   .dock button { display: grid; }
   .dock { top: 10px; padding: 4px; }
-  .dock a:nth-last-child(2) { background: var(--accent); color: #101112; }
+  .dock a:nth-last-child(2) { box-shadow: inset 0 0 0 1px #ffffff40; }
   .slide:not([hidden]), .studio #testimonials { grid-template-columns: minmax(0,1fr); gap: 22px; }
   .slide .story { grid-row: 2; }
   .gallery-frame { padding: 84px 0 50px; }

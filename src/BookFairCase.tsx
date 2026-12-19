@@ -93,6 +93,7 @@ const decisions = [
   { icon: CalendarCheck, title: 'Timed signing slots instead of a physical queue', text: 'The visitor gets a time slot, not a place in a long line.', tradeoff: 'No-shows. A slot is released after 10 minutes to a short standby list.' },
   { icon: MapPin, title: 'A 2D live map first, AR on top', text: 'The live map is the base for wayfinding and crowd alerts.', tradeoff: 'Indoor positioning needs beacons and venue setup, so AR is a later layer, not the base.' },
   { icon: Gift, title: 'Rewards as a crowd-control lever, not just a game', text: 'Organizers can attach a reward to a quieter area.', tradeoff: 'A reward can pull people into one place, so rewards need caps (see Risks).' },
+  { icon: MessageSquareText, title: 'Two light touches instead of one long survey', text: 'A one-tap rating after an event, and one short survey at the exit. Both feed the dashboard in real time.', tradeoff: 'Points can inflate scores, so points reward finishing a rating, never the score given.' },
 ];
 
 const stageNo = (index: number) => String(index + 1).padStart(2, '0');
@@ -303,6 +304,10 @@ const decStages: { solves: string; stage: BfStage }[] = [
     { x: 95, y: 39, note: "The visitor's level and points total." },
     { x: 50, y: 33.9, note: 'Competitions sit on the home screen, next to the points.' },
   ] } },
+  { solves: compact[2].solves, stage: { kind: 'solo', key: 'survey', label: 'Exit survey · phase 2', top: true, pins: [
+    { x: 9, y: 28, note: 'A star rating for the events, two quick choices and an optional note, all on one screen.' },
+    { x: 9, y: 75, note: 'Extra points for finishing the survey, added to the visitor\u2019s balance.' },
+  ] } },
 ];
 
 const fold = [
@@ -408,7 +413,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
       <section className="cs-section mk-decs" id="decisions-key" aria-labelledby="bf-decs">
         <header className="mk-head" data-reveal>
           <span className="eyebrow">03 · Key decisions</span>
-          <h2 id="bf-decs">Four decisions, <em>and what each one costs</em></h2>
+          <h2 id="bf-decs">Five decisions, <em>and what each one costs</em></h2>
           <div className="mk-head-aside">
             <p>Each decision comes with what it costs. The screens show where each one lands.</p>
             <More to="fp-features">See the five features in detail</More>

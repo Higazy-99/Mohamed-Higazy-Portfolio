@@ -114,7 +114,7 @@ const journey = [
     title: 'Engaging with events',
     tag: 'Live schedule',
     does: ['Adds the events they want to attend to a personal schedule.', 'Visits the stands and explores the fair.', 'Takes part in quizzes, workshops and book-related competitions.', 'Rates an event with one tap, after the event (from phase 2).'],
-    app: ['Shows a dynamic schedule that changes in real time with updates or availability.', 'Sends a notification before each event.', 'Uses anonymised movement data to encourage exploring different areas of the fair.', 'Asks for a one-tap micro-rating after an event, never after every stand.'],
+    app: ['Shows a dynamic schedule that changes in real time with updates or availability.', 'Sends a notification before each event.', 'Uses anonymized movement data to encourage exploring different areas of the fair.', 'Asks for a one-tap micro-rating after an event, never after every stand.'],
     touchpoints: ['Schedule', 'Notifications', 'Stands', 'Live map', 'Micro-rating (phase 2)'],
     points: 'Points for visiting or interacting with stands, for interactive activities and for rating an event (from phase 2).',
     organizer: 'The live map shows crowd density, so visitors can be directed to less crowded areas.',
@@ -210,7 +210,7 @@ const dashboard = [
 ];
 
 const risks = [
-  { title: 'Privacy', text: 'Movement tracking needs explicit consent and anonymised, aggregated data, in line with Saudi data-protection law.' },
+  { title: 'Privacy', text: 'Movement tracking needs explicit consent and anonymized, aggregated data, in line with Saudi data-protection law.' },
   { title: 'No smartphone or a dead battery', text: 'Printed QR codes, kiosks and staffed help points.' },
   { title: 'Network load in a full hall', text: 'Offline tickets and cached maps.' },
   { title: 'Indoor positioning accuracy', text: 'GPS does not work reliably indoors, and both the live crowd map and AR wayfinding depend on knowing where visitors are. A crowd map only has to show how busy an area is, while AR needs much finer accuracy. Use BLE beacons or Wi-Fi positioning, validated in one hall before scaling. This is why AR wayfinding is held for phase 3.' },

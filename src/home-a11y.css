@@ -1,6 +1,6 @@
 /* ==========================================================================
    Mobile UX and accessibility layer. Loaded after styles.css (see App.tsx).
-   Nothing here changes colours, type or the desktop layout.
+   Nothing here changes colors, type or the desktop layout.
    ========================================================================== */
 
 /* ---------- 1. Fixed nav: anchor offsets, safe area, hide on scroll ---------- */

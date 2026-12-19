@@ -172,7 +172,7 @@
 @media (max-width: 760px) { .mk-find.is-flip { grid-template-columns: 1fr !important; } }
 .mk-frame img { height: auto; }
 .mk-goals { margin-top: clamp(32px, 4vw, 56px); }
-/* Film Saudi: its own colours, not STC purple (deep tone of the Film Saudi red) */
+/* Film Saudi: its own colors, not STC purple (deep tone of the Film Saudi red) */
 .film .mk-stage { background: radial-gradient(120% 90% at 30% 0%, #3b1a20 0%, #1f1214 55%, #141011 100%); }
 .film .mk-shot-label { color: #e2c9cc; }
 .film .mk-pin-notes li { color: #efe6e7; }

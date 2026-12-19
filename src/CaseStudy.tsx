@@ -9,7 +9,7 @@ import './wijha-mobile.css';
 import './case-layers.css';
 
 /* PoC: Wijha, a dispatch engine (PoC delivered).
-   Copy is adapted from the original write-up; sector-specific wording is generalised. */
+   Copy is adapted from the original write-up; sector-specific wording is generalized. */
 
 const BASE = '/case/wijha';
 
@@ -677,7 +677,7 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
           <button type="button" className="btn btn-solid" onClick={onBack} data-magnetic><ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" /> Back to portfolio</button>
           <a className="btn btn-line" href="#contact" data-magnetic>Let's talk <ArrowUpRight size={16} strokeWidth={1.6} aria-hidden="true" /></a>
         </div>
-        <p className="cs-disclaimer">A delivered proof of concept. Names and sector-specific details are generalised, and the persona is fictional.</p>
+        <p className="cs-disclaimer">A delivered proof of concept. Names and sector-specific details are generalized, and the persona is fictional.</p>
       </section>
     </article>
   );

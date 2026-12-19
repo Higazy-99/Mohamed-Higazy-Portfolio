@@ -40,10 +40,10 @@
 @media(max-width:760px) and (min-height:740px) and (prefers-reduced-motion:no-preference) {
   .hero-sequence { height:202svh; }
   .scene .portrait img { scale:calc(1 + .07 * var(--zoom-step)); }
-  .hero-proof { top:28px; left:5%; width:90%; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .hero-proof { top:28px; left:5%; width:90%; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:8px; }
   .hero-proof .role { display:none; }
-  .hero-proof div { display:block; font-size:11px; }
-  .hero-proof strong { display:block; font-size:34px; margin-bottom:4px; }
+  .hero-proof div { display:block; min-width:0; font-size:11px; line-height:1.35; overflow-wrap:break-word; }
+  .hero-proof strong { display:block; min-width:0; font-size:clamp(28px,9vw,34px); margin-bottom:4px; white-space:nowrap; }
   .scene .pitch { translate:none; }
 }
 @keyframes twinkle { from {opacity:.35} to {opacity:1} }

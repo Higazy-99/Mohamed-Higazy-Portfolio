@@ -151,10 +151,17 @@
 }
 @keyframes scroll-zoom { from { scale: 1.12; } to { scale: 1; } }
 
-.track-record { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin: 34px 0 0; }
-.track-record div { display: flex; flex-direction: column-reverse; justify-content: end; border-top: 1px solid var(--rule); padding-top: 18px; }
-.track-record dd { margin: 0 0 12px; color: var(--accent); font: 800 clamp(38px,4.5vw,90px)/1 var(--headline); }
-.track-record dt { color: #dadbd6; font-size: clamp(13px,1vw,18px); line-height: 1.4; }
+.track-record { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin: 34px 0 0; }
+/* flex-end packs to the top in column-reverse, so the three numbers share one line however many lines each label takes */
+.track-record div { display: flex; flex-direction: column-reverse; justify-content: flex-end; min-width: 0; border-top: 1px solid var(--rule); padding-top: 18px; }
+.track-record dd { margin: 0 0 12px; color: var(--accent); font: 800 clamp(38px,4.5vw,90px)/1 var(--headline); white-space: nowrap; }
+.track-record dt { color: #dadbd6; font-size: clamp(13px,1vw,18px); line-height: 1.4; overflow-wrap: break-word; }
+@media (max-width: 430px) {
+  .track-record { gap: 12px; }
+  .track-record div { padding-top: 14px; }
+  .track-record dd { margin-bottom: 10px; font-size: clamp(28px, 9vw, 38px); }
+  .track-record dt { font-size: 12px; line-height: 1.35; }
+}
 .pinned .slides { overflow: clip; overflow-clip-margin: 16px; }
 .case-page .cs-toc { display: grid; grid-template-columns: repeat(auto-fit,minmax(155px,1fr)); gap: 0; counter-reset: chapter; }
 #main .cs-toc a {

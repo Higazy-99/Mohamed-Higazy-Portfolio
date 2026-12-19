@@ -469,7 +469,8 @@ function WorkGallery({ openCase }: { openCase: OpenCase }) {
   const count = highlights.length;
   useEffect(() => { if (pinned) window.dispatchEvent(new Event('portfolio-step')); }, [active,pinned]);
   useLayoutEffect(() => {
-    const query = matchMedia('(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference), (min-width: 350px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)');
+    /* Phones (720px wide or less) get the five projects stacked, with their status, instead of a pinned scroll. */
+    const query = matchMedia('(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference), (min-width: 721px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)');
     const sync = () => setPinned(query.matches);
     sync();
     query.addEventListener('change', sync);
@@ -540,6 +541,9 @@ function WorkGallery({ openCase }: { openCase: OpenCase }) {
 
 function FloatingNav({ openMenu }: { openMenu: () => void }) {
   const [section, setSection] = useState('');
+  const dock = useRef<HTMLElement>(null);
+  /* the same hide-on-scroll-down as the case pages, so the bar never sits over the text on a phone */
+  useNavAutoHide(dock, true);
   const destinations = ['Work','About','Process','Testimonials','Contact'];
   useEffect(() => {
     const nodes = document.querySelectorAll('.studio > section:not(.stage), .studio-contact');
@@ -559,7 +563,7 @@ function FloatingNav({ openMenu }: { openMenu: () => void }) {
       window.removeEventListener('resize', update);
     };
   }, []);
-  return <nav aria-label="Quick navigation" className="dock" inert={!section}>
+  return <nav ref={dock} aria-label="Quick navigation" className="dock" inert={!section}>
     <a href="#top" aria-label="Back to top"><HMark/></a>
     {destinations.map(name => <a key={name} href={'#'+name.toLowerCase()} aria-current={section === name.toLowerCase() ? 'location' : undefined}>{name}</a>)}
     <button onClick={openMenu} aria-label="Open navigation"><Menu size={20}/></button>

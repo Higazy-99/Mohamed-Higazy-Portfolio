@@ -44,3 +44,21 @@
   #main .bf-matrix td::before { content: attr(data-label); font-size: 14px; line-height: 1.35; color: var(--ink); }
   #main .bf-matrix td .bf-m { flex: none; text-align: right; }
 }
+
+/* 4 · Interactive prototype becomes swipeable screens (STC Inspector, phones only) */
+.stc-swipe-note { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.stc-swipe-note svg { flex: none; margin-top: 2px; color: var(--accent); }
+.stc-swipe-row {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 14px;
+  margin: 0; padding: 0 0 14px; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin;
+}
+.is-web .stc-swipe-row { grid-auto-columns: 88%; }
+.stc-swipe-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.stc-swipe-slide { scroll-snap-align: start; min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); }
+.stc-swipe-slide img { display: block; width: 100%; height: auto; border-radius: var(--card-radius); user-select: none; }
+.is-phone .stc-swipe-slide img { max-height: 62svh; object-fit: contain; }
+.stc-swipe-slide .stc-count { margin: 14px 0 4px; font-size: 13px; color: var(--muted); }
+.stc-swipe-slide .stc-count b { color: var(--accent); }
+.stc-swipe-slide h3 { margin: 0; font-size: 18px; line-height: 1.25; }
+.stc-swipe-slide h3 + p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }

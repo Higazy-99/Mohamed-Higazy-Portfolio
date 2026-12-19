@@ -1,5 +1,6 @@
-import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { ArrowLeft, ArrowRight, Monitor, RotateCcw } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { useMobile } from './MobileCase';
 
 /* Click-through prototype of the delivered STC Inspector screens. Image based: hotspots link the screens that were delivered, nothing else is invented. */
 
@@ -176,7 +177,38 @@ function Stage({ tab, screenId, nextScreen, onGo }: { tab: Tab; screenId: string
 
 export type ProtoTarget = { tab: Tab['id']; path: string; screen: string };
 
+/* Pattern 4, phones only: the click-through prototype becomes the path's screens in a swipeable row,
+   each with its step, and a note that the full click-through is on a larger screen. */
+function ProtoSwipe({ tab, path, active }: { tab: Tab; path: Path; active: number }) {
+  const row = useRef<HTMLOListElement>(null);
+  const shot = (id: string) => tab.screens.find((sc) => sc.id === id) ?? tab.screens.find((sc) => alias(id, sc.id))!;
+  useEffect(() => {
+    const el = row.current;
+    const slide = el?.children[active] as HTMLElement | undefined;
+    if (el && slide) el.scrollTo({ left: slide.offsetLeft - el.offsetLeft, behavior: 'auto' });
+  }, [active, path.id, tab.id]);
+  return (
+    <div className={`stc-swipe-wrap is-${tab.kind}`}>
+      <p className="stc-swipe-note"><Monitor size={16} strokeWidth={1.8} aria-hidden="true" /> Swipe through the {path.steps.length} screens of this path. The full click-through prototype is on desktop.</p>
+      <ol ref={row} className="stc-swipe-row" tabIndex={0} aria-label={`${tab.name}: ${path.name}, ${path.steps.length} screens, scrolls sideways`}>
+        {path.steps.map((st, i) => {
+          const sc = shot(st.screen);
+          return (
+            <li key={`${st.screen}-${i}`} className="stc-swipe-slide">
+              <img src={`${BASE}/${sc.src}`} alt={sc.alt} width={sc.cw} height={sc.ch} loading="lazy" draggable={false} />
+              <p className="stc-count"><b>{String(i + 1).padStart(2, '0')}</b> / {String(path.steps.length).padStart(2, '0')}</p>
+              <h3>{st.title}</h3>
+              <p>{st.does}</p>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
 export function Prototype({ target }: { target: ProtoTarget | null }) {
+  const mobile = useMobile();
   const [tabId, setTabId] = useState<Tab['id']>('inspector');
   const [pathIds, setPathIds] = useState<Record<string, string>>({ inspector: 'accept', admin: 'create' });
   const [screens, setScreens] = useState<Record<string, string>>({ inspector: 'login', admin: 'dashboard' });
@@ -220,8 +252,7 @@ export function Prototype({ target }: { target: ProtoTarget | null }) {
   };
   const isTicket = screenId.startsWith('ticket-');
 
-  return (
-    <div className="stc-proto">
+  const top = (
       <div className="stc-proto-top">
         <div className="stc-seg" role="group" aria-label="Prototype">
           {tabs.map((t) => <button key={t.id} type="button" aria-pressed={tabId === t.id} onClick={() => setTabId(t.id)} data-magnetic>{t.name}</button>)}
@@ -230,6 +261,13 @@ export function Prototype({ target }: { target: ProtoTarget | null }) {
           {tab.paths.map((p) => <button key={p.id} type="button" aria-pressed={path.id === p.id} onClick={() => pickPath(p.id)} data-magnetic>{p.name}</button>)}
         </div>
       </div>
+  );
+
+  if (mobile) return <div className="stc-proto is-swipe">{top}<ProtoSwipe tab={tab} path={path} active={stepIdx} /></div>;
+
+  return (
+    <div className="stc-proto">
+      {top}
 
       <div className={`stc-proto-body is-${tab.kind}`}>
         <div className="stc-stage" role="group" tabIndex={-1} aria-label={`Interactive prototype, ${tab.name}`}>

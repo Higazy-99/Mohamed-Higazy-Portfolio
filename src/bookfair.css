@@ -339,8 +339,8 @@
   .bf-fhead h3 { font-size: 26px; }
   .bf-vr { padding: 20px 16px 24px; border-radius: 20px; }
   .bf-vr-pair, .bf-crowd-lists, .bf-game-grid, .bf-value { grid-template-columns: 1fr; }
-  .bf-seg { display: flex; border-radius: 20px; }
-  .bf-seg button { flex: 1 1 100%; border-radius: 16px; }
+  .bf-seg { display: flex; border-radius: var(--btn-radius); }
+  .bf-seg button { flex: 1 1 100%; border-radius: var(--btn-radius); }
   .bf-chips li { font-size: 14px; }
   .bf-device { max-width: 220px; padding: 6px; border-radius: 32px; }
   .bf-device .cs-zoom { border-radius: 26px; }
@@ -363,14 +363,14 @@
 }
 
 /* journey / flow switch */
-.bf-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-bottom: 24px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
-.bf-seg button { min-height: 44px; padding: 8px 20px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: var(--fs-sm); font-weight: 500; color: var(--ink); cursor: pointer; transition: background-color 200ms var(--ease), color 200ms var(--ease); }
+.bf-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-bottom: 24px; padding: 4px; border: 1px solid var(--line); border-radius: var(--btn-radius); background: var(--surface); }
+.bf-seg button { min-height: 44px; padding: 8px 20px; border: 0; border-radius: var(--btn-radius); background: transparent; font: inherit; font-size: var(--fs-sm); font-weight: 500; color: var(--ink); cursor: pointer; transition: background-color 200ms var(--ease), color 200ms var(--ease); }
 .has-cursor .bf-seg button { cursor: none; }
 .bf-seg button:hover { background: color-mix(in oklab, var(--accent) 8%, var(--surface)); }
 .bf-seg button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
 .bf-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #journey > [hidden] { display: none; }
 @media (max-width: 720px) {
-  .bf-seg { display: flex; border-radius: 20px; }
-  .bf-seg button { flex: 1 1 100%; border-radius: 16px; }
+  .bf-seg { display: flex; border-radius: var(--btn-radius); }
+  .bf-seg button { flex: 1 1 100%; border-radius: var(--btn-radius); }
 }

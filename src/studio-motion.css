@@ -64,7 +64,7 @@
 .practice details p:last-child { padding-bottom:24px; }
 .journey-index button span { display:none; }
 @media(min-width:1160px) {
-  .journey-index button { width:auto; padding:0 16px; border-radius:30px; font-size:13px; transition:background .25s,color .25s; }
+  .journey-index button { width:auto; padding:0 16px; border-radius:var(--btn-radius); font-size:13px; transition:background .25s,color .25s; }
   .journey-index button span { display:inline; margin-left:8px; }
   .journey-index > span { max-width:16ch; }
 }

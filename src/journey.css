@@ -173,9 +173,12 @@
 #main .cs-close .eyebrow { color: var(--accent); font: 800 clamp(28px,3vw,62px)/1.12 var(--headline); letter-spacing: 0; }
 #main .cs-close p { grid-column: 2; margin: 0; font-size: clamp(17px,1.42vw,26px); }
 #main .cs-close p.fid-gap { font-size: 16px; color: var(--muted); }
+/* The dark "My contribution" panel has a fill, so it needs an inner inset; the plain panels stay flush with the page. */
+#main .cs .cs-close .cs-panel.is-dark { padding: clamp(28px,3vw,48px) clamp(20px,2.6vw,48px); border-top: 0; border-radius: var(--card-radius); }
 #main :is(.stc-pains li:not(.is-out) small,.stc-badge,.stc-seg.is-paths button[aria-pressed=true],.stc-life li:last-child:not(.is-branch),.stc-tags button:hover,.fs-sev,.fs-badge.is-tobe,.fs-dot,.fs-stagechip,.fl-delta span,.fl-list h4 span,.fl-list ol li.is-new em,.fs-rec li .fsd-rn,.bf-matrix thead th,.bf-matrix tr.is-ours th small,.bf-table thead th,.bf-flow > li:first-child .bf-flow-node,.bf-flow > li:last-child .bf-flow-node,.fs-legend .is-external,.fs-legend .is-sub,.ia-list li.is-sub,.ia-list li.is-external) { color: #111; }
 @media (max-width: 760px) {
   #main .cs-close .cs-panel { display: block; padding: 24px 0; }
+  #main .cs .cs-close .cs-panel.is-dark { padding: 24px 20px; }
   #main .cs-close p + p { margin-top: 15px; }
   #main .cs-toc { grid-template-columns: repeat(2,minmax(0,1fr)); }
   #main .cs-toc a { font-size: 14px; padding: 14px 7px; }

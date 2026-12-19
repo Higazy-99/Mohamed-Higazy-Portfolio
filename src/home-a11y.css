@@ -30,6 +30,9 @@ html { scroll-padding-top: var(--mobile-nav-offset); }
   /* a keyboard user who lands in the nav always sees it, even if the script has not caught up */
   .nav-wrap[data-hidden='true']:has(:focus-visible) { transform: none; opacity: 1; }
   .nav-wrap[data-hidden='true']:has(:focus-visible) .nav-pill { pointer-events: auto; }
+  /* the home page's floating bar hides the same way */
+  .dock[data-hidden='true'] { translate: 0 calc(-100% - 24px); opacity: 0; pointer-events: none; }
+  .dock[data-hidden='true']:has(:focus-visible) { translate: none; opacity: 1; pointer-events: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nav-wrap { transition: none; }

@@ -257,3 +257,18 @@
 #main .bf-vr .bf-fhead p,#main .bf-vr .bf-vr-pair p,#main .bf-vr li { color:#cbd8ce; }
 #main .bf-vr .bf-badge { color:#dce9de; border-color:#91af8550; background:#ffffff06; }
 #main .bf-vr .bf-fhead .bf-solves, #main .bf-vr .bf-fhead > span, #main .bf-vr .bf-fhead .eyebrow { color:#d6ff3c; }
+
+/* Small coloured labels in diagrams and tables, lightened so they pass WCAG AA (4.5:1) on the dark surfaces */
+#main .cs .stc-elabel.is-yes text { fill: #7fdc9f; }
+#main .cs .stc-elabel.is-no text { fill: #ff8a80; }
+#main .cs .bf-m.is-yes { color: #7fdc9f; }
+#main .cs .bf-m.is-yes svg { background: rgb(127 220 159 / 0.16); }
+#main .cs .bf-m.is-no { color: #ff8a80; }
+#main .cs .bf-m.is-no svg { background: rgb(255 138 128 / 0.16); }
+#main .cs .bf-m.is-partial { color: #ffd56d; }
+#main .cs .bf-m.is-partial svg { background: rgb(255 213 109 / 0.16); }
+
+/* "Arabic RTL screen" label on Arabic screenshots */
+.rtl-tag { display: inline-flex; align-items: center; width: fit-content; margin-top: 10px; padding: 3px 10px; border: 1px solid var(--line); border-radius: var(--btn-radius); font-size: 12px; font-weight: 600; letter-spacing: .02em; line-height: 1.5; color: var(--ink); }
+.cs-screen-text .rtl-tag { margin: 14px 0 0; }
+.bf-device .rtl-tag, .bf-dash .rtl-tag { display: flex; margin-inline: auto; }

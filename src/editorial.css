@@ -189,11 +189,19 @@ html:has(.screen-detail[open]) { overflow: hidden; }
   .next-cover .wijha-art, .cs-cover > .wijha-art { position:relative; width:100%; height:auto; }
   .next-cover .wijha-art { margin-bottom:22px; }
 }
-.chapter-picker { position:relative; display:flex; align-items:center; gap:8px; padding:10px 13px; background:#292b2c; color:#d6ff3c; font:500 14px/1.25 'DM Sans',sans-serif; border-radius:999px; min-width:0; }
-.chapter-picker > span { white-space:nowrap; text-overflow:ellipsis; overflow:hidden; width:min(30vw,19ch); flex:none; } /* a fixed width keeps the pill the same size for every chapter name */
-.chapter-picker svg { flex-shrink:0; }
+/* Case study bar: solid, steady width, chapter name in white with a thin lime reading line under it */
+.chapter-picker { position:relative; display:flex; align-items:center; gap:8px; min-height:40px; padding:10px 14px 12px; background:#232527; color:#f6f7f2; font:500 14px/1.25 'DM Sans',sans-serif; border-radius:999px; min-width:0; overflow:hidden; }
+.chapter-picker .chapter-name { white-space:nowrap; text-overflow:ellipsis; overflow:hidden; width:min(30vw,19ch); flex:none; } /* a fixed width keeps the bar the same size for every chapter name */
+.chapter-picker .chapter-count { width:4.5ch; flex:none; text-align:right; color:#bec1bb; font-size:12px; font-variant-numeric:tabular-nums; }
+.chapter-picker svg { flex-shrink:0; color:#d6ff3c; }
+.chapter-picker .chapter-read { position:absolute; left:14px; right:14px; bottom:6px; height:2px; border-radius:2px; background:#ffffff26; pointer-events:none; }
+.chapter-picker .chapter-read::after { content:''; position:absolute; inset:0; border-radius:inherit; background:#d6ff3c; transform:scaleX(var(--read,0)); transform-origin:left; }
 .nav-pill .chapter-picker select { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; max-width:none; }
-.chapter-picker:focus-within { outline:2px solid #d6ff3c; outline-offset:2px; }
+.chapter-picker select option { background:#191b1d; color:#f6f7f2; }
+.chapter-picker select option:checked { color:#d6ff3c; }
+.chapter-picker:has(select:focus-visible) { outline:2px solid #d6ff3c; outline-offset:2px; }
+.nav-wrap:has(.chapter-picker) .nav-pill { background:#191b1d; backdrop-filter:none; -webkit-backdrop-filter:none; }
+@media (max-width:420px) { .chapter-picker .chapter-name { width:24vw; } .chapter-picker { gap:6px; padding-inline:12px; } .chapter-picker .chapter-read { left:12px; right:12px; } }
 .voice-head { justify-content:space-between; }
 .voice-head span { color:var(--accent); font:90px/.86 Georgia,serif; height:42px; }
 .quotes { padding-block:12px; }

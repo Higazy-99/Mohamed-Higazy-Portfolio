@@ -757,6 +757,7 @@ function HomeFooter() {
 function CaseMenu() {
   const [links, setLinks] = useState<{id:string; label:string}[]>([]);
   const [chapter, setChapter] = useState('');
+  const picker = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const items = Array.from(document.querySelectorAll<HTMLAnchorElement>('.cs-toc a'))
       .map(link => ({id: link.hash.slice(1), label: link.textContent || link.hash}));
@@ -768,14 +769,21 @@ function CaseMenu() {
         if (el && el.getBoundingClientRect().top <= innerHeight * .36) active = item.id;
       }
       setChapter(active);
+      // how far through the case study the reader is, drawn as the thin line under the chapter name
+      const max = document.documentElement.scrollHeight - innerHeight;
+      picker.current?.style.setProperty('--read', String(max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0));
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
+    window.addEventListener('resize', update);
+    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
   }, []);
-  return <span className="chapter-picker">
-    <span aria-hidden="true">{links.find(item => item.id === chapter)?.label || 'Introduction'}</span>
+  const index = links.findIndex(item => item.id === chapter);
+  return <span className="chapter-picker" ref={picker}>
+    <span className="chapter-name" aria-hidden="true">{index >= 0 ? links[index].label : 'Introduction'}</span>
+    <span className="chapter-count" aria-hidden="true">{index >= 0 ? `${index + 1}/${links.length}` : ''}</span>
     <ChevronDown size={16} aria-hidden="true"/>
+    <i className="chapter-read" aria-hidden="true"/>
     <select aria-label="Jump to chapter" value={chapter} onChange={event => {
     const id = event.target.value;
     document.getElementById(id || 'main')?.scrollIntoView({behavior:'instant'});

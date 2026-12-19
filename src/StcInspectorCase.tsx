@@ -1,13 +1,14 @@
+import CaseCover from './CaseCover';
+import CaseJourney from './CaseJourney';
 import { ArrowDown, ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
-import { SafeImg } from './CaseStudy';
 import { FlowDiagram, FlowList, adminFlow, adminSteps, inspectorFlow, inspectorSteps } from './StcFlows';
 import { Prototype, type ProtoTarget } from './StcPrototype';
 import './stc.css';
 
 /* UX case study: STC Inspector, an MVP for hospitality compliance inspections. UX work (stories, flows, design follow-through); UI by a Product Designer. */
 
-const BASE = '/case/stc-inspector';
+
 
 const meta = [
   { label: 'Project', value: 'STC Inspector' },
@@ -16,7 +17,7 @@ const meta = [
   { label: 'Team', value: 'Product Designer (UI), developers' },
   { label: 'Scope', value: 'User stories, flows, design follow-through' },
   { label: 'Platforms', value: 'Inspector app, admin hub' },
-  { label: 'Status', value: 'MVP delivered' },
+  { label: 'Status', value: 'Launched' },
 ];
 
 const stats = [
@@ -321,19 +322,23 @@ export default function StcInspectorCase({ onBack }: { onBack: () => void }) {
     <article className="cs stc" aria-labelledby="stc-title">
       <header className="cs-hero">
         <p className="eyebrow">UX case study · Field inspection · Hospitality compliance</p>
-        <h1 id="stc-title">STC Inspector: <span>one workflow for the inspector on site and the admin behind the desk</span></h1>
-        <p className="cs-lead">An MVP that connects the inspector on site with the admin who assigns, reviews and closes every inspection. I worked on the UX: user stories, flows and design follow-through to hand-off.</p>
+        <h1 id="stc-title">STC Inspector</h1>
+        <p className="case-subtitle">One workflow for the inspector on site and the admin behind the desk.</p>
+        <p className="cs-lead">I wrote 44 user stories and mapped the inspector and admin flows. I worked with a product designer and developers through handoff. The app went live.</p>
         <dl className="cs-meta">
           {meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
-        <div className="cs-cover"><SafeImg src={`${BASE}/hero.webp`} alt="STC illustration: two people seated across a small table in conversation, with a coffee pot and cups between them, and the STC logo." width={1419} height={580} loading="eager" /></div>
+        <CaseCover project="stc-inspector"/>
         <dl className="stc-stats">
           {stats.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
         <nav className="cs-toc" aria-label="In this case study">
+          <a href="#walkthrough">Walkthrough</a>
           {toc.map(([id, label]) => <a key={id} href={`#${id}`} data-magnetic>{label}</a>)}
+          <a href="#outcome">Outcome</a>
         </nav>
       </header>
+      <CaseJourney project="stc-inspector"/>
 
       <section className="cs-section" id="context" aria-labelledby="stc-context">
         <div className="cs-two">
@@ -367,6 +372,8 @@ export default function StcInspectorCase({ onBack }: { onBack: () => void }) {
           </div>
         </div>
       </section>
+
+
 
       <section className="cs-section" id="foundation" aria-labelledby="stc-foundation">
         <header className="section-head" data-reveal>
@@ -432,14 +439,14 @@ export default function StcInspectorCase({ onBack }: { onBack: () => void }) {
         <div data-reveal><Prototype target={target} /></div>
       </section>
 
-      <section className="cs-section cs-close">
+      <section id="outcome" className="cs-section cs-close">
         <div className="cs-panel is-dark" data-reveal>
           <span className="eyebrow">My contribution</span>
           <p>The user stories and flows for the inspector app and the admin hub, and design follow-through with the Product Designer and the developers, through reviews until delivery. Developer reviews added an explicit success state after a violation is sent.</p>
         </div>
         <div className="cs-panel" data-reveal>
           <span className="eyebrow">Status and next steps</span>
-          <p>Delivered as an MVP. Post-launch figures did not reach the design team, so there are no results to report here.</p>
+          <p>The inspection app went live. I don’t have post-launch usage data, so this study focuses on the workflow we delivered.</p>
           <p className="fid-gap">Not shown in these screens: Arabic and right-to-left layouts, offline use, and the Tickets, Audit and Settings areas of the app.</p>
         </div>
       </section>

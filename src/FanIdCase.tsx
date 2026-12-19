@@ -1,6 +1,8 @@
+import CaseCover from './CaseCover';
+import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { SafeImg, Zoomable } from './CaseStudy';
+import { Zoomable } from './CaseStudy';
 import './film.css';
 import './fanid-mobile.css';
 
@@ -439,19 +441,23 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
     <article ref={root} className="cs fid" aria-labelledby="fid-title">
       <header className="cs-hero">
         <p className="eyebrow">UX case study · Digital identity · Sports events</p>
-        <h1 id="fid-title">Fan-ID: <span>the UX foundation for a tournament-wide digital identity</span></h1>
+        <h1 id="fid-title">Fan-ID</h1>
+        <p className="case-subtitle">The UX foundation for a tournament-wide digital identity.</p>
         <p className="cs-lead">One Fan-ID for the AFC Under-23 Asian Cup 2026 and the AFC Asian Cup 2027. I worked on the UX side: benchmarking, the fan journey and UX principles, and followed the design process through to the proof of concept.</p>
         <dl className="cs-meta">
           {meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
-        <div className="cs-cover"><SafeImg src={`${BASE}/hero.webp`} alt="AFC Fan experience: the Fan-ID eagle emblem beside a footballer in mid-air" width={2000} height={1125} /></div>
+        <CaseCover project="fan-id"/>
         <dl className="fid-stats">
           {stats.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
         <nav className="cs-toc" aria-label="In this case study">
+          <a href="#walkthrough">Walkthrough</a>
           {toc.map(([id, label]) => <a key={id} href={`#${id}`} data-magnetic>{label}</a>)}
+          <a href="#outcome">Outcome</a>
         </nav>
       </header>
+      <CaseJourney project="fan-id"/>
 
       <section className="cs-section" id="context" aria-labelledby="fid-context">
         <div className="cs-two">
@@ -672,7 +678,7 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
         </div>
       </section>
 
-      <section className="cs-section cs-close">
+      <section id="outcome" className="cs-section cs-close">
         <div className="cs-panel is-dark" data-reveal>
           <span className="eyebrow">My contribution</span>
           <p>The UX research foundation, the 14-criteria benchmarking matrix, the eight-stage fan journey map and the UX principles, and following the design process until the proof of concept was delivered.</p>

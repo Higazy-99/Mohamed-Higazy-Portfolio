@@ -64,18 +64,7 @@ html { scroll-padding-top: var(--mobile-nav-offset); }
 .testi-nav .testi-arrows button[aria-disabled='true']:hover { background: var(--surface); color: var(--ink); }
 .testi-list:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-radius: 20px; }
 
-/* ---------- 5. Portrait: static image first, canvas only for a fine pointer ---------- */
-.character-canvas.character-fallback { max-width: none; opacity: 1; animation: reveal 900ms ease-out both; -webkit-user-select: none; user-select: none; }
-/* the canvas has drawn the same frame: swap without a fade, then the image steps aside */
-.character-canvas.character-fallback.is-covered { visibility: hidden; animation: none; }
-.character-canvas.character-live { pointer-events: none; }
-.character-canvas.character-live.is-ready { opacity: 1; animation: none; }
-/* "Follow the gaze" only makes sense when the portrait follows something */
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .portrait-caption { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .character-canvas.character-fallback { animation: none; }
   /* the marquee is already still and wrapped (styles.css), so its Pause button has nothing to pause */
   .clients-head .marquee-toggle { display: none; }
 }

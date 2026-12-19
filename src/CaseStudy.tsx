@@ -1,3 +1,6 @@
+import CaseCover from './CaseCover';
+import WijhaWindow, { type ScreenName } from './WijhaWindow';
+import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowUpRight, ClipboardList, Eye, FileCheck, Hand, Maximize2, Percent, RefreshCw, ShieldCheck, SlidersHorizontal, ToggleRight, UserX, X, type LucideIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import './wijha-mobile.css';
@@ -102,18 +105,18 @@ const stack = [
   { title: 'Return result', text: 'Output the final assignment result' },
 ];
 
-type Screen = { id: string; title: string; subtitle: string; src: string; w: number; h: number; alt: string; points: { title: string; text: string }[] };
+type Screen = { id: string; title: string; subtitle: string; file: ScreenName; alt: string; points: { title: string; text: string }[] };
 
 const screens: Screen[] = [
   {
     id: 'operations',
     title: 'Operations View',
     subtitle: 'The full picture before any action.',
-    src: `${BASE}/operations-view.webp`, w: 1800, h: 1455,
+    file: 'operations-view',
     alt: 'Wijha operations overview: summary tiles, assignment charts, latest decisions and available resources',
     points: [
-      { title: 'A donut chart, not a bar chart', text: 'The proportion between Eligibility, Fit, and Balance matters more than the exact count. A donut reveals imbalance at a glance.' },
-      { title: 'Pending items get their own lane', text: 'Anything waiting on a human is surfaced as a named queue, not buried behind a filter a supervisor might never open.' },
+      { title: 'How cases are assigned', text: 'The ring chart compares automatic assignments with recommendations. The bars show how many cases each region handles.' },
+      { title: 'Investigator availability', text: 'Supervisors can check specialisation, city and current workload before assigning another case.' },
       { title: 'Outcomes sit next to volume', text: 'Showing recent decisions alongside active workload builds trust. Supervisors see the system working, not just claiming to.' },
     ],
   },
@@ -121,7 +124,7 @@ const screens: Screen[] = [
     id: 'layers',
     title: 'Layer Configuration',
     subtitle: 'Where judgement becomes configuration.',
-    src: `${BASE}/layer-configuration.webp`, w: 1800, h: 1554,
+    file: 'layer-configuration',
     alt: 'Wijha dispatch rules and layer configuration: eligibility rules, ranking weights, dispatch mode and decision layers',
     points: [
       { title: 'Mandatory gates are locked, not just labelled', text: "Conflict-of-interest exclusion isn't a toggle anyone can quietly switch off." },
@@ -133,7 +136,7 @@ const screens: Screen[] = [
     id: 'assignment',
     title: 'Work Assignment',
     subtitle: "See who qualifies, who ranks highest, and who didn't make it.",
-    src: `${BASE}/work-assignment.webp`, w: 1800, h: 1688,
+    file: 'work-assignment',
     alt: 'Wijha work assignment: ranked eligible candidates, the top candidate profile and excluded candidates',
     points: [
       { title: 'Top candidate gets a full profile card', text: 'The person a supervisor is about to act on deserves more than a table row.' },
@@ -145,7 +148,7 @@ const screens: Screen[] = [
     id: 'decision',
     title: 'Assignment Decision',
     subtitle: 'The moment a supervisor commits, and the record begins.',
-    src: `${BASE}/assignment-decision.webp`, w: 1788, h: 2000,
+    file: 'assignment-decision',
     alt: 'Wijha assignment decision: recommendation, alternatives, decision summary, decision record and required reason field',
     points: [
       { title: 'Reason is required, not optional', text: "A decision can't be submitted without a stated reason attached to it." },
@@ -300,18 +303,20 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
       {/* ---- Hero ---- */}
       <header className="cs-hero">
         <p className="eyebrow">UX concept · Dispatch Engine · B2B SaaS</p>
-        <h1 id="cs-title">Turning operational decisions into <span>explainable assignments</span></h1>
+        <h1 id="cs-title">Wijha</h1>
+        <p className="case-subtitle">Turning operational decisions into explainable assignments.</p>
         <p className="cs-lead">Wijha is an AI-powered dispatch engine that determines who should handle each work item by evaluating eligibility, fit, cost, and balance, while keeping the final decision traceable and human-controlled.</p>
         <dl className="cs-meta">
           {meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
-        <div className="cs-cover">
-          <SafeImg src={`${BASE}/cover.webp`} alt="Wijha dispatch engine dashboard on a laptop" width={1656} height={980} />
-        </div>
+        <CaseCover project="wijha"/>
         <nav className="cs-toc" aria-label="In this UX concept">
+          <a href="#walkthrough">Walkthrough</a>
           {toc.map(([id, label]) => <a key={id} href={`#${id}`} data-magnetic>{label}</a>)}
+          <a href="#outcome">Outcome</a>
         </nav>
       </header>
+      <CaseJourney project="wijha"/>
 
       {/* ---- Problem ---- */}
       <section className="cs-section" id="overview" aria-labelledby="cs-problem">
@@ -495,13 +500,13 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
                   {screen.points.map((point) => <li key={point.title}><h4>{point.title}</h4><p>{point.text}</p></li>)}
                 </ul>
               </div>
-              <div className="cs-screen-shot"><Zoomable src={screen.src} alt={screen.alt} w={screen.w} h={screen.h} /></div>
+              <div className="cs-screen-shot"><WijhaWindow file={screen.file} alt={screen.alt}/></div>
             </div>
           </section>
         ))}
       </div>
       {/* ---- Close ---- */}
-      <section className="cs-section cs-close">
+      <section id="outcome" className="cs-section cs-close">
         <div className="cs-panel is-dark" data-reveal>
           <span className="eyebrow">My contribution</span>
           <p>UX concept, screen specification, and interface design for the Wijha POC, translating a six-track decision engine into an operational flow where supervisors can review recommendations, override when needed, and leave a traceable decision.</p>

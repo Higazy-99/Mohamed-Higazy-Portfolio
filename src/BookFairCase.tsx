@@ -1,6 +1,8 @@
+import CaseCover from './CaseCover';
+import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowUpRight, BarChart3, Bell, CalendarCheck, Check, CircleCheck, ClipboardList, Compass, DoorOpen, Gift, HeartHandshake, LayoutDashboard, Lightbulb, MapPin, MessageSquareText, Minus, Navigation, PenLine, QrCode, Search, Smartphone, Sparkles, Star, Target, Ticket, Trophy, UserCheck, Users, X, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
-import { SafeImg, Zoomable } from './CaseStudy';
+import { Zoomable } from './CaseStudy';
 import './bookfair.css';
 
 /* Experience design case: Smart Book Fair, a complete digital visitor experience (concept delivered May 2025).
@@ -261,19 +263,23 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
     <article className="cs bf" aria-labelledby="bf-title">
       <header className="cs-hero">
         <p className="eyebrow">Experience design · Digital visitor experience · 2025</p>
-        <h1 id="bf-title">Smart Book Fair: <span>a complete digital visitor experience</span></h1>
+        <h1 id="bf-title">Smart Book Fair</h1>
+        <p className="case-subtitle">A complete digital visitor experience.</p>
         <p className="cs-lead">One end-to-end concept for the visitor, from the QR scan at the entrance to the exit survey, with crowd management and rewards built in.</p>
         <dl className="cs-meta">
           {meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
-        <div className="cs-cover"><SafeImg src={`${BASE}/hero.webp`} alt="Smart Book Fair, a complete digital visitor experience. Experience design, 2025. The logo of the Literature, Publishing & Translation Commission above a row of coloured book spines." width={2000} height={1125} loading="eager" /></div>
+        <CaseCover project="book-fair"/>
         <dl className="fid-stats bf-stats">
           {stats.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
         <nav className="cs-toc" aria-label="In this case study">
+          <a href="#walkthrough">Walkthrough</a>
           {toc.map(([id, label]) => <a key={id} href={`#${id}`} data-magnetic>{label}</a>)}
+          <a href="#outcome">Outcome</a>
         </nav>
       </header>
+      <CaseJourney project="book-fair"/>
 
       {/* 01 Overview */}
       <section className="cs-section" id="overview" aria-labelledby="bf-overview">
@@ -635,7 +641,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
         </ol>
       </section>
 
-      <section className="cs-section cs-close">
+      <section id="outcome" className="cs-section cs-close">
         <div className="cs-panel is-dark" data-reveal>
           <span className="eyebrow">My contribution</span>
           <p>The experience strategy, the four-stage visitor journey, the feature set and the six dashboard modules, shaped into one concept for the Commission. The UI screens were designed by the Product Designer on the team.</p>

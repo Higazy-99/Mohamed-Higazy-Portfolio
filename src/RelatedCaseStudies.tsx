@@ -1,6 +1,7 @@
+import CoverArt from './CoverArt';
 import { ArrowRight } from 'lucide-react';
 import type { CSSProperties, MouseEvent } from 'react';
-import projects from './projects.json';
+import { highlights } from './selection';
 
 type RelatedCaseStudiesProps = {
   currentPath: string;
@@ -8,12 +9,21 @@ type RelatedCaseStudiesProps = {
 };
 
 export default function RelatedCaseStudies({ currentPath, onNavigate }: RelatedCaseStudiesProps) {
-  const caseStudies = projects.filter((project) => project.url.startsWith('/') && project.url !== currentPath);
+  const next = highlights[(highlights.findIndex(item => item.path === currentPath) + 1) % highlights.length];
+  const caseStudies = highlights.filter(item => item.path !== currentPath && item !== next).map(item => item.project);
 
   const openCase = (event: MouseEvent<HTMLAnchorElement>, path: string) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
-    onNavigate(path);
+    const image = event.currentTarget.querySelector<HTMLElement>('.wijha-art, img');
+    if (!image || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      onNavigate(path);
+      return;
+    }
+    const current = document.querySelector<HTMLElement>('.cs-cover > img, .cs-cover > .wijha-art');
+    if (current) current.style.viewTransitionName = 'none';
+    image.style.viewTransitionName = 'project-cover';
+    document.startViewTransition(() => onNavigate(path));
   };
 
   if (caseStudies.length === 0) return null;
@@ -21,12 +31,17 @@ export default function RelatedCaseStudies({ currentPath, onNavigate }: RelatedC
   return (
     <section className="related-work" id="related-projects" aria-labelledby="related-work-title">
       <div className="related-work-inner">
-        <header className="related-work-head" data-reveal>
+        <a className="next-cover" href={next.path} onClick={event => openCase(event, next.path)}>
+          <CoverArt src={next.project.cover}/>
           <div>
-            <span className="eyebrow">More work</span>
-            <h2 id="related-work-title">Related <em>projects</em></h2>
+            <span className="eyebrow">Next case study</span>
+            <strong>{next.title}</strong>
+            <span>{next.detail} · {next.project.preview?.facts.find(([label]) => label === 'Role')?.[1]}</span>
           </div>
-          <p>Explore the other UX case studies and projects, without leaving the work.</p>
+          <ArrowRight aria-hidden="true"/>
+        </a>
+        <header className="related-work-head" data-reveal>
+          <h2 id="related-work-title">More <em>work</em></h2>
         </header>
         <ul className="related-work-grid" aria-label="Other case studies">
           {caseStudies.map((project, index) => (
@@ -38,11 +53,12 @@ export default function RelatedCaseStudies({ currentPath, onNavigate }: RelatedC
                 aria-label={`View case study: ${project.title}`}
               >
                 <span className="related-project-image" style={{ '--related-tint': project.color } as CSSProperties}>
-                  <img src={project.cover} alt="" loading="lazy" referrerPolicy="no-referrer" style={project.position ? { objectPosition: project.position } : undefined} />
+                  <CoverArt src={project.cover}/>
+                  <span className="cover-hint">{project.description}</span>
                 </span>
                 <span className="related-project-info">
                   <span>
-                    <span className="related-project-category">{project.category}</span>
+                    <span className="related-project-category"><span className="project-index">0{index+1}</span>{project.category}</span>
                     <span className="related-project-title">{project.title}</span>
                   </span>
                   <span className="related-project-arrow" aria-hidden="true"><ArrowRight size={17} strokeWidth={1.7} /></span>

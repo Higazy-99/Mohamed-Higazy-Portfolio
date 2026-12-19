@@ -1,0 +1,73 @@
+.wijha-window {
+  display: block; width: 100%; margin: auto; padding: 0; cursor: zoom-in; overflow: hidden;
+  background: #24292b; color: #e6e8e7; border: 1px solid #ffffff42; border-radius: 14px;
+  box-shadow: 0 2px 2px #0005,0 18px 44px -14px #000a;
+  transition: border-color .25s, box-shadow .3s;
+}
+.journey .wijha-window { width: min(100%,calc(55svh * var(--screen-ratio))); }
+.wijha-window:hover { border-color: #ffffff95; box-shadow: 0 18px 48px -12px #000d; }
+.wijha-bar, .wijha-address, .wijha-lights, .wijha-actions, .wijha-actions button {
+  display: flex; align-items: center; gap: 6px;
+}
+.wijha-bar {
+  height: 40px; padding: 0 14px; display: grid; grid-template-columns: 1fr auto 1fr;
+  background: linear-gradient(#303537,#212527); border-bottom: 1px solid #101314;
+}
+.wijha-address { font: 500 12px 'DM Sans',sans-serif; background: #141719; padding: 5px 16px; border-radius: 6px; }
+.wijha-address span { color: #939e9d; }
+.wijha-address svg { width: 12px; height: 12px; }
+.wijha-bar > svg { width: 15px; justify-self: end; transition: color .25s; }
+.wijha-window:hover .wijha-bar > svg { color: #d6ff3c; }
+.wijha-lights i { background: #fc7167; width: 9px; height: 9px; border-radius: 50%; }
+.wijha-lights i:nth-child(2) { background: #f5bf50; }
+.wijha-lights i:last-child { background: #60c782; }
+.wijha-screen { display: block; position: relative; overflow: hidden; container-type: inline-size; background: #f6f6f6; }
+#main .wijha-screen img { display: block; width: 100%; height: auto; max-height: none; }
+/* The two content-only exports share the masthead and navigation of the other RTL screens.
+   All coordinates are relative to the original 1800px-wide dashboard canvas. */
+.wijha-shell { --config: url('/case/wijha/layer-configuration.webp'); --work: url('/case/wijha/work-assignment.webp'); }
+.wijha-shell > span { position: absolute; display: block; background-repeat: no-repeat; background-size: 100cqw auto; }
+.wijha-header { inset: 0 0 auto; height: 4.6cqw; background-image: var(--config); background-color: white; }
+.wijha-sidebar {
+  inset: 0 0 0 auto; width: 6.45cqw; background-color: #006e68;
+  background-image: var(--config); background-position: right top;
+  background-clip: padding-box;
+}
+.wijha-sidebar::after {
+  content: ''; position: absolute; bottom: 0; right: 0; width: 100%; height: 43cqw;
+  background: var(--config) right bottom / 100cqw auto no-repeat;
+}
+.wijha-links { right: 0; top: 7cqw; width: 6.45cqw; height: 43cqw; background-image: var(--work); background-position: right -8.5cqw; }
+.wijha-selected { right: 1.7cqw; top: 8cqw; width: 3.15cqw; height: 3.15cqw; border-radius: 50%; background: #005550; }
+.wijha-selected::after {
+  content: ''; position: absolute; inset: 0; background: var(--config) -95.15cqw -8cqw / 100cqw auto no-repeat;
+  mix-blend-mode: screen; filter: grayscale(1) contrast(4) brightness(1.35);
+}
+.wijha-chat { bottom: 0; left: 0; width: 6.5cqw; height: 5.3cqw; background: var(--config) left bottom / 100cqw auto no-repeat; }
+[data-screen="assignment-decision"] .wijha-sidebar { background-position: right 1.5cqw; }
+[data-screen="assignment-decision"] .wijha-links { top: 0; height: 17.3cqw; background-position: right top; }
+[data-screen="assignment-decision"] .wijha-selected { top: 21.95cqw; }
+[data-screen="assignment-decision"] .wijha-selected::after { background-position: -95.15cqw -20.45cqw; }
+[data-screen="assignment-decision"] .wijha-chat { display: none; }
+html:has(.wijha-viewer[open]) { overflow: hidden; }
+.wijha-viewer {
+  position: fixed; margin: auto; width: min(96vw,1800px); max-width: none; max-height: 95dvh; padding: 0;
+  background: #171a1b; color: white; border: 1px solid #ffffff40; border-radius: 14px;
+}
+.wijha-viewer::backdrop { background: #050607dc; backdrop-filter: blur(9px); }
+.wijha-actions { padding: 7px 12px; font: 14px 'DM Sans',sans-serif; gap: 12px; }
+.wijha-actions strong { margin-right: auto; }
+.wijha-actions button { color: white; background: #ffffff10; border: none; padding: 10px; border-radius: 8px; cursor: pointer; }
+.wijha-actions button:hover { color: #d6ff3c; }
+.wijha-actions svg { width: 18px; height: 18px; }
+.wijha-pan { max-height: calc(95dvh - 56px); overflow: auto; overscroll-behavior: contain; }
+.wijha-pan[data-zoom=true] .wijha-screen { width: 1800px; }
+.wijha-pan[data-zoom=true] [data-screen="assignment-decision"] { width: 1788px; }
+@media(max-width: 800px) {
+  .journey .wijha-window { width: min(100%,calc((85svh - 325px) * var(--screen-ratio))); }
+  .journey:not(.is-pinned) .wijha-window { width: 100%; }
+  .wijha-bar { height: 32px; padding-inline: 9px; }
+  .wijha-address { padding: 3px 7px; font-size: 10px; }
+  .wijha-lights { gap: 3px; }
+  .wijha-lights i { width: 6px; height: 6px; }
+}

@@ -1,7 +1,8 @@
+import CaseCover from './CaseCover';
+import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowRight, ArrowUpRight, BadgePercent, Building2, ChevronDown, ChevronLeft, ChevronRight, FileCheck2, MapPin, MoveHorizontal, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
-import { SafeImg } from './CaseStudy';
 import { FlowDiagram, FlowList, IaDiagram, IaList, JourneyMap, flowDeltas, flowFacts, iaToBe } from './FilmDiagrams';
 import './film.css';
 
@@ -498,22 +499,23 @@ export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
     <article className="cs film" aria-labelledby="fs-title">
       <header className="cs-hero">
         <p className="eyebrow">UX audit · Heuristic evaluation · Film industry platform</p>
-        <h1 id="fs-title">Film Saudi: <span>where the filmmaker's journey breaks, and how to fix it</span></h1>
+        <h1 id="fs-title">Film Saudi</h1>
+        <p className="case-subtitle">Where the filmmaker's journey breaks, and how to fix it.</p>
         <p className="cs-lead">A heuristic evaluation of the Film Saudi platform and the services it connects to, Daw and Abde'a. I reviewed four areas against Nielsen's usability heuristics, rated every issue by severity, and mapped how the journey, the flows and the structure should work.</p>
         <dl className="cs-meta fs-meta">
           {meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
-        <div className="cs-cover fs-cover">
-          <SafeImg src={`${BASE}/hero.webp`} alt="The Film Saudi website home page hero: the header, the headline, the cash rebate line and the Apply button over a photo of cracked desert ground" width={1440} height={834} />
-        </div>
-        <p className="cs-note fs-cover-note">The Film Saudi home page hero, as it was at the time of the audit (archived copy, November 2025).</p>
+        <CaseCover project="film-saudi"/>
         <dl className="fid-stats fs-stats">
           {stats.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
         <nav className="cs-toc" aria-label="In this case study">
+          <a href="#walkthrough">Walkthrough</a>
           {toc.map(([id, label]) => <a key={id} href={`#${id}`} data-magnetic>{label}</a>)}
+          <a href="#outcome">Outcome</a>
         </nav>
       </header>
+      <CaseJourney project="film-saudi"/>
 
       <section className="cs-section" id="context" aria-labelledby="fs-context">
         <header className="section-head" data-reveal>
@@ -710,7 +712,7 @@ export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
         </div>
       </section>
 
-      <section className="cs-section cs-close">
+      <section id="outcome" className="cs-section cs-close">
         <div className="cs-panel is-dark" data-reveal>
           <span className="eyebrow">Status</span>
           <p>Delivered as an audit report with severity-rated findings, recommendations and next steps. It is an expert review, and the improvements have not yet been validated with users.</p>

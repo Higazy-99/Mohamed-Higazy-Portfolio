@@ -1,11 +1,15 @@
+import { Signal, Lettering } from './Signal';
+import Opening from './Opening';
+import CoverArt from './CoverArt';
+import ScrollThread from './ScrollThread';
+import { highlights, WIJHA_PATH, FANID_PATH, FILM_PATH, STC_PATH, BOOKFAIR_PATH } from './selection';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Download, MoveDownRight, Pause, Play, X } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type RefObject } from 'react';
+import { ChevronDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Download, MapPin, Menu, Plus, ArrowUp, X } from 'lucide-react';
+import { useEffect, useLayoutEffect, useId, useRef, useState, type RefObject } from 'react';
+import { flushSync } from 'react-dom';
 import projects from './projects.json';
-import { DitherSpotlight, cappedDpr, useMotionAllowed } from './components/mellow/dither-spotlight';
-import { ExpandingPanels, useNarrow } from './components/mellow/expanding-panels';
-import { WordReveal } from './components/mellow/word-reveal';
+import { useMotionAllowed } from './components/mellow/dither-spotlight';
 import CaseStudy from './CaseStudy';
 import { HMark } from './HMark';
 import { applyRouteHead } from './seo/head';
@@ -17,24 +21,17 @@ import RelatedCaseStudies from './RelatedCaseStudies';
 // styles.css is also imported by main.tsx; importing it here fixes the order so that home-a11y.css always comes after it
 import './styles.css';
 import './home-a11y.css';
-import './home-work-showcase.css';
-import { EYES, FRAME_COUNT, frameForAngle, gazeOfFrame } from './gaze';
-
-const TAU = Math.PI * 2;
-const FOLLOW_FACTOR = 0.26;
+import './studio.css';
+import './journey.css';
+import './editorial.css';
+import { HeroSequence, NightSky, PracticeShape } from './StudioMotion';
 
 const EMAIL = 'eng.mohamedhigazy@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/mohamedhigazy91/';
 const BEHANCE = 'https://www.behance.net/mohamedhigazy92';
-const YEARS = 3;
-
 type Point = { x: number; y: number };
 
 /* ---------- Content ---------- */
-const FEATURED_IDS = [1000000001, 1000000004, 1000000002, 1000000005];
-const featured = FEATURED_IDS.map((id) => projects.find((project) => project.id === id)!).filter(Boolean);
-const rest = projects.filter((project) => !FEATURED_IDS.includes(project.id));
-
 const clients = [
   { name: 'Ministry of Culture', src: '/logos/ministry-of-culture.webp', h: 62, w: 98 },
   { name: 'stc', src: '/logos/stc.svg', h: 38, w: 76 },
@@ -52,37 +49,6 @@ const clients = [
   { name: 'innovaDigits', src: '/logos/innovadigits.webp', h: 34, w: 207 },
 ];
 
-const focusAreas = ['CX Design', 'UX Design', 'UX Research', 'Experience Strategy', 'Service Design', 'Information Architecture', 'Web & Mobile Experiences'];
-
-const services = [
-  { title: 'CX Design', text: 'End-to-end customer experience design and CX strategy that aligns every touchpoint with business goals.' },
-  { title: 'UX Research', text: 'Interviews, surveys, field studies and usability testing that turn assumptions into evidence.' },
-  { title: 'Journey Mapping & Personas', text: 'Journey maps, personas and user flows that keep product teams and stakeholders aligned.' },
-  { title: 'Service Design', text: 'Service blueprints that connect what users see with the people, systems and policies behind it.' },
-  { title: 'UX Audits', text: 'Structured reviews of live products, with usability gaps and prioritised recommendations.' },
-  { title: 'UI & Prototyping', text: 'Wireframes, interfaces and interactive prototypes in Figma for web and mobile.' },
-];
-
-const steps = [
-  { title: 'Research', subtitle: 'Understand people', accent: '#274a5c', text: 'Interviews, surveys, analytics and stakeholder input, to understand the people and the context around them.', tags: ['Interviews', 'Surveys', 'Analytics'] },
-  { title: 'Define', subtitle: 'Frame the problem', accent: '#b8492f', text: 'Personas, journey maps, service blueprints and UX specifications that fix scope, assumptions and constraints.', tags: ['Personas', 'Journey maps', 'Blueprints'] },
-  { title: 'Design', subtitle: 'Shape the flows', accent: '#55643a', text: 'User flows, information architecture, wireframes and prototypes, reviewed with product and engineering.', tags: ['User flows', 'Wireframes', 'Prototypes'] },
-  { title: 'Validate', subtitle: 'Test and refine', accent: '#4b3a55', text: 'Usability tests and audits, then prioritised recommendations that feed the next iteration.', tags: ['Usability tests', 'UX audits', 'Recommendations'] },
-];
-
-const principles = [
-  { lead: 'Evidence', over: 'opinion', text: 'Decisions start from research, usability tests and data, not from the loudest voice in the room.' },
-  { lead: 'Clarity', over: 'cleverness', text: 'Clear flows, plain language and interfaces people understand on the first try.' },
-  { lead: 'Outcomes', over: 'outputs', text: 'Success is a task completed and a goal met, not a finished screen.' },
-];
-
-
-
-
-
-const PHILOSOPHY = 'The best experience is the one people *complete* *without* *thinking* about it, and the team behind it never has to *explain* *it.*';
-
-const sections = ['about', 'work', 'contact'];
 
 const testimonials = [
   {
@@ -94,7 +60,7 @@ const testimonials = [
   {
     quote: "Working with Mohamed from 2023 to 2026 on high-end UX/UI projects for the Saudi Government was an absolute privilege. As a UX & CX expert, he has a rare talent for translating complex user needs into seamless experiences, helping us deliver over 25 Proof of Concepts and drive major product enhancements. But beyond his impressive professional skills, Mohamed’s greatest asset is his character. He leads with empathy, listens actively, and brings a collaborative, positive energy to every room. He doesn't just design for users; he cares for his team just as deeply. Any organization would be lucky to have his talent and his heart.",
     name: "Salaheddine Ogontayo",
-    role: "Product Designer",
+    role: "Senior Product Design Engineer",
     relation: "Worked together on the same team",
   },
   {
@@ -110,186 +76,6 @@ const testimonials = [
     relation: "Worked together at TAM",
   },
 ];
-const initialsOf = (name: string) => { const w = name.split(' ').filter(Boolean); return (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); };
-
-/* ---------- Gaze-following portrait ---------- */
-function normalizedAngle(angle: number) {
-  return ((angle % TAU) + TAU) % TAU;
-}
-
-function lerpAngle(current: number, target: number, amount: number) {
-  const difference = ((target - current + Math.PI) % TAU + TAU) % TAU - Math.PI;
-  return current + difference * amount;
-}
-
-function loadImage(source: string) {
-  return new Promise<HTMLImageElement>((resolve, reject) => {
-    const image = new Image();
-    image.decoding = 'async';
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error(`Could not load ${source}`));
-    image.src = source;
-  });
-}
-
-
-const PORTRAIT_SRC = '/frames/center.webp';
-
-/**
- * The portrait. A plain <img> of the resting, front-facing frame is always in the HTML: it is what
- * touch and reduced-motion users see, and what stays if the canvas cannot run. The gaze-following
- * canvas (and its 64 frames) is only mounted for a fine pointer without a reduced-motion preference.
- */
-function CharacterCanvas() {
-  const interactive = useMotionAllowed() === true;
-  const [covered, setCovered] = useState(false);
-  return (
-    <>
-      <img
-        className={`character-canvas character-fallback${interactive && covered ? ' is-covered' : ''}`}
-        src={PORTRAIT_SRC}
-        width={1280}
-        height={720}
-        alt="Portrait of Mohamed Higazy"
-        decoding="async"
-        fetchPriority="high"
-        draggable={false}
-      />
-      {interactive && <GazeCanvas onReady={setCovered} />}
-    </>
-  );
-}
-
-// The canvas has the frame's 16:9 ratio, so the portrait is drawn whole; CSS positions and feathers it.
-function GazeCanvas({ onReady }: { onReady: (ready: boolean) => void }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const pointerRef = useRef<Point | null>(null);
-  const debugRef = useRef<HTMLDivElement>(null);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    let raf = 0;
-    let active = true;
-    let angle = 0;
-    let images: (HTMLImageElement | null)[] = [];
-    let centerImage: HTMLImageElement | null = null;
-    let drawn: HTMLImageElement | null = null;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const context = canvas.getContext('2d');
-    if (!context) return;
-
-    const preload = async () => {
-      centerImage = await loadImage(PORTRAIT_SRC);
-      if (!active) return;
-      render();
-      setReady(true);
-      onReady(true);
-    };
-
-    // the 64 gaze frames (about 3 MB) are only fetched once the visitor actually moves the pointer
-    let framesRequested = false;
-    const loadFrames = async () => {
-      if (framesRequested) return;
-      framesRequested = true;
-      const sources = Array.from({ length: FRAME_COUNT }, (_, index) => `/frames/frame-${String(index).padStart(2, '0')}.webp`);
-      const loaded = await Promise.all(sources.map((source) => loadImage(source).catch(() => null)));
-      if (!active) return;
-      images = loaded;
-    };
-
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = cappedDpr();
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawn = null;
-    };
-
-    const drawFrame = (image: HTMLImageElement, rect: DOMRect) => {
-      // nothing changed since the last frame: keep what is on the canvas
-      if (image === drawn) return;
-      drawn = image;
-      context.clearRect(0, 0, rect.width, rect.height);
-      context.drawImage(image, 0, 0, rect.width, rect.height);
-    };
-
-    const render = () => {
-      if (!active || !centerImage) return;
-      cancelAnimationFrame(raf);
-      const rect = canvas.getBoundingClientRect();
-      if (rect.bottom < 0) {
-        raf = requestAnimationFrame(render);
-        return;
-      }
-      // the gaze starts at the eyes in the picture, not at the middle of the canvas
-      const face = { x: rect.width * EYES.x, y: rect.height * EYES.y };
-      const pointer = pointerRef.current;
-      let image: HTMLImageElement;
-      let chosen = -1;
-      if (!pointer) {
-        image = centerImage;
-      } else {
-        const dx = pointer.x - face.x;
-        const dy = pointer.y - face.y;
-        const deadzone = Math.hypot(window.innerWidth, window.innerHeight) * 0.12;
-        if (Math.hypot(dx, dy) < deadzone) {
-          image = centerImage;
-        } else {
-          // Source index 0 is the right-facing pose and proceeds clockwise on screen.
-          const target = Math.atan2(dy, dx);
-          angle = lerpAngle(angle, target, FOLLOW_FACTOR);
-          chosen = frameForAngle((normalizedAngle(angle) * 180) / Math.PI);
-          image = images[chosen] ?? centerImage;
-        }
-      }
-      if (import.meta.env.DEV && debugRef.current) {
-        const px = pointer ? Math.round(pointer.x + rect.left) : null;
-        const py = pointer ? Math.round(pointer.y + rect.top) : null;
-        const col = px === null ? '-' : ['left', 'centre', 'right'][Math.min(2, Math.floor((px / window.innerWidth) * 3))];
-        const row = py === null ? '-' : ['top', 'middle', 'bottom'][Math.min(2, Math.max(0, Math.floor((py / window.innerHeight) * 3)))];
-        debugRef.current.textContent = `pointer ${px},${py} | zone ${row}-${col} | angle ${Math.round((normalizedAngle(angle) * 180) / Math.PI)} | frame ${chosen < 0 ? 'center' : `${String(chosen).padStart(2, '0')} (looks ${Math.round(gazeOfFrame(chosen))})`}`;
-      }
-      drawFrame(image, rect);
-      raf = requestAnimationFrame(render);
-    };
-
-    const onPointerMove = (event: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      pointerRef.current = { x: event.clientX - rect.left, y: event.clientY - rect.top };
-      void loadFrames();
-    };
-    const onPointerLeave = () => {
-      pointerRef.current = null;
-    };
-
-    resize();
-    window.addEventListener('resize', resize);
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerleave', onPointerLeave);
-    preload().catch((error) => {
-      console.error(error);
-      setReady(false);
-      onReady(false);
-    });
-    return () => {
-      active = false;
-      cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerleave', onPointerLeave);
-      onReady(false);
-    };
-  }, [onReady]);
-
-  return (
-    <>
-      <canvas ref={canvasRef} className={`character-canvas character-live${ready ? ' is-ready' : ''}`} aria-hidden="true" />
-      {import.meta.env.DEV && <div ref={debugRef} aria-hidden="true" style={{ position: 'fixed', left: 8, bottom: 8, zIndex: 9999, padding: '4px 8px', background: 'rgba(0,0,0,0.78)', color: '#fff', font: '12px/1.4 monospace', pointerEvents: 'none' }} />}
-    </>
-  );
-}
 
 /* ---------- Custom magnetic cursor (fine pointers only) ---------- */
 function Cursor() {
@@ -435,10 +221,10 @@ function useSpotlight(enabled: boolean) {
  * It is always shown near the top of the page and while keyboard focus is inside it.
  * Only transform / opacity change (see home-a11y.css), so nothing in the page moves.
  */
-function useNavAutoHide(ref: RefObject<HTMLElement | null>) {
+function useNavAutoHide(ref: RefObject<HTMLElement | null>, enabled: boolean) {
   useEffect(() => {
     const nav = ref.current;
-    if (!nav) return;
+    if (!enabled || !nav) return;
     const small = window.matchMedia('(max-width: 720px)');
     const TOP = 80; // always visible above this scroll position
     const SLOP = 6; // ignore jitter smaller than this
@@ -493,10 +279,10 @@ function useNavAutoHide(ref: RefObject<HTMLElement | null>) {
       nav.removeEventListener('focusin', onFocusIn);
       nav.removeEventListener('focusout', onFocusOut);
     };
-  }, [ref]);
+  }, [ref, enabled]);
 }
 
-function ScrollProgress({ onActive }: { onActive: (id: string) => void }) {
+function ScrollProgress() {
   const barRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let raf = 0;
@@ -504,13 +290,6 @@ function ScrollProgress({ onActive }: { onActive: (id: string) => void }) {
       raf = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (barRef.current) barRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
-      const mark = window.innerHeight * 0.35;
-      let current = '';
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= mark) current = id;
-      }
-      onActive(current);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -523,51 +302,15 @@ function ScrollProgress({ onActive }: { onActive: (id: string) => void }) {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [onActive]);
+  }, []);
   return <div ref={barRef} className="progress" aria-hidden="true" />;
 }
 
 /* ---------- Small components ---------- */
-function CountUp({ value, suffix = '' }: { value: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  // starts at the real number so the HTML has it; the count-up replays when the block scrolls into view
-  const [shown, setShown] = useState(value);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setShown(value);
-      return;
-    }
-    let raf = 0;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      const start = performance.now();
-      const step = (now: number) => {
-        const t = Math.min(1, (now - start) / 1400);
-        setShown(Math.round(value * (1 - Math.pow(1 - t, 3))));
-        if (t < 1) raf = requestAnimationFrame(step);
-      };
-      raf = requestAnimationFrame(step);
-    }, { threshold: 0.4 });
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [value]);
-
-  return <span ref={ref} className="stat-num">{shown}{suffix}</span>;
-}
-
-
-/** The words are never shortened; on phones a long quote is cut to a few lines and opens with Read more. */
 function TestiQuote({ text }: { text: string }) {
   const [open, setOpen] = useState(false);
   const quoteId = useId();
-  const long = text.length > 260;
+  const long = text.length > 400;
   return (
     <>
       <blockquote id={quoteId} className={long && !open ? 'is-clamped' : undefined}><p>{text}</p></blockquote>
@@ -582,53 +325,54 @@ function TestiQuote({ text }: { text: string }) {
 
 function Testimonials() {
   const [active, setActive] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const current = testimonials[active];
-  const changeTo = (index: number) => {
-    if (index === active || isTransitioning) return;
-    setIsTransitioning(true);
-    window.setTimeout(() => {
-      setActive(index);
-      window.setTimeout(() => setIsTransitioning(false), 50);
-    }, 180);
+  const track = useRef<HTMLDivElement>(null);
+  const drag = useRef<number | null>(null);
+  const move = (direction: number) => {
+    const rail = track.current!;
+    const target = rail.children[(active + direction + testimonials.length) % testimonials.length] as HTMLElement;
+    rail.scrollTo({left: target.offsetLeft});
   };
-  const move = (direction: -1 | 1) => changeTo((active + direction + testimonials.length) % testimonials.length);
   return (
-    <div className="testi-editorial" data-reveal role="group" aria-roledescription="carousel" aria-label="Testimonials">
-      <div className="testi-intro">
-        <div>
-          <span className="eyebrow">04 / 07 · Testimonials</span>
-          <h2 id="testimonials-title">What people <em>say.</em></h2>
+    <>
+      <div data-reveal>
+        <h2 id="testimonials-title"><Lettering text="In good company"/></h2>
+        <div className="pager">
+          <button aria-label="Previous testimonial" onClick={() => move(-1)}><ArrowLeft/></button>
+          <button aria-label="Next testimonial" onClick={() => move(1)}><ArrowRight/></button>
         </div>
-        <div className="testi-controls">
-          <div className="testi-arrows">
-            <button type="button" onClick={() => move(-1)} aria-label="Previous testimonial" data-magnetic><ArrowLeft size={18} strokeWidth={1.6} aria-hidden="true" /></button>
-            <button type="button" onClick={() => move(1)} aria-label="Next testimonial" data-magnetic><ArrowRight size={18} strokeWidth={1.6} aria-hidden="true" /></button>
-          </div>
-          <div className="testi-progress" aria-label="Choose a recommendation">
-            {testimonials.map((testimonial, index) => (
-              <button key={testimonial.name} type="button" onClick={() => changeTo(index)} aria-label={`Show ${testimonial.name}'s recommendation`} aria-pressed={active === index} data-magnetic>
-                <span className={active === index ? 'is-active' : ''} />
-              </button>
-            ))}
-          </div>
-          <p className="testi-count" aria-live="polite">{String(active + 1).padStart(2, '0')} <span>/ {String(testimonials.length).padStart(2, '0')}</span></p>
+        <p className="recommendations-context">A few words from the people I’ve designed, built and taught alongside.</p>
+        <div className="recommendations-progress" aria-label={`Recommendation ${active+1} of ${testimonials.length}`}>
+          <span>0{active+1}</span><i><b style={{width: (active+1)*100/testimonials.length+'%'}}/></i><span>0{testimonials.length}</span>
         </div>
+        <a href={LINKEDIN}>View on LinkedIn <ArrowUpRight size={16}/></a>
       </div>
-      <div className={`testi-feature ${isTransitioning ? 'is-transitioning' : ''}`} aria-live="polite" aria-atomic="true">
-        <figure className="testi" key={current.name}>
-          <span className="testi-mark" aria-hidden="true">&ldquo;</span>
-          <TestiQuote text={current.quote} />
-          <figcaption>
-            <span className="testi-id">
-              <span className="testi-av" aria-hidden="true">{initialsOf(current.name)}</span>
-              <span className="testi-who"><b>{current.name}</b><span>{current.role}</span></span>
-            </span>
-            <span className="testi-rel">{current.relation}</span>
-          </figcaption>
-        </figure>
+      <div className="quotes" onKeyDown={e => {
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            move(e.key === 'ArrowLeft' ? -1 : 1);
+          }
+        }} ref={track} tabIndex={0} aria-label="Professional recommendations" role="group"
+        onScroll={e => {
+          const rail = e.currentTarget;
+          setActive(Math.round(rail.scrollLeft / (rail.children[1] as HTMLElement).offsetLeft));
+        }}
+        onPointerDown={e => {
+          if (e.pointerType !== 'mouse' || e.button || (e.target as HTMLElement).closest('button')) return;
+          drag.current = e.clientX;
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }}
+        onPointerUp={e => {
+          if (drag.current !== null && Math.abs(drag.current - e.clientX) > 40) move(Math.sign(drag.current - e.clientX));
+          drag.current = null;
+        }}
+        onPointerCancel={() => drag.current = null}>
+        {testimonials.map((item,i) => <figure key={item.name} data-current={active===i} inert={active!==i}>
+          <div className="voice-head"><span aria-hidden="true">“</span><small>0{i+1} / 0{testimonials.length}</small></div>
+          <TestiQuote text={item.quote}/>
+          <figcaption><strong>{item.name}</strong>{item.role}<p className="recommendation-relation">{item.relation}</p></figcaption>
+        </figure>)}
       </div>
-    </div>
+    </>
   );
 }
 
@@ -649,11 +393,6 @@ function Clocks() {
 }
 
 
-const WIJHA_PATH = '/work/wijha';
-const FANID_PATH = '/work/fan-id';
-const FILM_PATH = '/work/film-saudi';
-const STC_PATH = '/work/stc-inspector';
-const BOOKFAIR_PATH = '/work/smart-book-fair';
 
 function useRoute(initialPath?: string) {
   const clean = () => (typeof window === 'undefined' ? '/' : window.location.pathname).replace(/\/$/, '') || '/';
@@ -680,148 +419,352 @@ function useRoute(initialPath?: string) {
     if (window.location.pathname === '/') homeScroll.current = window.scrollY;
     window.history.pushState({}, '', to);
     current.current = to.replace(/\/$/, '') || '/';
-    setPath(to.replace(/\/$/, '') || '/');
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    flushSync(() => setPath(current.current));
+    window.scrollTo({ top: to === '/' ? homeScroll.current : 0, behavior: 'instant' });
     // keyboard and screen-reader users land on the new page, not on <body>
     window.requestAnimationFrame(() => document.getElementById('main')?.focus({ preventScroll: true }));
   };
   return [path, navigate] as const;
 }
 
-type Project = (typeof projects)[number];
+const stories: Record<string, string> = {
+  [STC_PATH]: 'I mapped how a field inspector and an admin share one ticket, from assignment to the final report.',
+  [FANID_PATH]: 'I compared four tournaments to design a fan journey from registration to the stadium gate.',
+  [FILM_PATH]: 'I traced where filmmakers get stuck across three platforms and prioritised ten usability findings.',
+  [WIJHA_PATH]: 'I explored how supervisors could review an AI recommendation before assigning work.',
+  [BOOKFAIR_PATH]: 'I connected visitor wayfinding and signing queues with the organiser’s view of crowd levels.',
+};
 
-type Preview = { facts?: string[][]; numbers?: string[][]; cta?: string; problem?: string; did?: string[] };
+const practice = [
+  {name: 'Research & benchmarking', path: FANID_PATH, text: 'I compare how existing products handle a task. For Fan-ID, I looked at how tickets, identity checks and transport worked together across four tournaments.'},
+  {name: 'Journey mapping & service design', path: BOOKFAIR_PATH, text: 'I map what a visitor needs alongside the work behind the scenes. At the book fair, that meant connecting a visitor’s route with live crowd information for organisers.'},
+  {name: 'Product flows & handoff', path: STC_PATH, text: 'I work through edge cases with developers. At STC, a review revealed that inspectors needed explicit confirmation after sending a violation.'},
+  {name: 'UX audits', path: FILM_PATH, text: 'I trace a task across the service, rate blockers by severity and propose fixes. For Film Saudi, four high-severity issues shaped the first round of recommendations.'},
+  {name: 'Vibe coding', path: '', text: 'I turn proofs of concept into interactive prototypes with AI-assisted coding. I can try a flow, change how it responds to input and test the next version before handoff.'},
+];
 
-function ProjectCard({ project, index, onPreview, variant = 'standard' }: { project: Project; index: number; onPreview: (project: Project, opener: HTMLElement) => void; variant?: 'standard' | 'featured' }) {
-  const internal = project.url.startsWith('/');
-  // what the card leads to, said on the card itself
-  const kind = !internal ? 'Behance' : project.category.startsWith('UX Concept') ? 'Concept' : 'Case study';
+type OpenCase = (event: React.MouseEvent<HTMLAnchorElement>) => void;
+
+function WorkGallery({ openCase }: { openCase: OpenCase }) {
+  const track = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [pinned, setPinned] = useState(false);
+  const count = highlights.length;
+  useEffect(() => { if (pinned) window.dispatchEvent(new Event('portfolio-step')); }, [active,pinned]);
+  useLayoutEffect(() => {
+    const query = matchMedia('(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference), (min-width: 350px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)');
+    const sync = () => setPinned(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
+  useLayoutEffect(() => {
+    const node = track.current;
+    if (!pinned || !node) return;
+    const cards = node.querySelectorAll<HTMLElement>('.slide');
+    const update = () => {
+      const distance = node.offsetHeight - node.firstElementChild!.clientHeight;
+      const progress = -node.getBoundingClientRect().top / Math.max(1, distance);
+      const position = Math.max(0, Math.min(1, progress)) * count;
+      setActive(Math.min(count - 1, Math.floor(position)));
+      node.style.setProperty('--fraction', String(position / count));
+      cards.forEach((card, i) => {
+        const offset = i + .5 - Math.max(.5, Math.min(count - .5, position));
+        card.style.setProperty('--presence', String(Math.max(0, Math.min(1, (.7 - Math.abs(offset)) / .4))));
+        card.style.setProperty('--reveal', String(Math.max(0, Math.min(1, (offset - .3) / .4))));
+        card.style.setProperty('--fade', String(Math.min(1, Math.abs(offset))));
+      });
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [pinned, count]);
+
+  function jump(i: number) {
+    const node = track.current!;
+    const start = window.scrollY + node.getBoundingClientRect().top;
+    window.scrollTo({top: start + (node.offsetHeight - node.firstElementChild!.clientHeight) * (i + .5) / count, behavior: 'smooth'});
+  }
+
   return (
-    <li data-reveal style={{ transitionDelay: `${(index % 3) * 80}ms` }}>
-      <a
-        className={`card${variant === 'featured' ? ' card-featured' : ''}`}
-        style={{ '--tint': project.color } as CSSProperties}
-        href={project.url}
-        {...(internal ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-        onClick={(event) => {
-          if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-          event.preventDefault();
-          onPreview(project, event.currentTarget);
-        }}
-        data-cursor="view"
-        data-spot
-        aria-haspopup="dialog"
-        aria-label={`${project.title}, ${project.category}. ${kind}. Opens a short preview`}
-      >
-        <img src={project.cover} alt="" loading={variant === 'featured' ? 'eager' : 'lazy'} referrerPolicy="no-referrer" style={project.position ? { objectPosition: project.position } : undefined} />
-        <span className="card-no">{String(index + 1).padStart(2, '0')}</span>
-        <span className={`card-type is-${kind.toLowerCase().replace(' ', '-')}`}>{kind}{!internal && <ArrowUpRight size={12} strokeWidth={2} aria-hidden="true" />}</span>
-        <div className="card-info">
-          {variant === 'featured' && <span className="feature-label">Featured</span>}
-          <span className="card-category">{project.category}</span>
-          <h3>{project.title}</h3>
-          {project.description && <p>{project.description}</p>}
-          {variant === 'featured' && <span className="feature-link">View case study <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" /></span>}
+    <div ref={track} className={pinned ? 'work-track pinned' : 'work-track'} style={pinned ? {height: (100 + count * 70) + 'svh'} : undefined}>
+      <div className="gallery-frame">
+        <div className="gallery-heading">
+          <h2>Selected work</h2>
+          <span>{pinned && <b>0{active+1} / </b>}0{count}{!pinned && ' projects'}</span>
         </div>
-      </a>
-    </li>
+        <div className="slides">
+          {highlights.map(({ project, title, detail, path }, i) =>
+            <a className="slide" key={path} href={path} onClick={openCase} inert={pinned && active !== i}>
+              <div className="artwork" style={{backgroundImage: `url(${project.cover})`}} data-project={path.split("/").pop()}>
+                <CoverArt src={project.cover}/>
+              </div>
+              <div className="story">
+                <small>{detail}</small>
+                <h3>{title}</h3>
+                <p>{stories[path]}</p>
+                <span>{project.preview?.facts.find(([label]) => label === 'Status')?.[1]}</span>
+                <strong>View case study <ArrowUpRight size={19}/></strong>
+              </div>
+            </a>)}
+        </div>
+        {pinned && <div className="chapters">
+          {highlights.map(({ title }, i) =>
+            <button key={title} aria-pressed={i === active} aria-label={title} onClick={() => jump(i)}>0{i+1}<span> &nbsp; {title}</span></button>)}
+        </div>}
+      </div>
+    </div>
   );
 }
 
-function ProjectPreview({ project, onClose, onOpen }: { project: Project | null; onClose: () => void; onOpen: (to: string) => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const shown = useRef<Project | null>(null);
-  if (project) shown.current = project;
-  const current = project ?? shown.current;
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
+function FloatingNav({ openMenu }: { openMenu: () => void }) {
+  const [section, setSection] = useState('');
+  const destinations = ['Work','About','Process','Testimonials','Contact'];
   useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    const handle = () => closeRef.current();
-    dialog.addEventListener('close', handle);
-    return () => dialog.removeEventListener('close', handle);
-  });
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    if (project && !dialog.open) {
-      dialog.showModal();
-      dialog.querySelectorAll<HTMLElement>('.pv-card, .pv-body').forEach((el) => { el.scrollTop = 0; });
+    const nodes = document.querySelectorAll('.studio > section:not(.stage), .studio-contact');
+    const update = () => {
+      let id = '';
+      nodes.forEach(node => {
+        if (node.getBoundingClientRect().top < innerHeight * .45) id = node.id;
+      });
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) id = 'contact';
+      setSection(id);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+  return <nav aria-label="Quick navigation" className="dock" inert={!section}>
+    <a href="#top" aria-label="Back to top"><HMark/></a>
+    {destinations.map(name => <a key={name} href={'#'+name.toLowerCase()} aria-current={section === name.toLowerCase() ? 'location' : undefined}>{name}</a>)}
+    <button onClick={openMenu} aria-label="Open navigation"><Menu size={20}/></button>
+  </nav>;
+}
+
+function Home({ navigate }: { navigate: (path: string) => void }) {
+  const [index, setIndex] = useState(0);
+  const [method, setMethod] = useState(0);
+  const current = highlights[index];
+  const menu = useRef<HTMLDialogElement>(null);
+  const start = useRef<number | null>(null);
+  const move = (direction: number) => setIndex(i => (i + direction + highlights.length) % highlights.length);
+  const openCase = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const to = event.currentTarget.pathname;
+    const art = event.currentTarget.querySelector<HTMLElement>('.artwork, picture');
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      navigate(to);
+      return;
     }
-    if (!project && dialog.open) dialog.close();
-  }, [project]);
-  if (!current) return <dialog ref={ref} className="pv" aria-hidden="true" />;
-  const preview = ((current as Project & { preview?: Preview }).preview ?? {}) as Preview;
-  const internal = current.url.startsWith('/');
-  const go = () => {
-    if (internal) {
-      onClose();
-      onOpen(current.url);
-    } else {
-      window.open(current.url, '_blank', 'noopener,noreferrer');
-    }
+    if (art) art.style.viewTransitionName = 'project-cover';
+    document.startViewTransition(() => navigate(to));
   };
+  const links = <>
+    <a href="#top">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#process">Process</a><a href="#contact">Contact</a>
+  </>;
   return (
-    <dialog
-      ref={ref}
-      className="pv"
-      aria-labelledby="pv-title"
-      aria-describedby="pv-desc"
-      onClick={(event) => { if (event.target === ref.current) onClose(); }}
-      style={{ '--tint': current.color } as CSSProperties}
-    >
-      <div className="pv-card">
-        <button type="button" className="pv-close" onClick={onClose} aria-label="Close preview" data-magnetic><X size={18} strokeWidth={1.6} aria-hidden="true" /></button>
-        <div className="pv-media">
-          <img src={current.cover} alt="" referrerPolicy="no-referrer" style={current.position ? { objectPosition: current.position } : undefined} />
-        </div>
-        <div className="pv-body">
-          <p className="pv-cat">{current.category}</p>
-          <h2 id="pv-title">{current.title}</h2>
-          {preview.problem ? (
-            <div id="pv-desc" className="pv-block"><h3>The problem</h3><p>{preview.problem}</p></div>
-          ) : current.description && <p id="pv-desc" className="pv-desc">{current.description}</p>}
-          {preview.did && (
-            <div className="pv-block"><h3>What I did</h3><ul>{preview.did.map((d) => <li key={d}>{d}</li>)}</ul></div>
-          )}
-          {preview.facts && (
-            <dl className="pv-facts">
-              {preview.facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-            </dl>
-          )}
-          {preview.numbers && (
-            <ul className="pv-nums" aria-label="Key numbers">
-              {preview.numbers.map(([n, label]) => <li key={label}><b>{n}</b><span>{label}</span></li>)}
-            </ul>
-          )}
-          <div className="pv-actions">
-            <button type="button" className="btn btn-solid" onClick={go}>
-              {internal ? (preview.cta ?? 'View the full case study') : 'View on Behance'} <ArrowUpRight size={16} strokeWidth={1.6} aria-hidden="true" />
-            </button>
-            <button type="button" className="btn btn-line" onClick={onClose}>Close</button>
+    <main id="main" tabIndex={-1} className="studio">
+      <Opening/>
+      <ScrollThread/>
+      <FloatingNav openMenu={() => menu.current?.showModal()}/>
+      <HeroSequence>
+      <section className="stage" aria-labelledby="intro-title">
+        <aside className="rail">
+          <button aria-label="Open menu" onClick={() => menu.current?.showModal()}><Menu size={26} /></button>
+          <a href={LINKEDIN}>LinkedIn</a>
+          <a href={BEHANCE}>Behance</a>
+        </aside>
+        <dialog className="drawer" ref={menu} aria-label="Navigation" onClick={() => menu.current?.close()}>
+          <button aria-label="Close menu"><X /></button>
+          <nav>{links}<a href="#testimonials">Testimonials</a><a href="/cv.pdf" target="_blank" rel="noreferrer">Resume ↗</a></nav>
+        </dialog>
+        <header className="mast">
+          <a className="wordmark" href="#top" aria-label="Higazy home"><HMark />IGAZY<span>.</span></a>
+          <nav aria-label="Main navigation">{links}</nav>
+          <a className="resume-link" href="/cv.pdf" target="_blank" rel="noreferrer">Resume <ArrowUpRight size={17}/></a>
+        </header>
+        <div className="scene">
+          <NightSky/>
+          <div className="hero-proof" aria-hidden="true">
+            <span className="role">My work in numbers</span>
+            <div><strong>25+</strong> Proofs of concept</div>
+            <div><strong>5</strong> Products launched</div>
+            <div><strong>10+</strong> UX audits</div>
           </div>
-          {!internal && <p className="pv-note">Opens Behance in a new tab.</p>}
+          <div className="hero-lab" aria-hidden="true">
+            <span className="role">Interactive prototyping</span>
+            <strong>From PoC to <br/>prototype.</strong>
+            <svg viewBox="0 0 290 80" fill="none" stroke="currentColor">
+              <rect x="2" y="6" width="80" height="64" rx="6"/><path d="M12 19h59M12 29h33v29H12zM51 32h19M51 40h14"/>
+              <path className="link-flow" d="M92 38h92m-8-7 8 7-8 7" strokeWidth="2"/>
+              <rect x="194" y="6" width="92" height="64" rx="6"/><path d="M206 19h68M206 30h43"/>
+              <rect x="206" y="43" width="36" height="14" rx="7" fill="currentColor"/>
+              <path className="lab-pointer" fill="#0b0c0d" strokeWidth="2" d="m233 49 8 22 4-10 11-2z"/>
+            </svg>
+          </div>
+          <div className="identity">
+            <span className="role">UX &amp; Product Designer</span>
+            <h1 id="intro-title"><span>Mohamed</span> <span>Higazy.</span></h1>
+            <p><MapPin size={16}/> Giza, Egypt</p>
+          </div>
+          <div className="portrait">
+            <img
+              src="/portrait.webp"
+              width={1672}
+              height={941}
+              alt="Portrait of Mohamed Higazy"
+              fetchPriority="high"
+              draggable={false}
+            />
+          </div>
+          <div className="pitch">
+            <h2>Making complex<br/>services simple.</h2>
+            <p>I turn complex problems into clear, intuitive digital experiences.</p>
+            <a href="#work">View selected work <ArrowDownRight size={19}/></a>
+          </div>
         </div>
-      </div>
-    </dialog>
+        <div className="strip" role="group" aria-label="Featured projects" aria-roledescription="carousel"
+          onTouchStart={event => start.current = event.touches[0].clientX}
+          onTouchEnd={event => {
+            if (start.current === null) return;
+            const dx = start.current - event.changedTouches[0].clientX;
+            if (Math.abs(dx) > 55) move(Math.sign(dx));
+            start.current = null;
+          }}>
+          <div className="paging">
+            <span>Featured work</span>
+            <div><b>0{index+1}</b><i><em style={{width: (index+1)*100/highlights.length + '%'}}/></i>{String(highlights.length).padStart(2, '0')}</div>
+          </div>
+          <a className="spot" href={current.path} onClick={openCase} aria-live="polite">
+            <picture key={current.path}>
+              <CoverArt src={current.project.cover} priority/>
+            </picture>
+            <div key={current.title}><strong>{current.title} <ArrowUpRight size={19}/></strong>{current.detail}</div>
+          </a>
+          <div className="pager">
+            <button aria-label="Previous project" onClick={() => move(-1)}><ArrowLeft/></button>
+            <button aria-label="Next project" onClick={() => move(1)}><ArrowRight/></button>
+          </div>
+        </div>
+      </section>
+      </HeroSequence>
+      <section id="work" className="collection">
+        <WorkGallery openCase={openCase}/>
+        <details className="archive"><summary>More work on Behance <Plus/></summary>
+          {projects.filter(project => project.url.startsWith('https')).map(project =>
+            <a key={project.id} href={project.url} target="_blank" rel="noreferrer">
+              {project.title}<img loading="lazy" src={`/archive/${project.id}.webp`} alt=""/><ArrowUpRight/>
+            </a>)}
+        </details>
+      </section>
+      <section id="about" className="bio">
+        <div data-reveal>
+          <h2><Lettering text="About me"/></h2>
+          <img className="bio-photo" src="/frames/center.webp" loading="lazy" alt=""/>
+          <a href="/cv.pdf" download>Download CV <Download size={16}/></a>
+        </div>
+        <div data-reveal>
+          <p className="reading">{"I’m Mohamed, a UX & Product Designer based in Giza. I’ve spent over three years designing for government and enterprise teams in Saudi Arabia.".split(' ').map((word, i, words) =>
+            <span key={i} style={{ animationRange: `entry 0% cover ${24 + 34 * i / words.length}%` }}>{word} </span>)}</p>
+          <p>At Tabby, I helped customers resolve payment issues across three countries. That experience shaped the questions I ask at TAM. Where does the next step become unclear? Who takes over when something goes wrong?</p>
+          <p>I use research, service blueprints and interactive prototypes to work through those questions with product and engineering teams.</p>
+          <dl className="track-record" aria-label="Work in numbers">
+            <div><dt>Proofs of concept designed</dt><dd>25+</dd></div>
+            <div><dt>Advanced to live products</dt><dd>5</dd></div>
+            <div><dt>Live products audited</dt><dd>10+</dd></div>
+          </dl>
+        </div>
+        <div className="partners">
+          <h3>Teams I’ve worked with</h3>
+          <ul data-reveal>{clients.map((client, i) =>
+            <li key={client.name} tabIndex={0} style={{transitionDelay: (i % 7) * 65 + "ms"}}><img loading="lazy" src={client.src} alt={client.name}/></li>)}</ul>
+        </div>
+      </section>
+      <section id="process" className="practice">
+        <div className="method-visual">
+          <h2 data-reveal><Lettering text="How I work"/></h2>
+          <PracticeShape index={method}/>
+        </div>
+        <div data-reveal>
+          {practice.map(({ name, text, path }, i) =>
+            <details name="practice" key={name} open={i === method} onToggle={event => { if (event.currentTarget.open) setMethod(i); }}>
+              <summary>{name} <Plus/></summary>
+              <p>{text}</p>
+              {path && <a href={path} onClick={openCase}>Explore {highlights.find(item => item.path === path)?.title} <ArrowUpRight size={17}/></a>}
+            </details>)}
+        </div>
+      </section>
+      <section id="testimonials" aria-labelledby="testimonials-title">
+        <Testimonials/>
+      </section>
+    </main>
   );
+}
+
+function HomeFooter() {
+  return (
+    <footer id="contact" className="studio-contact">
+      <div>
+        <h2 data-reveal><Lettering text="Let’s talk."/></h2>
+        <a href={`mailto:${EMAIL}`}>{EMAIL} <ArrowUpRight/></a>
+      </div>
+      <nav aria-label="Contact links">
+        <a href={LINKEDIN}>LinkedIn <ArrowUpRight/></a>
+        <a href={BEHANCE}>Behance <ArrowUpRight/></a>
+        <a href="/cv.pdf" target="_blank" rel="noreferrer">Resume <ArrowUpRight/></a>
+      </nav>
+      <div className="closing-name" aria-hidden="true">Higazy.</div>
+      <div className="signature">
+        <a className="wordmark" href="#top" aria-label="Higazy home"><HMark/>IGAZY<span>.</span></a>
+        <Clocks/>
+        <a href="#top">Back to top <ArrowUp/></a>
+      </div>
+    </footer>
+  );
+}
+
+function CaseMenu() {
+  const [links, setLinks] = useState<{id:string; label:string}[]>([]);
+  const [chapter, setChapter] = useState('');
+  useEffect(() => {
+    const items = Array.from(document.querySelectorAll<HTMLAnchorElement>('.cs-toc a'))
+      .map(link => ({id: link.hash.slice(1), label: link.textContent || link.hash}));
+    setLinks(items);
+    const update = () => {
+      let active = '';
+      for (const item of items) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= innerHeight * .36) active = item.id;
+      }
+      setChapter(active);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+  return <span className="chapter-picker">
+    <span aria-hidden="true">{links.find(item => item.id === chapter)?.label || 'Introduction'}</span>
+    <ChevronDown size={16} aria-hidden="true"/>
+    <select aria-label="Jump to chapter" value={chapter} onChange={event => {
+    const id = event.target.value;
+    document.getElementById(id || 'main')?.scrollIntoView({behavior:'instant'});
+  }}>
+    <option value="">Introduction</option>
+    {links.map(({id,label}) => <option key={id} value={id}>{label}</option>)}
+  </select></span>;
 }
 
 function App({ initialPath }: { initialPath?: string } = {}) {
-  const [showAll, setShowAll] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const [active, setActive] = useState('');
-  const narrow = useNarrow(720);
   const [path, navigate] = useRoute(initialPath);
-  const [preview, setPreview] = useState<Project | null>(null);
-  const opener = useRef<HTMLElement | null>(null);
-  useEffect(() => {
-    document.documentElement.classList.toggle('is-modal', preview !== null);
-    return () => document.documentElement.classList.remove('is-modal');
-  }, [preview]);
-  const openPreview = (project: Project, el: HTMLElement) => { opener.current = el; setPreview(project); };
-  const closePreview = () => { setPreview(null); window.setTimeout(() => opener.current?.focus({ preventScroll: true }), 0); };
   const isWijha = path === WIJHA_PATH;
   const isFanId = path === FANID_PATH;
   const isFilm = path === FILM_PATH;
@@ -830,260 +773,45 @@ function App({ initialPath }: { initialPath?: string } = {}) {
   const isCase = isWijha || isFanId || isFilm || isStc || isBookFair;
   const goWork = () => {
     navigate('/');
-    window.setTimeout(() => document.getElementById('work')?.scrollIntoView(), 30);
+    requestAnimationFrame(() => {
+      if (window.scrollY < window.innerHeight * .5) document.getElementById('work')?.scrollIntoView({ behavior: 'instant' });
+    });
   };
   useEffect(() => {
     applyRouteHead(path);
   }, [path]);
-  useReveal([showAll, path]);
+  useReveal([path]);
   // false on the server and on the first render; true only for a fine pointer without reduced motion
   const pointerEffects = useMotionAllowed() === true;
   useSpotlight(pointerEffects);
   const navRef = useRef<HTMLElement>(null);
-  useNavAutoHide(navRef);
+  useNavAutoHide(navRef, isCase);
 
   return (
     <>
-      <div className="grid-lines" aria-hidden="true">
-        <div className="grid-lines-inner"><span /><span /><span /><span /></div>
-      </div>
+      <Signal/>
       <a className="skip-link" href="#main">Skip to content</a>
-      {pointerEffects && <Cursor />}
-      <ScrollProgress onActive={setActive} />
-
-      <header className="nav-wrap" ref={navRef}>
-        <nav className="nav-pill" aria-label="Main navigation">
-          {isCase ? (
-            <>
-              <a href="/" onClick={(event) => { event.preventDefault(); goWork(); }} data-magnetic>Portfolio</a>
-              <a href="#contact" data-magnetic>Contact</a>
-            </>
-          ) : (
-            sections.map((id) => (
-              <a key={id} href={`#${id}`} data-magnetic aria-current={active === id ? 'true' : undefined}>{id}</a>
-            ))
-          )}
-        </nav>
-      </header>
-
+      {isCase && <>
+        {pointerEffects && <Cursor />}
+        <ScrollProgress />
+        <header className="nav-wrap" ref={navRef}>
+          <nav className="nav-pill" aria-label="Main navigation">
+            <a href="/#work" onClick={event => { event.preventDefault(); goWork(); }} data-magnetic><ArrowLeft size={16}/> Work</a>
+            <CaseMenu key={path}/>
+            <a href="#contact" data-magnetic>Contact</a>
+          </nav>
+        </header>
+      </>}
       {isCase ? (
-        <main id="main" tabIndex={-1}>
+        <main id="main" tabIndex={-1} className="case-page" key={path}>
+          <div id="top"/>
           {isFanId ? <FanIdCase onBack={goWork} /> : isFilm ? <FilmSaudiCase onBack={goWork} /> : isStc ? <StcInspectorCase onBack={goWork} /> : isBookFair ? <BookFairCase onBack={goWork} /> : <CaseStudy onBack={goWork} />}
           <RelatedCaseStudies currentPath={path} onNavigate={navigate} />
         </main>
       ) : (
-      <main id="main" tabIndex={-1}>
-        <div className="portfolio-shell">
-          <DitherSpotlight className="hero-dither" radius={230} dotScale={5} intensity={0.6} keepClear=".portfolio-shell .wordmark, .hero-kicker, .hero h1, .hero-note, .hero-actions a, .hero-footer span, .hero-footer a, .portrait-caption" />
-          <CharacterCanvas />
-          <a className="wordmark" href="#top" aria-label="Mohamed Higazy, home"><span className="sr-only">H</span><HMark />IGAZY<span>.</span></a>
-
-          <section className="hero" aria-labelledby="hero-title">
-            <div className="hero-kicker"><i /> User Experience Designer · Giza, Egypt</div>
-            <h1 id="hero-title">Mohamed<br /><em>Higazy</em></h1>
-            <p className="hero-note">I design thoughtful, user-centred experiences that make digital products intuitive and easy to use.</p>
-            <div className="hero-actions">
-              <a className="btn btn-solid" href="/cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in a new tab)" data-magnetic>Resume <ArrowUpRight size={15} strokeWidth={1.6} aria-hidden="true" /></a>
-              <a className="btn btn-line" href="#contact" data-magnetic>Say hello</a>
-            </div>
-          </section>
-
-          <aside className="portrait-caption" aria-hidden="true">
-            <span className="caption-line" />
-            <span>Follow the gaze</span>
-            <MoveDownRight size={15} strokeWidth={1.4} />
-          </aside>
-
-
-          <div className="hero-footer">
-            <span>01 / 07</span>
-            <a href="#about" aria-label="Scroll to the next section" data-magnetic><ArrowDownRight size={19} strokeWidth={1.4} /></a>
-          </div>
-        </div>
-
-        <section className="clients" aria-labelledby="clients-title">
-          <div className="clients-head">
-            <h2 id="clients-title" className="clients-title">Worked with teams at</h2>
-            <button type="button" className="marquee-toggle" aria-pressed={paused} aria-label={paused ? 'Play logo animation' : 'Pause logo animation'} onClick={() => setPaused((value) => !value)} data-magnetic>
-              {paused ? <Play size={14} strokeWidth={1.8} aria-hidden="true" /> : <Pause size={14} strokeWidth={1.8} aria-hidden="true" />}
-              {paused ? 'Play' : 'Pause'}
-            </button>
-          </div>
-          <div className="marquee">
-            <ul className={`marquee-track${paused ? ' is-paused' : ''}`}>
-              {[0, 1].map((copy) => clients.map((client) => (
-                <li key={`${copy}-${client.name}`} aria-hidden={copy === 1 ? 'true' : undefined}>
-                  <img src={client.src} alt={copy === 0 ? client.name : ''} width={client.w} height={client.h} style={{ '--h': `${client.h}px` } as CSSProperties} loading="lazy" />
-                </li>
-              )))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="section" id="about" aria-labelledby="about-title">
-          <header className="section-head" data-reveal>
-            <span className="eyebrow">02 / 07 · About</span>
-            <h2 id="about-title">Human-centred design, <em>grounded in research</em></h2>
-          </header>
-
-          <div className="about-grid">
-            <p className="about-lead" data-reveal>
-              CX / UX Designer with {YEARS}+ years of experience designing <em>user-centred digital products and services</em>, from first research to final interface.
-            </p>
-            <div className="about-side" data-reveal>
-              <p>I turn complex requirements into clear journeys, service blueprints and interfaces, working closely with product managers, developers and stakeholders.</p>
-              <ul className="focus-list" aria-label="Focus areas">
-                {focusAreas.map((area) => <li key={area}>{area}</li>)}
-              </ul>
-              <a className="btn btn-solid" href="/cv.pdf" download="Mohamed-Higazy-CV.pdf" data-magnetic>Download CV <Download size={15} strokeWidth={1.6} aria-hidden="true" /></a>
-            </div>
-          </div>
-
-          <ul className="stats" data-reveal>
-            <li><CountUp value={YEARS} suffix="+" /><span className="stat-label">Years of experience</span></li>
-            <li><CountUp value={projects.length} /><span className="stat-label">Case studies &amp; showcases</span></li>
-            <li><CountUp value={clients.length} /><span className="stat-label">Organisations worked with</span></li>
-          </ul>
-        </section>
-
-        <section className="section" id="work" aria-labelledby="work-title">
-          <header className="section-head" data-reveal>
-            <div className="work-title-group">
-              <span className="eyebrow">03 / 07 · Selected work</span>
-              <h2 id="work-title">Case studies &amp; <em>interfaces</em></h2>
-              <p>A selection of UX case studies and interface designs. Select a project to see the details.</p>
-            </div>
-          </header>
-
-          <ul className="gallery">
-            {featured[0] && <ProjectCard key={featured[0].id} project={featured[0]} index={0} onPreview={openPreview} variant="featured" />}
-            {featured.slice(1).map((project, index) => <ProjectCard key={project.id} project={project} index={index + 1} onPreview={openPreview} />)}
-          </ul>
-
-          {/* always in the DOM, so the button's aria-controls points at a real element in both states */}
-          <ul className="gallery gallery-more" id="more-projects" hidden={!showAll}>
-            {showAll && rest.map((project, index) => <ProjectCard key={project.id} project={project} index={featured.length + index} onPreview={openPreview} />)}
-          </ul>
-
-          <div className="section-foot" data-reveal>
-            <button className="cases-toggle" type="button" aria-expanded={showAll} aria-controls="more-projects" onClick={() => setShowAll((open) => !open)} data-magnetic>
-              {showAll ? <>Show fewer <ArrowLeft size={15} strokeWidth={1.7} aria-hidden="true" /></> : <>View all cases <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" /></>}
-            </button>
-          </div>
-        </section>
-
-        <section className="section" id="testimonials" aria-labelledby="testimonials-title">
-          <Testimonials />
-          <div className="section-foot" data-reveal>
-            <a className="text-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer" data-magnetic>Read full recommendations on LinkedIn <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
-          </div>
-        </section>
-
-        <section className="section" id="services" aria-labelledby="services-title">
-          <header className="section-head" data-reveal>
-            <span className="eyebrow">05 / 07 · What I do</span>
-            <h2 id="services-title">Designing the whole digital <em>experience</em></h2>
-          </header>
-          <ul className="services">
-            {services.map((service, index) => (
-              <li key={service.title} data-reveal data-spot style={{ transitionDelay: `${(index % 3) * 80}ms` }}>
-                <span className="service-no">{String(index + 1).padStart(2, '0')}</span>
-                <h3>{service.title}</h3>
-                <p>{service.text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="section" id="process" aria-labelledby="process-title">
-          <header className="section-head" data-reveal>
-            <span className="eyebrow">06 / 07 · How I work</span>
-            <h2 id="process-title">A process built on <em>evidence</em></h2>
-          </header>
-          <div data-reveal>
-            <ExpandingPanels
-              key={narrow ? 'narrow' : 'wide'}
-              label="How I work"
-              height={narrow ? 540 : 440}
-              vertical={narrow}
-              defaultActive={narrow ? 0 : null}
-              grow={narrow ? 5 : undefined}
-              items={steps.map((step) => ({
-                title: step.title,
-                subtitle: step.subtitle,
-                accent: step.accent,
-                content: (
-                  <div className="ep-body">
-                    <p>{step.text}</p>
-                    <ul>{step.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-                  </div>
-                ),
-              }))}
-            />
-            <p className="ep-hint">Hover or tap a step to open it.</p>
-          </div>
-        </section>
-
-        <section className="manifesto" aria-labelledby="philosophy-title">
-          <div className="manifesto-inner">
-            <span className="eyebrow" id="philosophy-title">Design philosophy</span>
-            <WordReveal as="p" className="manifesto-statement" text={PHILOSOPHY} offset={['start 0.85', 'end 0.55']} fromOpacity={0.5} />
-            <ul className="manifesto-list">
-              {principles.map((principle, index) => (
-                <li key={principle.lead} data-reveal style={{ transitionDelay: `${index * 90}ms` }}>
-                  <span className="manifesto-no">{String(index + 1).padStart(2, '0')}</span>
-                  <h3>{principle.lead} <span className="over">over</span> <s>{principle.over}</s></h3>
-                  <p>{principle.text}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      </main>
+        <Home navigate={navigate} />
       )}
-
-      <footer className="site-footer" id="contact" aria-labelledby="contact-title">
-        <div className="footer-inner">
-          <div className="footer-cta">
-            <span className="eyebrow">07 / 07 · Contact</span>
-            <h2 id="contact-title">Have a product that <em>needs to work better?</em></h2>
-            <a className="footer-mail" href={`mailto:${EMAIL}`} data-magnetic>{EMAIL}<ArrowUpRight size={24} strokeWidth={1.3} aria-hidden="true" /></a>
-          </div>
-
-          <div className="footer-cols">
-            <div className="footer-about">
-              <a className="wordmark" href="#top" aria-label="Higazy, back to top"><span className="sr-only">H</span><HMark />IGAZY<span>.</span></a>
-              <p>Based in Giza, Egypt. Tell me what needs to work better.</p>
-            </div>
-            <nav aria-label="Footer navigation">
-              <h3>Navigate</h3>
-              <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href="/#about">About</a></li>
-                <li><a href="/#work">Selected work</a></li>
-                <li><a href="/#testimonials">Testimonials</a></li>
-                <li><a href="#contact">Contact</a></li>
-              </ul>
-            </nav>
-            <div>
-              <h3>Elsewhere</h3>
-              <ul>
-                <li><a href={BEHANCE} target="_blank" rel="noopener noreferrer">Behance</a></li>
-                <li><a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                <li><a href="/cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF), opens in a new tab">Resume (PDF)</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="footer-base">
-            <span>© 2026 Mohamed Higazy</span>
-            <Clocks />
-            <a href="#top" data-magnetic>Back to top <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" /></a>
-          </div>
-        </div>
-        <div className="footer-mark" aria-hidden="true">HIGAZY</div>
-      </footer>
-      <ProjectPreview project={preview} onClose={closePreview} onOpen={navigate} />
+      <HomeFooter key={`footer-${path}`}/>
       <Analytics />
       <SpeedInsights />
     </>

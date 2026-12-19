@@ -12,3 +12,8 @@ const app = (
 // built pages already carry the rendered content (see scripts/prerender.mjs); the dev server serves an empty root
 if (root.hasChildNodes()) hydrateRoot(root, app);
 else createRoot(root).render(app);
+
+// Personal-use specimen, excluded from production builds.
+if (import.meta.env.DEV) {
+  for (const load of Object.values(import.meta.glob('./preview.local/type.css'))) void load();
+}

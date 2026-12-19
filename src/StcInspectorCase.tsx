@@ -73,7 +73,7 @@ const roles: Role[] = [
     groups: [
       { name: 'Authenticate and initialise session', stories: [
         'view a dashboard showing my assigned, accepted, and submitted tickets, so that I can keep track of all my tasks easily.',
-        'see assignments plotted on a map view with distance indicators, so that I can prioritise nearby inspections efficiently.',
+        'see assignments plotted on a map view with distance indicators, so that I can prioritize nearby inspections efficiently.',
         'tap a ticket to review its full details (site name, type, contact, priority, and due time), so that I understand what’s required before accepting.',
         'reject an assignment with a reason (e.g., conflict, unavailable), so that the admin can reassign it appropriately.',
         'receive a notification when a new ticket is assigned to me, so that I’m aware of updates in real time.',
@@ -96,7 +96,7 @@ const roles: Role[] = [
         'select a violation type and severity level from a predefined list, so that records stay consistent with regulations.',
         'add photos, notes, and corrective action targets for each violation, so that issues are traceable and actionable.',
       ] },
-      { name: 'Submit and finalise report', stories: [
+      { name: 'Submit and finalize report', stories: [
         'review a summary of my inspection including findings, photos, and violations, so that I can confirm accuracy before submission.',
         'edit or update any form section before final submission, so that I can correct errors easily.',
         'see a clear submission confirmation once my report is uploaded, so that I know it’s successfully received by the system.',
@@ -151,7 +151,7 @@ const roles: Role[] = [
         'request clarification from inspectors for incomplete or unclear submissions, so that data accuracy is maintained.',
         'reopen tickets for re-inspection if clarifications reveal missing evidence, so that the inspection meets quality standards.',
         'create follow-up tickets automatically when corrective actions are due, so that ongoing compliance can be tracked.',
-        'close tickets once reports are verified and approved, so that the inspection lifecycle is properly finalised.',
+        'close tickets once reports are verified and approved, so that the inspection lifecycle is properly finalized.',
       ] },
     ],
   },

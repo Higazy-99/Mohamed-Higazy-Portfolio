@@ -17,8 +17,8 @@ const tours = {
   ],
   'film-saudi': [
     ['hero', 'Find a starting point', 'The audit starts on the archived homepage. The header and hero compete for attention.'],
-    ['incentive', 'Explore incentives', 'A filmmaker needs to understand which programme fits the production before applying.'],
-    ['locations', 'Scout a location', 'I followed the path from the locations catalogue to an individual listing.'],
+    ['incentive', 'Explore incentives', 'A filmmaker needs to understand which program fits the production before applying.'],
+    ['locations', 'Scout a location', 'I followed the path from the locations catalog to an individual listing.'],
     ['daw', 'Cross to another service', 'An external service can interrupt the journey. I recommended a persistent route back.'],
   ],
   'wijha': [
@@ -31,7 +31,7 @@ const tours = {
     ['entry-point', 'Enter the fair', 'The visitor starts at the entrance with a QR scan.'],
     ['phone-crowd-map', 'Find a quieter route', 'Crowd levels help visitors plan their next stop.'],
     ['phone-signing-request', 'Join a signing', 'Readers book a time slot for a signing from their phone.'],
-    ['dashboard', 'Monitor the venue', 'Organisers see the wider picture across the fair from the dashboard.'],
+    ['dashboard', 'Monitor the venue', 'Organizers see the wider picture across the fair from the dashboard.'],
   ],
 };
 

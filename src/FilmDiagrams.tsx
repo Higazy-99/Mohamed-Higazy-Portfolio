@@ -13,14 +13,14 @@ const asIsStages: JStage[] = [
   {
     name: 'Arriving on the home page',
     does: ['Register a new account', 'Explore the platform content', 'Scan the main sections in the navigation bar'],
-    blocks: ['The official site is hard to find from a search engine', 'Weak content and unclear categories do not guide the user', 'No information on supported programmes or the latest news', 'No search on the platform'],
+    blocks: ['The official site is hard to find from a search engine', 'Weak content and unclear categories do not guide the user', 'No information on supported programs or the latest news', 'No search on the platform'],
     touch: ['Search engine', 'The platform'],
     mood: 0.32, feel: 'Confused',
   },
   {
-    name: 'Searching for programmes',
-    does: ['Choose a suitable programme', 'Browse the programmes and their details', 'Open the programme page', 'Fill in and submit the form'],
-    blocks: ['No clear comparison between programmes', 'Incomplete data is not saved, so it is entered again on Daw', 'Long forms', 'File uploads sometimes fail', 'A submitted request cannot be followed from account settings'],
+    name: 'Searching for programs',
+    does: ['Choose a suitable program', 'Browse the programs and their details', 'Open the program page', 'Fill in and submit the form'],
+    blocks: ['No clear comparison between programs', 'Incomplete data is not saved, so it is entered again on Daw', 'Long forms', 'File uploads sometimes fail', 'A submitted request cannot be followed from account settings'],
     touch: ['Film platform', 'Daw platform'],
     mood: 0.32, feel: 'Confused',
   },
@@ -32,9 +32,9 @@ const asIsStages: JStage[] = [
     mood: 0.1, feel: 'Overwhelmed',
   },
   {
-    name: 'Permits and licences (Abde\'a)',
-    does: ['Move to Abde\'a to get permits and licences', 'Search the services and check the conditions', 'Sign in with Nafath to complete the request'],
-    blocks: ['So many services that choosing the right one is hard', 'Users do not know which permit or licence fits their service'],
+    name: 'Permits and licenses (Abde\'a)',
+    does: ['Move to Abde\'a to get permits and licenses', 'Search the services and check the conditions', 'Sign in with Nafath to complete the request'],
+    blocks: ['So many services that choosing the right one is hard', 'Users do not know which permit or license fits their service'],
     touch: ['Abde\'a platform', 'Nafath', 'Email'],
     mood: 0.32, feel: 'Confused',
   },
@@ -44,14 +44,14 @@ const toBeStages: JStage[] = [
   {
     name: 'Initial search and the home page',
     does: ['Search on Google with general terms', 'Enter the platform, or register', 'Explore the platform content', 'Browse the latest news and the platform history'],
-    points: [{ kind: 'Need', t: 'The platform\'s history and the entity behind it' }, { kind: 'Need', t: 'Everything about applying, and the other programmes' }],
+    points: [{ kind: 'Need', t: 'The platform\'s history and the entity behind it' }, { kind: 'Need', t: 'Everything about applying, and the other programs' }],
     touch: ['Search engine', 'Social media', 'The platform'],
     mood: 0.78, feel: 'Relieved',
     opp: 'Add a prominent, effective search bar, and review the names of the main sections in the IA so they are clearer.',
   },
   {
-    name: 'Searching for programmes and checking the conditions',
-    does: ['Search the programmes and the supported projects', 'Understand the requirements and compare programmes', 'Check the cash rebate and Daw support conditions', 'Choose a programme, fill in the form and upload documents'],
+    name: 'Searching for programs and checking the conditions',
+    does: ['Search the programs and the supported projects', 'Understand the requirements and compare programs', 'Check the cash rebate and Daw support conditions', 'Choose a program, fill in the form and upload documents'],
     points: [{ kind: 'Pain', t: 'Many files are required to apply to Daw' }, { kind: 'Need', t: 'The rebate rate and conditions for each film category' }, { kind: 'Need', t: 'A clear classification of project types, and easy comparison' }],
     touch: ['Film platform', 'Daw platform', 'Chatbot'],
     mood: 0.6, feel: 'Relieved, with effort',
@@ -59,14 +59,14 @@ const toBeStages: JStage[] = [
   },
   {
     name: 'Searching for filming locations and service providers',
-    does: ['Search for a suitable filming location', 'Use advanced search and the interactive map', 'Check the providers and locations the platform suggests', 'Check the permit and licence that apply'],
+    does: ['Search for a suitable filming location', 'Use advanced search and the interactive map', 'Check the providers and locations the platform suggests', 'Check the permit and license that apply'],
     points: [{ kind: 'Pain', t: 'Hard to know which location suits the type of filming' }, { kind: 'Need', t: 'Complete details, the company website and the service offered' }, { kind: 'Need', t: 'An interactive guide, and an updated, classified supplier list' }],
-    touch: ['Film platform', 'Interactive map', 'Chatbot', 'Help centre or FAQ'],
+    touch: ['Film platform', 'Interactive map', 'Chatbot', 'Help center or FAQ'],
     mood: 0.6, feel: 'Relieved, with effort',
     opp: 'Design request forms that fill in returning users\' details from their profile, so they do not enter the same data twice.',
   },
   {
-    name: 'Getting permits and licences (Abde\'a)',
+    name: 'Getting permits and licenses (Abde\'a)',
     does: ['Browse the fitting permits on the Film platform first', 'Choose the permit and review the conditions and fees', 'Move to Abde\'a to get the permit', 'Sign in with Nafath, or on Abde\'a, to complete the request'],
     points: [{ kind: 'Pain', t: 'Hard to know which service fits the user' }, { kind: 'Need', t: 'To know which service fits my request' }],
     touch: ['Film platform', 'Abde\'a platform', 'Nafath', 'Email'],
@@ -199,7 +199,7 @@ const acct: LStep[] = [{ t: 'Log in' }, { t: 'Fill in the form' }, { t: 'Submit 
 const lanesAsIs: Lane[] = [
   { goal: 'Change my details', pre: [], post: [], empty: 'Not part of today\'s flow' },
   { goal: 'Track my requests', pre: [{ t: 'Click "My account"' }, { t: 'Choose "My requests"' }, { t: 'Browse previous requests' }], post: [] },
-  { goal: 'Apply to a programme', pre: [{ t: 'Choose a programme' }, { t: 'View the details' }, { t: 'Apply' }, { t: 'Read the requirements', removed: true }, { t: 'Apply again', redundant: true }], account: true, post: acct },
+  { goal: 'Apply to a program', pre: [{ t: 'Choose a program' }, { t: 'View the details' }, { t: 'Apply' }, { t: 'Read the requirements', removed: true }, { t: 'Apply again', redundant: true }], account: true, post: acct },
   { goal: 'Find a filming location', pre: [{ t: 'Browse all locations' }, { t: 'Set the filter', removed: true }, { t: 'Choose a location' }, { t: 'View photos and details' }], post: [] },
   { goal: 'Find a service provider', pre: [{ t: 'Browse all providers' }, { t: 'Set the "Jeddah" filter', removed: true }, { t: 'Choose a provider' }, { t: 'Contact by phone or email' }], post: [] },
   { goal: 'Get a permit', pre: [{ t: 'Go to Abde\'a' }, { t: 'Browse the platform', removed: true }, { t: 'Browse all permits', removed: true }, { t: 'Search by permit name', removed: true }, { t: 'View the permit and how to get it' }, { t: 'Submit a request' }, { t: 'Fill in the data' }, { t: 'Send the request' }], post: [] },
@@ -208,7 +208,7 @@ const lanesAsIs: Lane[] = [
 const lanesToBe: Lane[] = [
   { goal: 'Change my details', pre: [{ t: 'Click "My account"' }, { t: 'Choose "Account settings"', changed: true }, { t: 'Change my details', changed: true }, { t: 'Save the changes', changed: true }], post: [] },
   { goal: 'Track my requests', pre: [{ t: 'Click "My account"' }, { t: 'Choose "My requests"' }, { t: 'Browse previous requests' }], post: [] },
-  { goal: 'Apply to a programme', pre: [{ t: 'Choose a programme' }, { t: 'View the details' }, { t: 'Read the requirements', changed: true }, { t: 'Apply' }], account: true, post: acct },
+  { goal: 'Apply to a program', pre: [{ t: 'Choose a program' }, { t: 'View the details' }, { t: 'Read the requirements', changed: true }, { t: 'Apply' }], account: true, post: acct },
   { goal: 'Find a filming location', pre: [{ t: 'Browse all locations' }, { t: 'Filter, or search by name', changed: true }, { t: 'Search on the map', changed: true }, { t: 'Choose a location' }, { t: 'View photos and details' }], post: [] },
   { goal: 'Find a service provider', pre: [{ t: 'Browse all providers' }, { t: 'Filter "Jeddah", or search by name', changed: true }, { t: 'Choose a provider' }, { t: 'Contact by phone or email' }], post: [] },
   { goal: 'Get a permit', pre: [{ t: 'Browse film permits', changed: true }, { t: 'Choose a permit', changed: true }, { t: 'View the permit', changed: true }, { t: 'Go to Abde\'a' }, { t: 'See how to get it' }, { t: 'Submit a request' }, { t: 'Fill in the data' }, { t: 'Send the request' }], post: [] },
@@ -220,7 +220,7 @@ export const flowFacts = {
 
 export const flowDeltas = [
   { goal: 'Change my details', text: 'A new path. Users can edit their details from account settings.' },
-  { goal: 'Apply to a programme', text: 'Programmes and their requirements come before the first Apply, so the repeated Apply is removed.' },
+  { goal: 'Apply to a program', text: 'Programs and their requirements come before the first Apply, so the repeated Apply is removed.' },
   { goal: 'Find a filming location', text: 'Search by name and an interactive map are added next to the filter.' },
   { goal: 'Find a service provider', text: 'Search by name is added next to the filter.' },
   { goal: 'Get a permit', text: 'Users browse and choose the permit on Film Saudi first, so they reach Abde\'a with a permit already chosen.' },
@@ -463,9 +463,9 @@ export type IaNode = { t: string; kind: IaKind };
 export type IaData = { home: string[]; tabs: { tab: string; nodes: IaNode[] }[] };
 
 export const iaToBe: IaData = {
-  home: ['Hero section', 'About us', 'Latest news', 'FAQ', 'Contact us', 'About the programmes', 'Supported projects', 'Chatbot', 'Footer'],
+  home: ['Hero section', 'About us', 'Latest news', 'FAQ', 'Contact us', 'About the programs', 'Supported projects', 'Chatbot', 'Footer'],
   tabs: [
-    { tab: 'Profile', nodes: [{ t: 'My requests', kind: 'sub' }, { t: 'Track my request', kind: 'section' }, { t: 'Account settings', kind: 'sub' }, { t: 'Help centre', kind: 'sub' }, { t: 'Log out', kind: 'sub' }] },
+    { tab: 'Profile', nodes: [{ t: 'My requests', kind: 'sub' }, { t: 'Track my request', kind: 'section' }, { t: 'Account settings', kind: 'sub' }, { t: 'Help center', kind: 'sub' }, { t: 'Log out', kind: 'sub' }] },
     { tab: 'Notifications', nodes: [{ t: 'List of notifications', kind: 'section' }] },
     { tab: 'Advanced search', nodes: [] },
     { tab: 'FAQ', nodes: [{ t: 'Advanced search', kind: 'section' }, { t: 'Multi-language support', kind: 'section' }, { t: 'Step-by-step user guide', kind: 'section' }] },

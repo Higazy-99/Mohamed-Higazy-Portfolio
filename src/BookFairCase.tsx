@@ -45,14 +45,14 @@ const objectives = [
   { icon: Sparkles, title: 'Improve the visitor experience', text: 'Simple digital tools that help the visitor navigate, explore and book events.' },
   { icon: Users, title: 'Manage crowds', text: 'Direct visitor movement and reduce congestion with the live map, alerts and timed signing slots.' },
   { icon: Trophy, title: 'Increase participation', text: 'Points, challenges and rewards that turn a passive visitor into an active participant.' },
-  { icon: BarChart3, title: 'Data-led organisation', text: 'Live data on interaction, satisfaction and visitor behaviour, in an admin dashboard that supports quick decisions.' },
+  { icon: BarChart3, title: 'Data-led organization', text: 'Live data on interaction, satisfaction and visitor behavior, in an admin dashboard that supports quick decisions.' },
 ];
 
 const challenges = [
   { icon: Compass, title: 'Navigation difficulty', objective: 'Improve the visitor experience', text: 'Visitors, especially on a first visit, find it hard to understand how the stands are laid out, to know where the important events are, and to work out the fastest route.' },
   { icon: Users, title: 'Crowding and queues', objective: 'Manage crowds', text: 'Areas of the fair become congested and bottlenecks form. Visitors face long waits in queues for events such as book signings.' },
   { icon: Target, title: 'Passive visitors', objective: 'Increase participation', text: 'The visitor is a passive recipient rather than an active participant in the fair experience.' },
-  { icon: BarChart3, title: 'Limited data for organisers', objective: 'Data-led organisation', text: 'Organisers need live data on interaction, satisfaction, peak times and crowd flow to make decisions on organisation and distribution.' },
+  { icon: BarChart3, title: 'Limited data for organizers', objective: 'Data-led organization', text: 'Organizers need live data on interaction, satisfaction, peak times and crowd flow to make decisions on organization and distribution.' },
 ];
 
 type Mark = 'yes' | 'no' | 'partial';
@@ -85,7 +85,7 @@ const decisions = [
   { icon: QrCode, title: 'One QR as the backbone', text: 'The QR code is the app login and the start of the journey.', tradeoff: 'It depends on a phone, so the QR also works offline and as a printout.' },
   { icon: CalendarCheck, title: 'Timed signing slots instead of a physical queue', text: 'The visitor gets a time slot, not a place in a long line.', tradeoff: 'No-shows. A slot is released after 10 minutes to a short standby list.' },
   { icon: MapPin, title: 'A 2D live map first, AR on top', text: 'The live map is the base for wayfinding and crowd alerts.', tradeoff: 'Indoor positioning needs beacons and venue setup, so AR is a later layer, not the base.' },
-  { icon: Gift, title: 'Rewards as a crowd-control lever, not just a game', text: 'Organisers can attach a reward to a quieter area.', tradeoff: 'A reward can pull people into one place, so rewards need caps (see Risks).' },
+  { icon: Gift, title: 'Rewards as a crowd-control lever, not just a game', text: 'Organizers can attach a reward to a quieter area.', tradeoff: 'A reward can pull people into one place, so rewards need caps (see Risks).' },
 ];
 
 const stageNo = (index: number) => String(index + 1).padStart(2, '0');
@@ -99,7 +99,7 @@ const journey = [
     app: ['Opens the app. If it is not installed, takes the visitor to download it.', "Sends a welcome message with the day's highlights.", 'Suggests events based on the events they add and the stands they visit (phase 3).', 'Opens the live map with a route to the stand (AR guidance on top from phase 3).'],
     touchpoints: ['QR code', 'App', 'Live map', 'AR guidance (phase 3)'],
     points: 'Registered automatically in the rewards system. Points start with the QR scan (from phase 2).',
-    organiser: 'The QR scan and the positioning give a starting point for tracking: peak times and crowd flow in real time.',
+    organizer: 'The QR scan and the positioning give a starting point for tracking: peak times and crowd flow in real time.',
   },
   {
     icon: CalendarCheck,
@@ -109,7 +109,7 @@ const journey = [
     app: ['Shows a dynamic schedule that changes in real time with updates or availability.', 'Sends a notification before each event.', 'Uses anonymised movement data to encourage exploring different areas of the fair.', 'Asks for a one-tap micro-rating after an event, never after every stand.'],
     touchpoints: ['Schedule', 'Notifications', 'Stands', 'Live map', 'Micro-rating (phase 2)'],
     points: 'Points for visiting or interacting with stands, for interactive activities and for rating an event (from phase 2).',
-    organiser: 'The live map shows crowd density, so visitors can be directed to less crowded areas.',
+    organizer: 'The live map shows crowd density, so visitors can be directed to less crowded areas.',
   },
   {
     icon: PenLine,
@@ -119,7 +119,7 @@ const journey = [
     app: ['Sends a notification when their time comes.', 'Guides them to the stand.', 'Releases an unclaimed slot after 10 minutes to a short standby list.'],
     touchpoints: ['Digital ticket', 'Notification', "Author's stand", 'Workshops'],
     points: 'Extra points for workshops. Exclusive workshops and special events unlock higher-value rewards: signed books, invitations to private events, or tickets to coming events (from phase 2).',
-    organiser: 'Sets the capacity of each event, with real data on interests and expected attendance.',
+    organizer: 'Sets the capacity of each event, with real data on interests and expected attendance.',
   },
   {
     icon: DoorOpen,
@@ -129,7 +129,7 @@ const journey = [
     app: ['Shows the available points and the rewards on offer.', 'Sends a thank-you message with a summary of the day, the points collected and the rewards redeemed.', 'Offers discounts for the next fair, or special offers from partner bookshops.'],
     touchpoints: ['Exit survey', 'Rewards', 'Thank-you message'],
     points: 'Points are exchanged for rewards through the app (from phase 2).',
-    organiser: 'Exit survey data and event micro-ratings are collected in real time and analysed, to give the organisers immediate feedback.',
+    organizer: 'Exit survey data and event micro-ratings are collected in real time and analyzed, to give the organizers immediate feedback.',
   },
 ];
 
@@ -149,7 +149,7 @@ const wayfinding = {
   can: ['Preview the floor plan, and follow the route to a hall or an event.', 'In phase 3, follow AR arrows on the floor to the chosen stand.'],
   steps: ['Scan the code', 'Choose the publisher from the list', 'Follow the route'],
   visitor: 'A stronger sense of control over the visit: a guided start straight to the stand they pick, without random exploration.',
-  organiser: 'Meant to reduce requests for help and to spread movement more evenly across the halls.',
+  organizer: 'Meant to reduce requests for help and to spread movement more evenly across the halls.',
   kpi: 'Time to reach a first chosen stand',
 };
 
@@ -159,11 +159,11 @@ const rewards = {
     { icon: Star, title: 'Points', text: 'Visitors earn points when they attend events, visit stands and take part in challenges.' },
     { icon: Target, title: 'Challenges', text: "Field challenges built into the app: attending a meeting with an author and documenting the attendance, visiting a set number of stands within a set time, or taking a photo in a distinctive spot such as the children's corner or a rare exhibit. Quizzes, book-related competitions and workshops count as challenges too: workshops earn extra points, and exclusive ones unlock higher-value rewards." },
     { icon: Gift, title: 'Rewards', text: 'Points can be exchanged for digital rewards (such as e-books or discounts) or for rewards such as signed books or vouchers.' },
-    { icon: MapPin, title: 'Rewards that move people', text: 'Organisers can attach a reward to a quieter area, for example a book discount or an exclusive event in Hall X.' },
+    { icon: MapPin, title: 'Rewards that move people', text: 'Organizers can attach a reward to a quieter area, for example a book discount or an exclusive event in Hall X.' },
   ],
   later: 'Leaderboards are held for phase 3.',
   visitor: 'Enjoyment and involvement: earning points for visiting stands or taking part in activities makes them an active participant.',
-  organiser: 'A tool for motivating visitors to visit the less crowded stands, and a source of data on interests and the strongest points of interaction.',
+  organizer: 'A tool for motivating visitors to visit the less crowded stands, and a source of data on interests and the strongest points of interaction.',
   kpi: 'Share of visitors who complete at least one challenge, quiz or workshop',
 };
 
@@ -187,9 +187,9 @@ const flowPhases: { phase: string; steps: { icon: LucideIcon; title: string; tex
 ];
 
 const compact = [
-  { id: 'book', icon: PenLine, title: 'Book signing', solves: 'Solves problem 02 · Crowding and queues', badge: 'Phase 1', shots: ['request', 'checkin'] as const, text: 'Visitors book a timed slot at a book signing in the app and receive a digital ticket. They are reminded before the slot, and check in on arrival. A slot that is not claimed is released after 10 minutes to a short standby list.', visitor: 'No long queue: a short, ordered check-in within a slot', organiser: 'Capacity set per signing, with real data on expected attendance', kpi: 'Average wait at book signings', note: "In the concept, each signing slot is a 15-minute window shared by a small group of up to 20 visitors. On the check-in screen, the countdown is the time left until the visitor's slot opens, and the figure beside it is their place in that group's check-in order." },
-  { id: 'crowd', icon: Users, title: 'Crowd management', solves: 'Solves problem 02 · Crowding and queues', badge: 'Phase 1', shots: ['map'] as const, text: 'The live map shows crowd density in real time. When an area is congested, the app alerts visitors and suggests a quieter route or a less crowded event nearby.', visitor: 'Avoids congestion, decides faster', organiser: 'Better crowd flow, fewer bottlenecks', kpi: 'Share of visitors who follow a reroute alert' },
-  { id: 'survey', icon: MessageSquareText, title: 'Micro-ratings and exit survey', solves: 'Solves problem 04 · Limited data for organisers', shots: ['survey'] as const, text: 'Two light touches, not one long form: a one-tap micro-rating after an event, never after every stand, and one short survey at the exit. Both feed the dashboard in real time, so organisers can adjust timings or locations.', visitor: 'Their voice is heard in a few taps', organiser: 'Decisions based on real ratings', kpi: 'Survey completion rate', badge: 'Phase 2', note: 'Exit survey screen drawn for this case study in the visual style of the app.' },
+  { id: 'book', icon: PenLine, title: 'Book signing', solves: 'Solves problem 02 · Crowding and queues', badge: 'Phase 1', shots: ['request', 'checkin'] as const, text: 'Visitors book a timed slot at a book signing in the app and receive a digital ticket. They are reminded before the slot, and check in on arrival. A slot that is not claimed is released after 10 minutes to a short standby list.', visitor: 'No long queue: a short, ordered check-in within a slot', organizer: 'Capacity set per signing, with real data on expected attendance', kpi: 'Average wait at book signings', note: "In the concept, each signing slot is a 15-minute window shared by a small group of up to 20 visitors. On the check-in screen, the countdown is the time left until the visitor's slot opens, and the figure beside it is their place in that group's check-in order." },
+  { id: 'crowd', icon: Users, title: 'Crowd management', solves: 'Solves problem 02 · Crowding and queues', badge: 'Phase 1', shots: ['map'] as const, text: 'The live map shows crowd density in real time. When an area is congested, the app alerts visitors and suggests a quieter route or a less crowded event nearby.', visitor: 'Avoids congestion, decides faster', organizer: 'Better crowd flow, fewer bottlenecks', kpi: 'Share of visitors who follow a reroute alert' },
+  { id: 'survey', icon: MessageSquareText, title: 'Micro-ratings and exit survey', solves: 'Solves problem 04 · Limited data for organizers', shots: ['survey'] as const, text: 'Two light touches, not one long form: a one-tap micro-rating after an event, never after every stand, and one short survey at the exit. Both feed the dashboard in real time, so organizers can adjust timings or locations.', visitor: 'Their voice is heard in a few taps', organizer: 'Decisions based on real ratings', kpi: 'Survey completion rate', badge: 'Phase 2', note: 'Exit survey screen drawn for this case study in the visual style of the app.' },
 ];
 
 const dashboard = [
@@ -215,13 +215,13 @@ const measures = [
   { problem: 'Navigation difficulty', feature: 'Live map and AR wayfinding', kpi: 'Time to reach a first chosen stand' },
   { problem: 'Crowding and queues', feature: 'Book signing and crowd alerts', kpi: 'Average wait at book signings. Share of visitors who follow a reroute alert.' },
   { problem: 'Passive visitors', feature: 'Rewards system', kpi: 'Share of visitors who complete at least one challenge, quiz or workshop' },
-  { problem: 'Limited data for organisers', feature: 'Micro-ratings, exit survey and admin dashboard', kpi: 'Survey completion rate. Time from a crowd alert to action.' },
+  { problem: 'Limited data for organizers', feature: 'Micro-ratings, exit survey and admin dashboard', kpi: 'Survey completion rate. Time from a crowd alert to action.' },
 ];
 
 const phases = [
   { title: 'Phase 1', text: 'QR ticket, book signing, live 2D map with crowd alerts, and the core dashboard (modules 01, 02, 05 and 06).' },
   { title: 'Phase 2', text: 'Rewards system (points, challenges and rewards) and micro-ratings, with dashboard modules 03 and 04.' },
-  { title: 'Phase 3', text: 'AR wayfinding, leaderboards, personalised suggestions.' },
+  { title: 'Phase 3', text: 'AR wayfinding, leaderboards, personalized suggestions.' },
 ];
 
 const num = (index: number) => String(index + 1).padStart(2, '0');
@@ -238,11 +238,11 @@ function Device({ shot, className }: { shot: Shot; className?: string }) {
   );
 }
 
-function Value({ visitor, organiser, kpi }: { visitor: string; organiser: string; kpi?: string }) {
+function Value({ visitor, organizer, kpi }: { visitor: string; organizer: string; kpi?: string }) {
   return (
     <dl className={`bf-value${kpi ? ' has-kpi' : ''}`} aria-label={kpi ? 'Added value and success measure' : 'Added value'}>
       <div><dt><Users size={14} strokeWidth={2} aria-hidden="true" /> For the visitor</dt><dd>{visitor}</dd></div>
-      <div><dt><LayoutDashboard size={14} strokeWidth={2} aria-hidden="true" /> For the organiser</dt><dd>{organiser}</dd></div>
+      <div><dt><LayoutDashboard size={14} strokeWidth={2} aria-hidden="true" /> For the organizer</dt><dd>{organizer}</dd></div>
       {kpi && <div className="is-kpi"><dt><Target size={14} strokeWidth={2} aria-hidden="true" /> Success measure</dt><dd>{kpi}</dd></div>}
     </dl>
   );
@@ -452,8 +452,8 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
               {journey.map((stage) => <div key={stage.title} className="bf-jm-cell is-points" role="cell"><p>{stage.points}</p></div>)}
             </div>
             <div className="bf-jm-row" role="row">
-              <div className="bf-jm-label" role="rowheader">For the organiser</div>
-              {journey.map((stage) => <div key={stage.title} className="bf-jm-cell is-org" role="cell"><p>{stage.organiser}</p></div>)}
+              <div className="bf-jm-label" role="rowheader">For the organizer</div>
+              {journey.map((stage) => <div key={stage.title} className="bf-jm-cell is-org" role="cell"><p>{stage.organizer}</p></div>)}
             </div>
           </div>
         </div>
@@ -466,7 +466,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
                 <div><dt>The app</dt><dd><ul>{stage.app.map((item) => <li key={item}>{item}</li>)}</ul></dd></div>
                 <div><dt>Touchpoints</dt><dd>{stage.touchpoints.join(' · ')}</dd></div>
                 <div><dt>Points and rewards</dt><dd>{stage.points}</dd></div>
-                <div><dt>For the organiser</dt><dd>{stage.organiser}</dd></div>
+                <div><dt>For the organizer</dt><dd>{stage.organizer}</dd></div>
               </dl>
             </li>
           ))}
@@ -521,7 +521,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
           </div>
           <Device shot={shots.ar} className="is-hero" />
         </article>
-        <Value visitor={wayfinding.visitor} organiser={wayfinding.organiser} kpi={wayfinding.kpi} />
+        <Value visitor={wayfinding.visitor} organizer={wayfinding.organizer} kpi={wayfinding.kpi} />
 
         {/* Rewards system: split screen, the app on one half and four cards on the other */}
         <article className="bf-game" aria-labelledby="bf-f-game">
@@ -540,7 +540,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
           </div>
           <Device shot={shots.home} className="is-tall" />
         </article>
-        <Value visitor={rewards.visitor} organiser={rewards.organiser} kpi={rewards.kpi} />
+        <Value visitor={rewards.visitor} organizer={rewards.organizer} kpi={rewards.kpi} />
 
         {/* Book signing, crowd management and ratings: three compact cards */}
         <ul className="bf-compact">
@@ -557,7 +557,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
                 <p>{item.text}</p>
                 <ul className="bf-tags" aria-label="Added value and success measure">
                   <li><b>Visitor</b>{item.visitor}</li>
-                  <li className="is-org"><b>Organiser</b>{item.organiser}</li>
+                  <li className="is-org"><b>Organizer</b>{item.organizer}</li>
                   <li className="is-kpi"><b>Measure</b>{item.kpi}</li>
                 </ul>
                 {item.note && <small className="bf-compact-note">{item.note}</small>}
@@ -572,7 +572,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
         <header className="section-head" data-reveal>
           <span className="eyebrow">07 · Admin dashboard</span>
           <h2 id="bf-dashboard">The whole experience, <em>followed in real time</em></h2>
-          <p>Enabling the fair's management team to follow every detail of the digital experience in real time, and to make quick decisions based on real data that help improve organisation and interaction.</p>
+          <p>Enabling the fair's management team to follow every detail of the digital experience in real time, and to make quick decisions based on real data that help improve organization and interaction.</p>
         </header>
         <figure className="bf-dash" data-reveal>
           <Zoomable src={`${BASE}/dashboard.webp`} alt="Admin dashboard: four summary figures with trend lines above a floor plan of the fair, with a heat map that marks the crowded areas in red and yellow" w={2000} h={1203} />
@@ -589,7 +589,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
             </li>
           ))}
         </ol>
-        <Value visitor="Not directly visible, but its effect on the visitor is large in terms of organisation, speed of response and a smooth experience." organiser="One interface to monitor everything: visitor numbers, congestion points, the level of interaction, ratings and more, which lets the organising team make quick decisions and improve performance in real time." />
+        <Value visitor="Not directly visible, but its effect on the visitor is large in terms of organization, speed of response and a smooth experience." organizer="One interface to monitor everything: visitor numbers, congestion points, the level of interaction, ratings and more, which lets the organizing team make quick decisions and improve performance in real time." />
       </section>
 
       {/* 08 Risks and open questions */}
@@ -666,7 +666,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
       <section className="cs-finale">
         <span className="eyebrow">Smart Book Fair · Digital Visitor Experience</span>
         <h2 data-reveal>From a QR scan to <em>a managed fair.</em></h2>
-        <p data-reveal>One experience that guides the visitor and gives organisers a live view of the fair.</p>
+        <p data-reveal>One experience that guides the visitor and gives organizers a live view of the fair.</p>
         <div className="cs-actions" data-reveal>
           <button type="button" className="btn btn-solid" onClick={onBack} data-magnetic><ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" /> Back to portfolio</button>
           <a className="btn btn-line" href="#contact" data-magnetic>Let's talk <ArrowUpRight size={16} strokeWidth={1.6} aria-hidden="true" /></a>

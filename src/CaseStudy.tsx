@@ -17,14 +17,13 @@ const meta = [
   { label: 'Project', value: 'Wijha – Dispatch Engine UX Design' },
   { label: 'Year', value: '2026' },
   { label: 'Role', value: 'UX Designer' },
-  { label: 'Team', value: 'Solo' },
   { label: 'Sector', value: 'Service Ops' },
   { label: 'Status', value: 'Delivered, not yet tested' },
 ];
 
 const summary = [
   { label: 'The problem', text: "Deciding who should handle each work item once it enters the system, and why them." },
-  { label: 'What I did', text: "UX flows, screen specification and interface design, working solo." },
+  { label: 'What I did', text: "UX flows, screen specification and interface design." },
   { label: 'Outcome', text: "Proof of concept delivered. Not yet tested in real operational scenarios." },
 ];
 
@@ -424,7 +423,7 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
       <section className="cs-section mk-role" id="role" aria-labelledby="wj-role">
         <header className="mk-head" data-reveal>
           <span className="eyebrow">02 · My role</span>
-          <h2 id="wj-role">Solo, from a product concept <em>to four PoC screens</em></h2>
+          <h2 id="wj-role">From a product concept <em>to four PoC screens</em></h2>
           <div className="mk-head-aside">
             <p>I aligned with the product team, framed the problem from stakeholder input, explored early directions with AI-assisted tools and shaped the first concept. I did the UX flows, the screen specification and the interface design.</p>
             <More to="fp-process">See the four stages</More>

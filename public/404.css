@@ -1,13 +1,17 @@
-:root { color-scheme: light; }
+@font-face { font-family: Rockstar; src: url("/fonts/rockstar.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("/fonts/dm-sans.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
+:root { color-scheme: dark; }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #f3f3f3; color: #1c1c1a; font-family: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.6; }
-main { width: 100%; max-width: 520px; }
-.code { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #b8492f; }
-h1 { margin: 0 0 12px; font-size: clamp(32px, 8vw, 48px); line-height: 1.05; letter-spacing: -0.04em; }
-p { margin: 0; color: rgba(28, 28, 26, 0.72); }
+html { background: #0b0c0d; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px; background: #0b0c0d; color: #f6f7f2; font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+main { width: 100%; max-width: 560px; }
+.code { margin: 0 0 12px; font: 800 clamp(72px, 22vw, 140px)/0.9 Rockstar, "DM Sans", sans-serif; color: #d6ff3c; }
+h1 { margin: 0 0 12px; font: 800 clamp(30px, 8vw, 48px)/1.05 Rockstar, "DM Sans", sans-serif; text-transform: uppercase; }
+p { margin: 0; color: #bec1bb; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-a { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 24px; border: 1px solid #1c1c1a; border-radius: 0; color: #1c1c1a; font-weight: 500; text-decoration: none; }
-a.solid { background: #1c1c1a; color: #f3f3f3; }
-a:hover { background: #b8492f; border-color: #b8492f; color: #fff; }
-a:focus-visible { outline: 2px solid #b8492f; outline-offset: 3px; }
+a { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 24px; border: 1px solid #ffffff4d; border-radius: 0; color: #f6f7f2; font-weight: 500; text-decoration: none; transition: background-color 200ms, border-color 200ms, color 200ms; }
+a.solid { border-color: #d6ff3c; background: #d6ff3c; color: #0b0c0d; }
+a:hover { border-color: #f6f7f2; background: #f6f7f2; color: #0b0c0d; }
+a:focus-visible { outline: 2px solid #d6ff3c; outline-offset: 3px; }
 .name { margin-top: 40px; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { a { transition: none; } }

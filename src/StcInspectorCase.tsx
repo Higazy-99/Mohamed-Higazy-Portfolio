@@ -555,7 +555,7 @@ export default function StcInspectorCase({ onBack }: { onBack: () => void }) {
               {f.id === 'fp-proto' && (
                 <div id="prototype">
                   <Prototype target={target} />
-                  <p className="cs-note">These are design screens with sample content, so names, dates, ticket numbers and scores are placeholders, not real inspection data.</p>
+                  <p className="cs-note">These are design screens with sample content: the names, dates, ticket numbers and scores are made up, not real inspection data.</p>
                 </div>
               )}
             </div>

@@ -29,8 +29,8 @@ const tours = {
   ],
   'book-fair': [
     ['entry-point', 'Enter the fair', 'The visitor starts at the entrance with a QR scan.'],
-    ['crowd-map', 'Find a quieter route', 'Crowd levels help visitors plan their next stop.'],
-    ['signing-request', 'Join a signing', 'Readers book a time slot for a signing from their phone.'],
+    ['phone-crowd-map', 'Find a quieter route', 'Crowd levels help visitors plan their next stop.'],
+    ['phone-signing-request', 'Join a signing', 'Readers book a time slot for a signing from their phone.'],
     ['dashboard', 'Monitor the venue', 'Organisers see the wider picture across the fair from the dashboard.'],
   ],
 };

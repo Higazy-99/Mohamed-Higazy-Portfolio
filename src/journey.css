@@ -225,7 +225,8 @@
 #main .cs .fd-sub ~ .fd-t { fill: #111; }
 #main .bf-vr :is(h3,h4,.bf-solves,.bf-device-text > span,p) { color: #142113; }
 #main .bf-vr .eyebrow { color: #142113; }
-#main .bf-vr :is(.bf-fhead > span,.bf-vr-pair h4,.bf-fhead .bf-solves,.bf-chips b) { color: #142113; }
+/* Only the step numbers stay dark: they sit on white circles. A wider rule here (its :is() counted as two classes) outranked the light labels on the dark feature card. */
+#main .bf-vr .bf-chips b { color: #142113; }
 #main .cs .fs-goals li > span { color: #111; }
 #main .cs .fd-title { fill: #f6fafb; }
 #main .cs .fd-title.on-dark { fill: #111; }

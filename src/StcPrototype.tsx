@@ -90,9 +90,9 @@ const admin: Tab = {
       { x: 0, y: 140, w: 356, h: 44, to: 'dashboard', label: 'Back to the dashboard' }] },
     { id: 'new-ticket', src: 'a-new-ticket.webp', ...A(2000, 1644), alt: 'New inspection ticket panel: facility, inspection type, priority with its SLA, schedule, inspector with completion rate and active inspections, notes and files, with Save as draft and Publish.', spots: [
       { x: 1855, y: 1578, w: 112, h: 44, to: 'inspections', label: 'Publish the ticket' }, { x: 1272, y: 25, w: 44, h: 44, to: 'inspections', label: 'Close the panel' }] },
-    { id: 'ticket-noncompliant', src: 'a-ticket-noncompliant.webp', ...A(1994, 1848), alt: 'Ticket panel for a non-compliant report: compliance score 32 percent, labelled Not compliant, with a Send warning note button, an activity log and review fields.', spots: [
+    { id: 'ticket-noncompliant', src: 'a-ticket-noncompliant.webp', ...A(1994, 1848), alt: 'Ticket panel for a non-compliant report: compliance score 32 percent, labeled Not compliant, with a Send warning note button, an activity log and review fields.', spots: [
       { x: 1272, y: 25, w: 40, h: 40, to: 'inspections', label: 'Close the panel' }, { x: 1274, y: 969, w: 686, h: 45, label: 'Send warning note (not part of the delivered screens)' }] },
-    { id: 'ticket-compliant', src: 'a-ticket-compliant.webp', ...A(1994, 1848), alt: 'Ticket panel for a compliant report: compliance score 75 percent, labelled Compliant, with an Issue certificate button, an activity log and review fields.', spots: [
+    { id: 'ticket-compliant', src: 'a-ticket-compliant.webp', ...A(1994, 1848), alt: 'Ticket panel for a compliant report: compliance score 75 percent, labeled Compliant, with an Issue certificate button, an activity log and review fields.', spots: [
       { x: 1272, y: 25, w: 40, h: 40, to: 'inspections', label: 'Close the panel' }, { x: 1274, y: 969, w: 686, h: 45, to: 'certificate', label: 'Issue certificate' }] },
     { id: 'certificate', src: 'a-certificate.webp', ...A(2000, 1175), alt: 'Generate certificate panel: certificate type, date, authority, certificate number and valid until, with a Generate certificate button.', spots: [
       { x: 1280, y: 28, w: 300, h: 34, to: 'ticket-compliant', label: 'Back to the ticket' }, { x: 1729, y: 1108, w: 238, h: 44, to: 'inspections', label: 'Generate certificate' }] },
@@ -105,7 +105,7 @@ const admin: Tab = {
         story: 'View a real-time dashboard of active and completed inspections, so that I can monitor daily operational performance.' },
       { screen: 'inspections', title: 'All inspections',
         does: 'Lists every inspection with its inspector, type, status, facility and due date.',
-        decision: 'Colour-coded statuses and tabs for All, Pending and Completed let the admin focus on what needs action.',
+        decision: 'Color-coded statuses and tabs for All, Pending and Completed let the admin focus on what needs action.',
         story: 'Filter inspections by status (New, Assigned, Under Review, Closed), so that I can focus on specific workflow stages.' },
       { screen: 'new-ticket', title: 'Create a ticket',
         does: 'Creates a ticket in one side panel: facility, inspection type, priority with its SLA, schedule, inspector, notes and files.',

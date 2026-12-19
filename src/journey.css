@@ -273,3 +273,13 @@
 .cs-screen-text .rtl-tag { margin: 14px 0 0; }
 .bf-device { position: relative; }
 .bf-device .rtl-tag { position: absolute; top: 18px; left: 50%; z-index: 1; margin: 0; translate: -50% 0; white-space: nowrap; border-color: #ffffff40; background: rgb(11 12 13 / 0.85); color: #f6f7f2; font-size: 11px; pointer-events: none; }
+
+/* "See all" toggle for long tables, maps and story lists */
+.see-all { margin-top: 20px; }
+.see-all-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 18px; border: 1px solid var(--line); border-radius: var(--btn-radius); background: none; color: var(--ink); font: 500 15px var(--display, inherit); cursor: pointer; transition: background-color 200ms, color 200ms, border-color 200ms; }
+.see-all-btn svg { color: var(--accent); transition: rotate 200ms; }
+.see-all-btn[aria-expanded='true'] svg { rotate: 180deg; }
+.see-all-btn:hover { border-color: var(--accent); background: var(--accent); color: #0b0c0d; }
+.see-all-btn:hover svg { color: inherit; }
+.see-all-body { margin-top: 20px; }
+@media (prefers-reduced-motion: reduce) { .see-all-btn, .see-all-btn svg { transition: none; } }

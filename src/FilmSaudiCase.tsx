@@ -1,4 +1,5 @@
 import CaseCover from './CaseCover';
+import { SeeAll } from './SeeAll';
 import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowRight, ArrowUpRight, BadgePercent, Building2, ChevronDown, ChevronLeft, ChevronRight, FileCheck2, MapPin, MoveHorizontal, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -88,10 +89,10 @@ const story = [
 ];
 
 const goals = [
-  { icon: BadgePercent, title: 'Get the incentive', text: 'Learn about the cash rebate and apply to a programme.' },
+  { icon: BadgePercent, title: 'Get the incentive', text: 'Learn about the cash rebate and apply to a program.' },
   { icon: MapPin, title: 'Scout a location', text: 'Find the right place to shoot.' },
   { icon: Building2, title: 'Find a service provider', text: 'Find the companies and crew to work with.' },
-  { icon: FileCheck2, title: 'Get the permits', text: 'Obtain permits and licences, through Abde\'a.' },
+  { icon: FileCheck2, title: 'Get the permits', text: 'Obtain permits and licenses, through Abde\'a.' },
 ];
 
 type Severity = 'High' | 'Medium';
@@ -132,7 +133,7 @@ const findings: Finding[] = [
     heuristics: ['Aesthetic and minimalist design', 'Consistency and standards'],
     issue: 'On the Incentive Program page, the bold red heading and the body text are not clearly separated. On the Daw Feature Film Track page, the description, the requirements and the conditions all look the same, in a plain white block on a black page.',
     impact: 'Users have to read every line to find the key rules, which causes fatigue and slows them down. The Daw page also does not match the look of the main site.',
-    rec: ['Increase the heading size and weight, and use a lighter grey for the body text, to build a clear hierarchy.', 'Align the Daw pages with the dark look and the colour palette of the main site.', 'Use bolder headings and the accent colours for key numbers and rules, with more padding around the text.'],
+    rec: ['Increase the heading size and weight, and use a lighter gray for the body text, to build a clear hierarchy.', 'Align the Daw pages with the dark look and the color palette of the main site.', 'Use bolder headings and the accent colours for key numbers and rules, with more padding around the text.'],
     shots: [
       { src: 'incentive.webp', w: 1440, h: 1000, alt: 'The Incentive Program page with a red heading, a large text block and an image', caption: 'Incentive Program page' },
       { src: 'feature-track.webp', w: 452, h: 250, alt: 'The Feature Film Track terms in a white block on a black page', caption: 'Daw, Feature Film Track' },
@@ -148,7 +149,7 @@ const findings: Finding[] = [
     heuristics: ['Visibility of system status', 'Flexibility and efficiency of use'],
     issue: 'The "Apply for CashBack Program" button is an outlined secondary button, and the content around it is dense.',
     impact: 'The action has no visual priority. Users read through the descriptive text to find the core value, which takes longer and lowers efficiency.',
-    rec: ['Make the button a primary element (solid colour, larger), so it draws the eye and supports quick conversion.', 'Above the main description, add a bulleted or boxed list of the key benefits, such as "Up to 40% cash rebate".'],
+    rec: ['Make the button a primary element (solid color, larger), so it draws the eye and supports quick conversion.', 'Above the main description, add a bulleted or boxed list of the key benefits, such as "Up to 40% cash rebate".'],
     shots: [{ src: 'cashback.webp', w: 419, h: 223, alt: 'The CashBack Program page with an outlined Apply button', caption: 'CashBack Program page' }],
     callouts: [
       { id: 1, x: 65.2, y: 10, w: 19.8, h: 9.5, label: 'Outlined Apply button', rec: 0 },
@@ -211,7 +212,7 @@ const findings: Finding[] = [
   },
   {
     n: 9, title: 'No confirmation after sending the Contact form', area: 'Forms', severity: 'High',
-    heuristics: ['Visibility of system status', 'Help users recognise, diagnose and recover from errors'],
+    heuristics: ['Visibility of system status', 'Help users recognize, diagnose and recover from errors'],
     issue: 'After the user presses Send on the Contact Us form, the system gives no confirmation or feedback.',
     impact: 'The user is left unsure whether the message was received.',
     rec: ['Show a clear, brief success message, such as a toast or inline text above the form, once the message is sent.', 'For high-value forms, send the user to a dedicated "Thank you" page that says what happens next, for example "We will reply within 48 hours".'],
@@ -226,7 +227,7 @@ const findings: Finding[] = [
     heuristics: ['Aesthetic and minimalist design', 'User control and freedom'],
     issue: 'The login form is anchored to the bottom-right of the page.',
     impact: 'The position goes against common web patterns, adds to the cognitive load and breaks the expected flow.',
-    rec: ['Centre the form vertically and horizontally in the main viewport.'],
+    rec: ['Center the form vertically and horizontally in the main viewport.'],
     shots: [{ src: 'login.webp', w: 1440, h: 900, alt: 'The login page with the form in the bottom-right corner over a full-page photo', caption: 'Login page' }],
     callouts: [
       { id: 1, x: 66.5, y: 42, w: 26.8, h: 58, label: 'Login form in the bottom-right corner', rec: 0 },
@@ -236,7 +237,7 @@ const findings: Finding[] = [
 
 const chapters = [
   { id: 'a', stage: 1, label: 'Stage 1', title: 'Arriving on the platform', story: 'First impressions decide whether users find their way. The header and the hero do not say what the site is for, and the FAQ, where users go for answers, has no search.', ids: [1, 2] },
-  { id: 'b', stage: 2, label: 'Stage 2', title: 'Choosing a programme', story: 'Users compare the incentive programmes and check the conditions. The pages that should make this easy are dense, and the main action is easy to miss.', ids: [3, 4] },
+  { id: 'b', stage: 2, label: 'Stage 2', title: 'Choosing a program', story: 'Users compare the incentive programs and check the conditions. The pages that should make this easy are dense, and the main action is easy to miss.', ids: [3, 4] },
   { id: 'c', stage: 3, label: 'Stage 3', title: 'Finding locations and providers', story: 'Scouting is a browsing task. Filters that cannot be reset, and pages that split the text from the images, make it slow.', ids: [5, 6] },
   { id: 'd', stage: 4, label: 'Stage 4', title: 'Moving to permits and other platforms', story: 'Daw and Abde\'a are separate platforms. Users are sent there with no way back, and on Abde\'a the Arabic switch fails in some browsers.', ids: [7, 8] },
   { id: 'e', stage: 0, label: 'All stages', title: 'Forms and feedback', story: 'Across the platform, forms do not talk back: nothing confirms that a message was sent, and the login form sits where users do not expect it.', ids: [9, 10] },
@@ -245,7 +246,7 @@ const chapters = [
 
 const scope = [
   { area: 'Navigation', pages: 'Header navigation, dropdowns, footer, language toggle (AR/EN)', goal: 'Assess consistency in navigation, the clarity of internal versus external links, and the accessibility of core tools.' },
-  { area: 'Incentive Program', pages: 'The Incentive Program page, Cashback, and the Daw pages (terms, application button)', goal: 'Assess how clearly the offer and the application step are organised and presented.' },
+  { area: 'Incentive Program', pages: 'The Incentive Program page, Cashback, and the Daw pages (terms, application button)', goal: 'Assess how clearly the offer and the application step are organized and presented.' },
   { area: 'Discovery', pages: 'Scout locations and Find Service Providers', goal: 'Assess the efficiency and usability of search and filtering, and the clarity of the results.' },
   { area: 'Forms', pages: 'Contact Us form, login and registration', goal: 'Evaluate how the system handles input and data, and how it guides the user when errors occur.' },
 ];
@@ -260,7 +261,6 @@ const tasks = [
 const scale = [
   { level: 'High', text: 'Prevents the user from fulfilling one or more tasks.' },
   { level: 'Medium', text: 'Requires effort from the user and impacts performance.' },
-  { level: 'Low', text: 'May be perceptible to the user, but does not prevent execution or performance.' },
 ];
 
 const themes = [
@@ -272,8 +272,8 @@ const themes = [
 
 const roadmap = [
   { label: 'Fix first', tone: 'High', items: ['Open external platforms in a new tab, or add a permanent way back (07)', 'Confirm every form submission clearly (09)', 'Test the language switch across browsers (08)', 'Rework the header and the hero (01)'] },
-  { label: 'Then', tone: 'Medium', items: ['Give headings, body text and primary actions a clear hierarchy (03, 04)', 'Add Reset, top-placed filters and denser listings (05)', 'Add search and categories to the FAQ (02)', 'Show location text and images together (06)', 'Centre the login form (10)'] },
-  { label: 'Validate', tone: 'Low', items: ['Prioritise the fixes by severity and effort', 'Create design mockups of the recommended changes', 'Implement the High fixes first', 'Schedule the Medium improvements for the next development cycle', 'Run usability testing after implementation'] },
+  { label: 'Then', tone: 'Medium', items: ['Give headings, body text and primary actions a clear hierarchy (03, 04)', 'Add Reset, top-placed filters and denser listings (05)', 'Add search and categories to the FAQ (02)', 'Show location text and images together (06)', 'Center the login form (10)'] },
+  { label: 'Validate', tone: 'Low', items: ['Prioritize the fixes by severity and effort', 'Create design mockups of the recommended changes', 'Implement the High fixes first', 'Schedule the Medium improvements for the next development cycle', 'Run usability testing after implementation'] },
 ];
 
 const refsOf = (text: string) => (text.match(/\((\d{2}(?:, \d{2})*)\)\s*$/)?.[1] ?? '').split(', ').filter(Boolean).map(Number);
@@ -305,7 +305,7 @@ function Badge({ mode }: { mode: 'asis' | 'tobe' }) {
   return <span className={`fs-badge is-${mode}`}>{mode === 'asis' ? 'As-is' : 'To-be'}</span>;
 }
 
-const stageShort: Record<string, string> = { a: 'Arriving', b: 'Programmes', c: 'Locations', d: 'Platforms', e: 'Forms' };
+const stageShort: Record<string, string> = { a: 'Arriving', b: 'Programs', c: 'Locations', d: 'Platforms', e: 'Forms' };
 const stageOf = (n: number) => chapters.find((c) => c.ids.includes(n))!;
 const firstShot = (f: Finding) => f.shots[0];
 
@@ -521,7 +521,7 @@ export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
         <header className="section-head" data-reveal>
           <span className="eyebrow">01 · Context</span>
           <h2 id="fs-context">Four things a filmmaker <em>comes here to do</em></h2>
-          <p>Film Saudi is an initiative of the Saudi Film Commission that supports local and international productions in Saudi Arabia. It brings together the incentive programmes, filming locations and service providers, and it links out to Daw and to Abde'a, the platform for cultural licences and permits.</p>
+          <p>Film Saudi is an initiative of the Saudi Film Commission that supports local and international productions in Saudi Arabia. It brings together the incentive programs, filming locations and service providers, and it links out to Daw and to Abde'a, the platform for cultural licenses and permits.</p>
         </header>
         <ol className="fs-goals" data-reveal>
           {goals.map((g, i) => (
@@ -604,7 +604,7 @@ export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
         <div id="flows-today" hidden={asisView !== 'flows'}>
           <header className="section-head">
             <h2 id="fs-ft">Five paths that work today, <em>and one that is missing</em></h2>
-            <p>Every path starts on the home page and ends with a check on whether the task was completed. Two things stand out: the programme path asks users to apply twice, and there is no path at all for changing account details.</p>
+            <p>Every path starts on the home page and ends with a check on whether the task was completed. Two things stand out: the program path asks users to apply twice, and there is no path at all for changing account details.</p>
           </header>
           <FlowLegend />
           <figure className="fs-figure">
@@ -612,7 +612,7 @@ export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
               <FlowDiagram mode="asis" />
             </ScrollFigure>
             <FlowList mode="asis" />
-            <figcaption>Six paths run in parallel from the home page. In the programme path, users without an account first create one, upload files and verify their data, then log in.</figcaption>
+            <figcaption>Six paths run in parallel from the home page. In the program path, users without an account first create one, upload files and verify their data, then log in.</figcaption>
           </figure>
         </div>
       </section>
@@ -674,18 +674,22 @@ export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
         <header className="section-head" data-reveal>
           <span className="eyebrow">06 · Structure</span>
           <h2 id="fs-ia">One structure, <em>with a clear exit to Abde'a</em></h2>
-          <p>The proposed information architecture organises the platform into nine main tabs, with the sections and sub pages under each. Daw comes inside as a sub page, and Abde'a stays external but clearly marked, so users always know when they are leaving the platform.</p>
+          <p>The proposed information architecture organizes the platform into nine main tabs, with the sections and sub pages under each. Daw comes inside as a sub page, and Abde'a stays external but clearly marked, so users always know when they are leaving the platform.</p>
         </header>
         <ul className="fs-legend" aria-label="Legend" data-reveal>
           <li className="is-page">Main page (tab in the navigation)</li><li className="is-sub">Sub page</li><li className="is-section">Section</li><li className="is-external">External link</li>
         </ul>
         <h3 className="fs-sub" data-reveal><Badge mode="tobe" /> The proposed structure</h3>
-        <figure className="fs-figure fs-ia-fig" data-reveal>
+        <div data-reveal>
+        <SeeAll label="See the full structure">
+        <figure className="fs-figure fs-ia-fig">
           <ScrollFigure label="Proposed structure, scrolls horizontally">
             <IaDiagram data={iaToBe} label="The proposed structure: the home page and its sections, above nine main tabs with their sections and sub pages" />
           </ScrollFigure>
           <IaList data={iaToBe} />
         </figure>
+        </SeeAll>
+        </div>
       </section>
 
       <section className="cs-section" id="next" aria-labelledby="fs-next">

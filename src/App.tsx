@@ -169,7 +169,7 @@ function Cursor() {
   );
 }
 
-/* ---------- Behaviour hooks ---------- */
+/* ---------- Behavior hooks ---------- */
 function useReveal(deps: unknown[]) {
   useEffect(() => {
     const items = document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)');
@@ -447,17 +447,17 @@ function useRoute(initialPath?: string) {
 const stories: Record<string, string> = {
   [STC_PATH]: 'I mapped how a field inspector and an admin share one ticket, from assignment to the final report.',
   [FANID_PATH]: 'I compared four tournaments to design a fan journey from registration to the stadium gate.',
-  [FILM_PATH]: 'I traced where filmmakers get stuck across three platforms and prioritised ten usability findings.',
+  [FILM_PATH]: 'I traced where filmmakers get stuck across three platforms and prioritized ten usability findings.',
   [WIJHA_PATH]: 'I explored how supervisors could review an AI recommendation before assigning work.',
-  [BOOKFAIR_PATH]: 'I connected visitor wayfinding and signing queues with the organiser’s view of crowd levels.',
+  [BOOKFAIR_PATH]: 'I connected visitor wayfinding and signing queues with the organizer’s view of crowd levels.',
 };
 
 const practice = [
   {name: 'Research & benchmarking', path: FANID_PATH, text: 'I compare how existing products handle a task. For Fan-ID, I looked at how tickets, identity checks and transport worked together across four tournaments.'},
-  {name: 'Journey mapping & service design', path: BOOKFAIR_PATH, text: 'I map what a visitor needs alongside the work behind the scenes. At the book fair, that meant connecting a visitor’s route with live crowd information for organisers.'},
+  {name: 'Journey mapping & service design', path: BOOKFAIR_PATH, text: 'I map what a visitor needs alongside the work behind the scenes. At the book fair, that meant connecting a visitor’s route with live crowd information for organizers.'},
   {name: 'Product flows & handoff', path: STC_PATH, text: 'I work through edge cases with developers. At STC, a review revealed that inspectors needed explicit confirmation after sending a violation.'},
   {name: 'UX audits', path: FILM_PATH, text: 'I trace a task across the service, rate blockers by severity and propose fixes. For Film Saudi, four high-severity issues shaped the first round of recommendations.'},
-  {name: 'AI-assisted prototyping', path: '', text: 'I turn proofs of concept into interactive prototypes with AI-assisted coding. I can try a flow, change how it responds to input and test the next version before handoff.'},
+  {name: 'AI-assisted prototyping', path: '', text: 'I turn proofs of concept into interactive prototypes with AI-assisted coding. I can try a flow, change how it responds to input and review the next version before handoff.'},
 ];
 
 type OpenCase = (event: React.MouseEvent<HTMLAnchorElement>) => void;
@@ -691,7 +691,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
         <div data-reveal>
           <h2><Lettering text="About me"/></h2>
           <img className="bio-photo" src="/frames/center.webp" loading="lazy" alt=""/>
-          <a href="/cv.pdf" download>Download CV <Download size={16}/></a>
+          <a href="/cv.pdf" download>Download resume <Download size={16}/></a>
         </div>
         <div data-reveal>
           <p className="reading">{"I’m Mohamed, a UX Designer based in Giza. I’ve spent over three years designing Arabic and English services for government and enterprise teams in Saudi Arabia.".split(' ').map((word, i, words) =>

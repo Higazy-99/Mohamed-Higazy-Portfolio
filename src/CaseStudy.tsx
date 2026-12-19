@@ -32,21 +32,21 @@ const toc = [
 
 const problem = [
   { label: 'Project', text: 'Wijha is a dispatch engine designed to structure how work is assigned to the right resource. It evaluates eligibility, ranks suitable candidates, and supports the final assignment decision through configurable rules and an explainable decision record.' },
-  { label: 'Context', text: 'The assignment step sits between incoming work and the people responsible for handling it. In the existing workflow, supervisors may need to consider operational rules, specialist availability, workload, and work-item requirements before deciding where work should go. The challenge was to turn that judgement into a structured process without removing human control.' },
+  { label: 'Context', text: 'The assignment step sits between incoming work and the people responsible for handling it. In the existing workflow, supervisors may need to consider operational rules, specialist availability, workload, and work-item requirements before deciding where work should go. The challenge was to turn that judgment into a structured process without removing human control.' },
   { label: 'Key finding', text: 'The challenge was not simply choosing a specialist. It was making the assignment logic explicit: who is eligible, how candidates are ranked, what dispatch mode should be used, and why the final decision was made.' },
   { label: 'Users', text: 'The primary user is the distribution supervisor responsible for reviewing candidate recommendations and making or approving the final assignment decision. Administrators also need to configure the rules that shape how those recommendations are generated.' },
   { label: 'Design focus', text: 'The design focused on three things: making assignment reasoning visible, giving operations control over the rules that shape recommendations, and keeping a human decision point when the workflow requires it.' },
 ];
 
 const responsibilities = [
-  { title: 'Work assignment and routing', text: 'Registers incoming work items and routes them to the appropriate specialised team.' },
-  { title: 'Evaluating resource fit', text: 'Assesses specialised experience, current active workload, past performance speed, and skill match.' },
+  { title: 'Work assignment and routing', text: 'Registers incoming work items and routes them to the appropriate specialized team.' },
+  { title: 'Evaluating resource fit', text: 'Assesses specialized experience, current active workload, past performance speed, and skill match.' },
   { title: 'Exceptions and redistribution', text: 'Coordinates overrides due to sudden unavailability, leaves of absence, or potential conflicts of interest.' },
-  { title: 'Monitoring availability', text: 'Tracks active leaves, specialised training schedules, temporary transfers, and current field presence.' },
+  { title: 'Monitoring availability', text: 'Tracks active leaves, specialized training schedules, temporary transfers, and current field presence.' },
 ];
 
 const pains = [
-  { title: 'No consistent mechanism', text: 'Assignment decisions relied on manual judgement rather than a shared, structured mechanism.' },
+  { title: 'No consistent mechanism', text: 'Assignment decisions relied on manual judgment rather than a shared, structured mechanism.' },
   { title: 'Limited traceability', text: 'The reasoning behind candidate selection was difficult to review consistently.' },
   { title: 'Uneven workload', text: 'Availability and current workload could affect assignment decisions across resources.' },
 ];
@@ -58,22 +58,22 @@ const workflow = [
 ];
 
 const stats = [
-  { value: '116', title: 'Locations nationwide', text: 'Branches spread across 116 regions and locations, each with varying specialisation levels.' },
+  { value: '116', title: 'Locations nationwide', text: 'Branches spread across 116 regions and locations, each with varying specialization levels.' },
   { value: '80%', title: 'Core work type', text: 'Most of the distribution workload is tied to one work type, which defined the scope of the first phase.' },
-  { value: '0', title: 'Unified mechanisms', text: 'No standardised distribution rules existed. Every assignment relied entirely on personal judgement.' },
+  { value: '0', title: 'Unified mechanisms', text: 'No standardized distribution rules existed. Every assignment relied entirely on personal judgment.' },
   { value: '18×', title: 'Duration variance', text: 'The gap between the shortest and longest work item is 18-fold, making workload prediction nearly impossible without a system.' },
 ];
 
 const demonstrates = [
   { title: 'Document the decision', text: 'Every assignment carries a reason. The concept shows how the interface can capture accountability without slowing down the supervisor.' },
-  { title: 'Make evaluation visible', text: 'Who was considered, who was excluded, and why, all visible in a single screen. No hidden logic.' },
+  { title: 'Make evaluation visible', text: 'Who was considered, who was excluded, and why, shown together on one screen.' },
   { title: 'Configure the rules', text: 'Eligibility criteria, ranking weights, and dispatch modes live in one screen that operations leads can tune without engineering.' },
   { title: 'Keep human control', text: 'The system recommends. The supervisor decides. The record captures both, so the interface supports trust, not blind automation.' },
 ];
 
 const requirements: { icon: LucideIcon; text: string }[] = [
   { icon: Eye, text: 'See the reasoning behind a recommendation before acting on it' },
-  { icon: ClipboardList, text: 'Turn a manual judgement call into a structured, documented decision' },
+  { icon: ClipboardList, text: 'Turn a manual judgment call into a structured, documented decision' },
   { icon: UserX, text: 'Know who was excluded from consideration, and why' },
   { icon: SlidersHorizontal, text: 'Let operations leads tune rules without engineering support' },
   { icon: ToggleRight, text: 'Keep a way to override a recommendation without leaving the flow' },
@@ -92,8 +92,8 @@ const stages = [
 const decisions: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Eye, title: 'Exclusions stay visible next to the shortlist', text: 'Deleting rejected candidates would delete the evidence for the decision, so they stay on-screen, greyed out, with the rule that excluded them.' },
   { icon: Percent, title: 'Ranking weights must visibly sum to 100%', text: 'Administrators should never wonder whether their changes still add up, so the total stays on screen while sliders move.' },
-  { icon: SlidersHorizontal, title: 'Four dispatch modes, one dial', text: "Auto-Assign, Recommend, Offer and Batch Optimise are framed as one control: the human's role shrinks or grows, but it's never designed out." },
-  { icon: FileCheck, title: "A decision can't submit without a reason", text: 'The reason field is required, not optional, because eventually someone will read the record as one.' },
+  { icon: SlidersHorizontal, title: 'Four dispatch modes, one dial', text: "Auto-Assign, Recommend, Offer and Batch Optimize are framed as one control: the human's role shrinks or grows, but it's never designed out." },
+  { icon: FileCheck, title: "A decision can't submit without a reason", text: 'The reason field is required, so every assignment keeps the reason behind it.' },
 ];
 
 const stack = [
@@ -103,7 +103,7 @@ const stack = [
   { title: 'Apply eligibility', text: 'Determine eligibility criteria' },
   { title: 'Rank candidates', text: 'Evaluate and rank available resources' },
   { title: 'Assignment method', text: 'Auto-Assign or Recommend', accent: true },
-  { title: 'Assign', text: 'Finalise the assignment' },
+  { title: 'Assign', text: 'Finalize the assignment' },
   { title: 'Record decision', text: 'Log the assignment outcome' },
   { title: 'Return result', text: 'Output the final assignment result' },
 ];
@@ -119,18 +119,18 @@ const screens: Screen[] = [
     alt: 'Wijha operations overview: summary tiles, assignment charts, latest decisions and available resources',
     points: [
       { title: 'How work items are assigned', text: 'The ring chart compares automatic assignments with recommendations. The bars show how many work items each region handles.' },
-      { title: 'Specialist availability', text: 'Supervisors can check specialisation, city and current workload before assigning another work item.' },
-      { title: 'Outcomes sit next to volume', text: 'Showing recent decisions alongside active workload builds trust. Supervisors see the system working, not just claiming to.' },
+      { title: 'Specialist availability', text: 'Supervisors can check specialization, city and current workload before assigning another work item.' },
+      { title: 'Outcomes sit next to volume', text: 'Recent decisions sit next to the active workload, so supervisors can check what the system decided, not only how much work it holds.' },
     ],
   },
   {
     id: 'layers',
     title: 'Layer configuration',
-    subtitle: 'Where judgement becomes configuration.',
+    subtitle: 'Where judgment becomes configuration.',
     file: 'layer-configuration',
     alt: 'Wijha dispatch rules and layer configuration: eligibility rules, ranking weights, dispatch mode and decision layers',
     points: [
-      { title: 'Mandatory gates are locked, not just labelled', text: "Conflict-of-interest exclusion isn't a toggle anyone can quietly switch off." },
+      { title: 'Mandatory gates are locked, not just labeled', text: "Conflict-of-interest exclusion isn't a toggle anyone can quietly switch off." },
       { title: 'Preview before save', text: 'A rule change previews its effect before it touches a single live work item.' },
       { title: 'One screen, not a settings maze', text: "Eligibility, ranking, and dispatch mode live together because they're one decision, not three." },
     ],
@@ -156,7 +156,7 @@ const screens: Screen[] = [
     points: [
       { title: 'Reason is required, not optional', text: "A decision can't be submitted without a stated reason attached to it." },
       { title: 'Alternatives stay one click away', text: 'Overriding the recommendation should never feel like leaving the flow.' },
-      { title: 'The summary reads like a record', text: 'Because eventually, someone will read it as one.' },
+      { title: 'The summary reads like a record', text: 'It sets out the chosen person, the alternatives and the reason, so the decision can be reviewed later.' },
     ],
   },
 ];
@@ -173,7 +173,7 @@ const flowNodes: FlowNode[] = [
   { x: 754, y: 138, w: 112, h: 104, title: ['Assignment', 'method'], desc: [], tone: 'hex' },
   { x: 900, y: 46, w: 112, h: 88, title: ['Auto-Assign'], desc: ['System automatically', 'allocates the work'] },
   { x: 900, y: 246, w: 112, h: 88, title: ['Recommend'], desc: ['System provides', 'recommendations'] },
-  { x: 1046, y: 142, w: 112, h: 96, title: ['Assign'], desc: ['Finalise the', 'assignment'] },
+  { x: 1046, y: 142, w: 112, h: 96, title: ['Assign'], desc: ['Finalize the', 'assignment'] },
   { x: 1192, y: 142, w: 112, h: 96, title: ['Record', 'decision'], desc: ['Log the', 'assignment outcome'] },
   { x: 1338, y: 142, w: 112, h: 96, title: ['Return', 'result'], desc: ['Output the final', 'assignment result'], tone: 'end' },
 ];
@@ -305,7 +305,7 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
     <article className="cs" aria-labelledby="cs-title">
       {/* ---- Hero ---- */}
       <header className="cs-hero">
-        <p className="eyebrow">PoC · Dispatch Engine · B2B SaaS</p>
+        <p className="eyebrow">PoC · Dispatch engine · B2B SaaS</p>
         <h1 id="cs-title">Wijha</h1>
         <p className="case-subtitle">Turning operational decisions into explainable assignments.</p>
         <p className="cs-lead">Wijha is an AI-powered dispatch engine that determines who should handle each work item. The AI ranks candidates on eligibility, fit, cost and balance, using the rules and weights that operations configure, while the final decision stays traceable and human-controlled.</p>

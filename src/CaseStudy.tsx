@@ -3,9 +3,10 @@ import CaseCover from './CaseCover';
 import { CaseSummary, useFoldList } from './MobileCase';
 import WijhaWindow, { type ScreenName } from './WijhaWindow';
 import CaseJourney from './CaseJourney';
-import { ArrowLeft, ArrowUpRight, ClipboardList, Eye, FileCheck, Hand, Maximize2, Percent, RefreshCw, ShieldCheck, SlidersHorizontal, ToggleRight, UserX, X, type LucideIcon } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ClipboardList, Eye, FileCheck, Hand, Maximize2, Percent, RefreshCw, ShieldCheck, SlidersHorizontal, ChevronDown, ToggleRight, UserX, X, type LucideIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import './wijha-mobile.css';
+import './case-layers.css';
 
 /* PoC: Wijha, a dispatch engine (PoC delivered).
    Copy is adapted from the original write-up; sector-specific wording is generalised. */
@@ -97,7 +98,7 @@ const stages = [
 ];
 
 const decisions: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: Eye, title: 'Exclusions stay visible next to the shortlist', text: 'Deleting rejected candidates would delete the evidence for the decision, so they stay on-screen, greyed out, with the rule that excluded them.' },
+  { icon: Eye, title: 'Exclusions stay visible next to the shortlist', text: 'Deleting rejected candidates would delete the evidence for the decision, so they stay on screen, in their own list, with the rule that excluded them.' },
   { icon: Percent, title: 'Ranking weights must visibly sum to 100%', text: 'Administrators should never wonder whether their changes still add up, so the total stays on screen while sliders move.' },
   { icon: SlidersHorizontal, title: 'Four dispatch modes, one dial', text: "Auto-Assign, Recommend, Offer and Batch Optimize are framed as one control: the human's role shrinks or grows, but it's never designed out." },
   { icon: FileCheck, title: "A decision can't submit without a reason", text: 'The reason field is required, so every assignment keeps the reason behind it.' },
@@ -150,8 +151,8 @@ const screens: Screen[] = [
     alt: 'Wijha work assignment: ranked eligible candidates, the top candidate profile and excluded candidates',
     points: [
       { title: 'The top candidate gets a full profile card', text: 'The supervisor sees fit, workload, seniority and location before assigning.' },
-      { title: 'Ineligible rows stay visible, greyed', text: 'Excluded candidates stay on screen with the rule that removed them, so the supervisor can check the logic.' },
-      { title: 'Completion rate sits next to workload', text: "Fit isn't just specialty match. It's demonstrated capacity." },
+      { title: 'Excluded candidates stay visible', text: 'Excluded candidates stay on screen with the rule that removed them, so the supervisor can check the logic.' },
+      { title: 'Match score sits next to workload', text: "Each candidate's match score sits beside their active work items, so fit is read together with capacity." },
     ],
   },
   {
@@ -307,12 +308,79 @@ export function Zoomable({ src, alt, w, h, className }: { src: string; alt: stri
   );
 }
 
+/* Wijha in two layers: the story stays open, the original sections fold under "Full process". */
+
+const mkToc = [
+  ['context', 'Context'],
+  ['role', 'My role'],
+  ['decisions-key', 'Decisions'],
+  ['flow', 'The flow'],
+  ['outcome', 'Outcome'],
+  ['process', 'Full process'],
+];
+
+type Pin = { x: number; y: number; note: string };
+type DecShot = { n: string; title: string; text: string; why: string; screen: ScreenName; label: string; pins: Pin[] };
+
+/* The four decisions, shown on the screens where they live. Decisions 02 and 03 share the layer configuration screen. */
+const decShots: DecShot[] = [
+  {
+    n: '01', title: decisions[0].title, text: decisions[0].text, why: demonstrates[1].text,
+    screen: 'work-assignment', label: 'Work assignment · ' + screens[2].subtitle,
+    pins: [
+      { x: 2.4, y: 44.8, note: screens[2].points[0].title },
+      { x: 23, y: 77.6, note: 'Excluded candidates stay on screen with the rule that removed them' },
+      { x: 55, y: 38.4, note: 'Active work items sit next to the match score' },
+    ],
+  },
+  {
+    n: '02 · 03', title: 'Rules operations can tune, inside limits they can see', text: `${decisions[1].text} ${decisions[2].text}`, why: demonstrates[2].text,
+    screen: 'layer-configuration', label: 'Layer configuration · ' + screens[1].subtitle,
+    pins: [
+      { x: 2.4, y: 23.7, note: decisions[1].title },
+      { x: 2.4, y: 64, note: 'The dispatch mode is set here: Recommend is on, Auto-Assign is shown as unavailable' },
+      { x: 40.5, y: 77.2, note: 'The eligibility layer carries a lock; conflict of interest is marked mandatory' },
+    ],
+  },
+  {
+    n: '04', title: decisions[3].title, text: decisions[3].text, why: demonstrates[0].text,
+    screen: 'assignment-decision', label: 'Assignment decision · ' + screens[3].subtitle,
+    pins: [
+      { x: 91.6, y: 87.2, note: screens[3].points[0].title },
+      { x: 2.4, y: 38, note: screens[3].points[1].title },
+      { x: 91.6, y: 49.4, note: screens[3].points[2].title },
+    ],
+  },
+];
+
+const fold = [
+  { id: 'fp-problem', label: 'The problem and the people behind the decision', meta: 'Overview · persona · 4 responsibilities · 3 pain points · 3-step workflow' },
+  { id: 'fp-trust', label: 'What the concept demonstrates and what had to be true', meta: '4 promises of the concept · 8 requirements' },
+  { id: 'fp-process', label: 'From concept to first UX direction', meta: '4 stages, from product alignment to the PoC screens' },
+  { id: 'fp-decisions', label: 'All four decisions', meta: 'The decisions as written, without the screens' },
+  { id: 'fp-stack', label: 'Designing within the stack', meta: '9 steps · upstream and side by side' },
+  { id: 'fp-screens', label: 'Walkthrough and the four screens', meta: 'Guided walkthrough · 4 screens with 12 design notes' },
+];
+
 export default function CaseStudy({ onBack }: { onBack: () => void }) {
   const dutyFold = useFoldList('wj-duty');
   const painFold = useFoldList('wj-pain');
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const setFold = (id: string, value: boolean) => setOpen((o) => ({ ...o, [id]: value }));
+  const allOpen = fold.every((f) => open[f.id]);
+  const reveal = (id: string) => {
+    setFold(id, true);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.getElementById(id)?.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => el.classList.add('is-visible', 'in', 'revealed'));
+      document.getElementById(id)?.scrollIntoView({ block: 'start' });
+    }));
+  };
+  const More = ({ to, children }: { to: string; children: string }) => (
+    <button type="button" className="stc-more mk-more" onClick={() => reveal(to)} data-magnetic>{children} <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></button>
+  );
+  const mkMeta = meta.filter((m) => ['Year', 'Role', 'Team', 'Status'].includes(m.label));
   return (
-    <article className="cs" aria-labelledby="cs-title">
-      {/* ---- Hero ---- */}
+    <article className="cs wijha mk" aria-labelledby="cs-title">
       <header className="cs-hero">
         <p className="eyebrow">PoC · Dispatch engine · B2B SaaS</p>
         <h1 id="cs-title">Wijha</h1>
@@ -320,209 +388,109 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
         <p className="cs-lead">Wijha is an AI-powered dispatch engine that determines who should handle each work item. The AI ranks candidates on eligibility, fit, cost and balance, using the rules and weights that operations configure, while the final decision stays traceable and human-controlled.</p>
         <CaseSummary items={summary}/>
         <dl className="cs-meta">
-          {meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
+          {mkMeta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
         <CaseCover project="wijha"/>
+        <dl className="mk-tldr" aria-label="In short">
+          {summary.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.text}</dd></div>)}
+        </dl>
         <nav className="cs-toc" aria-label="In this PoC">
-          <a href="#walkthrough">Walkthrough</a>
-          {toc.map(([id, label]) => <a key={id} href={`#${id}`} data-magnetic>{label}</a>)}
-          <a href="#outcome">Outcome</a>
+          {mkToc.map(([id, label]) => <a key={id} href={`#${id}`} data-magnetic>{label}</a>)}
         </nav>
+        <p className="mk-read">The story reads in about 5 minutes. The full process is folded at the end.</p>
       </header>
-      <CaseJourney project="wijha"/>
 
-      {/* ---- Problem ---- */}
-      <section className="cs-section" id="overview" aria-labelledby="cs-problem">
-        <div className="cs-two">
-          <div className="cs-left">
-          <header data-reveal>
-            <span className="eyebrow">01 · Overview</span>
-            <h2 id="cs-problem">The <em>problem</em></h2>
-            <p className="cs-sub">Once a work item enters the system, the difficult question is no longer what it is. It is who should handle it, and why them.</p>
-          </header>
-          <figure className="cs-map">
-            <SafeImg src={`${BASE}/map.webp`} alt="Illustrative map showing five operating regions: north, central, east, west and south" width={890} height={745} />
-            <figcaption className="cs-note">Illustrative map. The regions don't show the real coverage.</figcaption>
-          </figure>
+      <section className="cs-section" id="context" aria-labelledby="wj-context">
+        <header className="mk-head" data-reveal>
+          <span className="eyebrow">01 · Context</span>
+          <h2 id="wj-context">Who should handle this, <em>and why them?</em></h2>
+          <div className="mk-head-aside">
+            <p>{problem[1].text}</p>
+            <p className="mk-small">{problem[2].text}</p>
           </div>
-          <dl className="cs-facts" data-reveal>
-            {problem.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.text}</dd></div>)}
-          </dl>
-        </div>
-      </section>
-      {/* ---- Users ---- */}
-      <section className="cs-section" id="users" aria-labelledby="cs-users">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">02 · Who uses Wijha</span>
-          <h2 id="cs-users">The operational role behind <em>the decision</em></h2>
-          <p>Wijha is designed around the people responsible for evaluating recommendations, configuring the rules, and making the final assignment decision.</p>
         </header>
-        <div className="cs-users">
-          <figure className="cs-persona" data-reveal>
-            <SafeImg src={`${BASE}/persona.webp`} alt="Portrait of the fictional distribution supervisor persona" width={900} height={607} />
-            <figcaption>
-              <strong>Distribution Supervisor</strong>
-              <p>Reviews ranked candidates, evaluates the recommendation, and approves or overrides the final assignment decision. The role is responsible for making sure each assignment follows the configured rules and is recorded with a clear reason.</p>
-              <small>Fictional persona created for this concept.</small>
-            </figcaption>
-          </figure>
-          <div className="cs-users-main" data-reveal>
-            <h3>Daily responsibilities</h3>
-            <p className="cs-muted">The core functions this role manages on a day-to-day basis.</p>
-            <ul className="cs-cards">
-              {responsibilities.map((item, index) => (
-                <li key={item.title}><span>{String(index + 1).padStart(2, '0')}</span>{dutyFold.head(index, item.title, 'h4')}<div {...dutyFold.body(index)}><p>{item.text}</p></div></li>
-              ))}
-            </ul>
-          </div>
-          <div className="cs-panel" data-reveal>
-            <h3>Key pain points</h3>
-            <ul className="cs-pains">
-              {pains.map((item, index) => <li key={item.title}>{painFold.head(index, item.title, 'h4')}<div {...painFold.body(index)}><p>{item.text}</p></div></li>)}
-            </ul>
-          </div>
-          <div className="cs-panel" data-reveal>
-            <h3>The 3-step workflow with Wijha</h3>
-            <p className="cs-muted">How the supervisor makes an explainable and reliable assignment using the decision engine.</p>
-            <ol className="cs-flow3">
-              {workflow.map((item, index) => <li key={item.title}><b>{index + 1}</b><div><h4>{item.title}</h4><p>{item.text}</p></div></li>)}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      {/* ---- Scale ---- */}
-      <section className="cs-section" id="impact" aria-labelledby="cs-scale">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">03 · Scale of the challenge</span>
-          <h2 id="cs-scale">Why this problem demanded a system, <em>not a workaround</em></h2>
-          <p>The manual distribution process that this concept was designed to replace. The figures are approximate and reflect the project context.</p>
-        </header>
-        <ul className="cs-stats">
+        <ul className="cs-stats mk-stats">
           {stats.map((item, index) => (
             <li key={item.title} data-reveal style={{ transitionDelay: `${index * 80}ms` }}>
               <strong>{item.value}</strong><h3>{item.title}</h3><p>{item.text}</p>
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* ---- Demonstrates (inverted band) ---- */}
-      <section className="cs-band" aria-labelledby="cs-demo">
-        <div className="cs-band-inner">
-          <span className="eyebrow" data-reveal>04 · What this concept demonstrates</span>
-          <h2 id="cs-demo" data-reveal>One flow. Every decision explainable.</h2>
-          <p className="cs-band-sub" data-reveal>This PoC demonstrates that a transparent, traceable assignment process can be designed end to end without disrupting the existing workflow.</p>
-          <ul className="cs-band-list">
-            {demonstrates.map((item, index) => (
-              <li key={item.title} data-reveal style={{ transitionDelay: `${index * 80}ms` }}>
-                <span>{String(index + 1).padStart(2, '0')}</span><h3>{item.title}</h3><p>{item.text}</p>
-              </li>
-            ))}
-          </ul>
+        <div className="mk-foot" data-reveal>
+          <p>The figures are approximate and reflect the project context. The supervisor reviews the recommendation and makes the final call; administrators configure the rules behind it.</p>
+          <More to="fp-problem">See the users and their pain points</More>
         </div>
       </section>
 
-      {/* ---- Requirements ---- */}
-      <section className="cs-section" id="requirements" aria-labelledby="cs-req">
-        <div className="cs-two is-sticky">
-          <header data-reveal>
-            <span className="eyebrow">05 · What had to be true</span>
-            <h2 id="cs-req">The requirements that <em>couldn't be traded away</em></h2>
-            <p className="cs-sub">These were the constraints that shaped every screen. They were not feature requests. They were the minimum conditions required for trust.</p>
-          </header>
-          <ul className="cs-req">
-            {requirements.map(({ icon: Icon, text }, index) => (
-              <li key={text} data-reveal style={{ transitionDelay: `${(index % 2) * 80}ms` }}>
-                <span className="cs-req-icon"><Icon size={22} strokeWidth={1.5} aria-hidden="true" /></span>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-      {/* ---- Process ---- */}
-      <section className="cs-section" id="process" aria-labelledby="cs-process">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">06 · From concept to first UX direction</span>
-          <h2 id="cs-process">How the product concept became <em>a first UX direction</em></h2>
-          <p>Before designing the screens, I worked through four stages: aligning with the product team, framing the problem from stakeholder input, exploring early directions with AI-assisted tools, and shaping the first concept for the PoC.</p>
+      <section className="cs-section mk-role" id="role" aria-labelledby="wj-role">
+        <header className="mk-head" data-reveal>
+          <span className="eyebrow">02 · My role</span>
+          <h2 id="wj-role">Solo, from a product concept <em>to four PoC screens</em></h2>
+          <div className="mk-head-aside">
+            <p>I aligned with the product team, framed the problem from stakeholder input, explored early directions with AI-assisted tools and shaped the first concept. I did the UX flows, the screen specification and the interface design.</p>
+            <More to="fp-process">See the four stages</More>
+          </div>
         </header>
-        <ol className="cs-stages">
-          {stages.map((item, index) => (
-            <li key={item.title} data-reveal style={{ transitionDelay: `${index * 90}ms` }}>
-              <span>{String(index + 1).padStart(2, '0')}</span><h3>{item.title}</h3><p>{item.text}</p>
+        <ol className="mk-chain" data-reveal aria-label="From concept to screens">
+          {[['4', 'Stages', 'concept to first direction'], ['8', 'Requirements', 'that could not be traded away'], ['4', 'Design decisions', 'from how the engine works'], ['4', 'PoC screens', 'one slice of the flow each']].map(([n, l, sub]) => (
+            <li key={l}><b>{n}</b><span>{l}</span><small>{sub}</small></li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="cs-section mk-decs" id="decisions-key" aria-labelledby="wj-decs">
+        <header className="mk-head" data-reveal>
+          <span className="eyebrow">03 · Key decisions</span>
+          <h2 id="wj-decs">Four decisions that shaped <em>the core experience</em></h2>
+          <div className="mk-head-aside">
+            <p>Each decision came from the way the dispatch engine works, not from a UI convention. The screens show where each one lives.</p>
+            <More to="fp-trust">See the eight requirements</More>
+          </div>
+        </header>
+        <ol className="mk-dec">
+          {decShots.map((d, index) => (
+            <li key={d.n} className={`mk-find${index % 2 ? ' is-flip' : ''}`}>
+              <div className="mk-dec-txt" data-reveal>
+                <span className="mk-dec-n">{d.n}</span>
+                <h3>{d.title}</h3>
+                <p className="mk-we">{d.text}</p>
+                <dl className="mk-why"><div><dt>What it gives the team</dt><dd>{d.why}</dd></div></dl>
+              </div>
+              <div className="mk-stage is-one" data-reveal>
+                <figure>
+                  <figcaption className="mk-shot-label">{d.label}</figcaption>
+                  <div className="mk-wwin">
+                    <WijhaWindow file={d.screen} alt={screens.find((s) => s.file === d.screen)!.alt}/>
+                    <span className="mk-wpins" aria-hidden="true">
+                      {d.pins.map((p, i) => <i key={p.note} className="mk-pin" style={{ left: `${p.x}%`, top: `${p.y}%` }}>{i + 1}</i>)}
+                    </span>
+                  </div>
+                  <ol className="mk-pin-notes">
+                    {d.pins.map((p, i) => <li key={p.note}><b aria-hidden="true">{i + 1}</b>{p.note}</li>)}
+                  </ol>
+                </figure>
+              </div>
             </li>
           ))}
         </ol>
       </section>
 
-      {/* ---- Decisions ---- */}
-      <section className="cs-section" id="decisions" aria-labelledby="cs-decisions">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">07 · Key design decisions</span>
-          <h2 id="cs-decisions">Four decisions that shaped <em>the core experience</em></h2>
-          <p>Each decision came directly from the way the dispatch engine works, rather than being imposed as a UI convention.</p>
-        </header>
-        <ul className="cs-decisions">
-          {decisions.map(({ icon: Icon, title, text }, index) => (
-            <li key={title} data-reveal style={{ transitionDelay: `${index * 80}ms` }}>
-              <div className="cs-dec-top"><span className="cs-dec-icon"><Icon size={22} strokeWidth={1.5} aria-hidden="true" /></span><b>{String(index + 1).padStart(2, '0')}</b></div>
-              <h3>{title}</h3><p>{text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-      {/* ---- Stack (user flow) ---- */}
-      <section className="cs-section" aria-labelledby="cs-stack">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">08 · Designing within the stack</span>
-          <h2 id="cs-stack">Wijha had to fit the existing operational stack, <em>not compete with it</em></h2>
-          <p>The end-to-end flow, from the moment a work item arrives to the moment the result returns to the client system.</p>
+      <section className="cs-section" id="flow" aria-labelledby="wj-flow">
+        <header className="mk-head" data-reveal>
+          <span className="eyebrow">04 · The flow</span>
+          <h2 id="wj-flow">A decision layer <em>inside the existing stack</em></h2>
+          <div className="mk-head-aside">
+            <p>The client system stays the system of record. Wijha adds the step that decides who handles each work item and why, then returns the result.</p>
+            <More to="fp-screens">Walk through the four screens</More>
+          </div>
         </header>
         <div className="cs-flow" data-reveal tabIndex={0} role="region" aria-label="User flow diagram, scrolls sideways"><FlowDiagram /></div>
         <p className="cs-note" data-reveal>The flow shows two of the four dispatch modes, Auto-Assign and Recommend.</p>
-        <ol className="cs-stack" data-reveal tabIndex={0} aria-label="How Wijha routes a work item, scrolls sideways">
-          {stack.map((item, index) => (
-            <li key={item.title} className={item.accent ? 'is-accent' : undefined}>
-              <span>{index + 1}</span><h4>{item.title}</h4><p>{item.text}</p>
-            </li>
-          ))}
-        </ol>
         <FlowStepper />
-        <div className="cs-two-cols" data-reveal>
-          <div><h3>Upstream</h3><p>The client system provides the work item and available context Wijha needs, so supervisors do not have to re-enter information already captured upstream.</p></div>
-          <div><h3>Side by side</h3><p>Existing client systems remain the systems of record. Wijha adds the decision layer that determines who should handle each work item and why.</p></div>
-        </div>
       </section>
-      {/* ---- Screens ---- */}
-      <section className="cs-section cs-screens-intro" id="screens" aria-labelledby="cs-screens">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">09 · The four screens</span>
-          <h2 id="cs-screens">The flow, <em>made visible</em></h2>
-          <p>Each screen carries one slice of the dispatch flow. Select a screen to enlarge it.</p>
-        </header>
-      </section>
-      <div className="cs-screens">
-        {screens.map((screen, index) => (
-          <section key={screen.id} className={`cs-screen${index % 2 ? ' is-inverted' : ''}`} aria-labelledby={`cs-${screen.id}`}>
-            <div className="cs-screen-inner">
-              <div className="cs-screen-text" data-reveal>
-                <span>{String(index + 1).padStart(2, '0')} / 04</span>
-                <h3 id={`cs-${screen.id}`}>{screen.title}</h3>
-                <p className="cs-screen-sub">{screen.subtitle}</p>
-                <RtlTag/>
-                <ul className="cs-points">
-                  {screen.points.map((point) => <li key={point.title}><h4>{point.title}</h4><p>{point.text}</p></li>)}
-                </ul>
-              </div>
-              <div className="cs-screen-shot"><WijhaWindow file={screen.file} alt={screen.alt}/></div>
-            </div>
-          </section>
-        ))}
-      </div>
-      {/* ---- Close ---- */}
+
       <section id="outcome" className="cs-section cs-close">
+        <span className="eyebrow mk-ch">05 · Outcome</span>
         <div className="cs-panel is-dark" data-reveal>
           <span className="eyebrow">My contribution</span>
           <p>UX flows, screen specification, and interface design for the Wijha PoC, translating a decision engine into an operational flow where supervisors can review recommendations, override when needed, and leave a traceable decision.</p>
@@ -531,6 +499,176 @@ export default function CaseStudy({ onBack }: { onBack: () => void }) {
           <span className="eyebrow">What I'd take forward</span>
           <p>The next step would be to validate the decision flow with real operational scenarios, especially edge cases where eligibility rules remove the entire shortlist or require an alternative path.</p>
         </div>
+      </section>
+
+      <section className="mk-process" id="process" aria-labelledby="wj-process">
+        <header className="section-head">
+          <span className="eyebrow">Full process</span>
+          <h2 id="wj-process">Everything behind <em>the story</em></h2>
+          <p>The original sections, unchanged. Open what you want to check.</p>
+          <button type="button" className="btn btn-line mk-all" onClick={() => setOpen(Object.fromEntries(fold.map((f) => [f.id, !allOpen])))} data-magnetic>{allOpen ? 'Close all' : 'Open all'}</button>
+        </header>
+        {fold.map((f, i) => (
+          <details key={f.id} id={f.id} className="mk-fold" open={!!open[f.id]} onToggle={(e) => setFold(f.id, (e.currentTarget as HTMLDetailsElement).open)}>
+            <summary>
+              <span className="mk-letter">{String.fromCharCode(65 + i)}</span>
+              <span className="mk-sum"><b>{f.label}</b><small>{f.meta}</small></span>
+              <span className="mk-plus" aria-hidden="true">+</span>
+            </summary>
+            <div className="mk-in">
+              {f.id === 'fp-problem' && (<>
+                <section className="cs-section" id="overview" aria-labelledby="cs-problem">
+                  <div className="cs-two">
+                    <div className="cs-left">
+                      <header data-reveal>
+                        <h2 id="cs-problem">The <em>problem</em></h2>
+                        <p className="cs-sub">Once a work item enters the system, the difficult question is no longer what it is. It is who should handle it, and why them.</p>
+                      </header>
+                      <figure className="cs-map">
+                        <SafeImg src={`${BASE}/map.webp`} alt="Illustrative map showing five operating regions: north, central, east, west and south" width={890} height={745} />
+                        <figcaption className="cs-note">Illustrative map. The regions don't show the real coverage.</figcaption>
+                      </figure>
+                    </div>
+                    <dl className="cs-facts" data-reveal>
+                      {problem.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.text}</dd></div>)}
+                    </dl>
+                  </div>
+                </section>
+                <section className="cs-section" id="users" aria-labelledby="cs-users">
+                  <header className="section-head" data-reveal>
+                    <h2 id="cs-users">The operational role behind <em>the decision</em></h2>
+                    <p>Wijha is designed around the people responsible for evaluating recommendations, configuring the rules, and making the final assignment decision.</p>
+                  </header>
+                  <div className="cs-users">
+                    <figure className="cs-persona" data-reveal>
+                      <SafeImg src={`${BASE}/persona.webp`} alt="Portrait of the fictional distribution supervisor persona" width={900} height={607} />
+                      <figcaption>
+                        <strong>Distribution Supervisor</strong>
+                        <p>Reviews ranked candidates, evaluates the recommendation, and approves or overrides the final assignment decision. The role is responsible for making sure each assignment follows the configured rules and is recorded with a clear reason.</p>
+                        <small>Fictional persona created for this concept.</small>
+                      </figcaption>
+                    </figure>
+                    <div className="cs-users-main" data-reveal>
+                      <h3>Daily responsibilities</h3>
+                      <p className="cs-muted">The core functions this role manages on a day-to-day basis.</p>
+                      <ul className="cs-cards">
+                        {responsibilities.map((item, index) => (
+                          <li key={item.title}><span>{String(index + 1).padStart(2, '0')}</span>{dutyFold.head(index, item.title, 'h4')}<div {...dutyFold.body(index)}><p>{item.text}</p></div></li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="cs-panel" data-reveal>
+                      <h3>Key pain points</h3>
+                      <ul className="cs-pains">
+                        {pains.map((item, index) => <li key={item.title}>{painFold.head(index, item.title, 'h4')}<div {...painFold.body(index)}><p>{item.text}</p></div></li>)}
+                      </ul>
+                    </div>
+                    <div className="cs-panel" data-reveal>
+                      <h3>The 3-step workflow with Wijha</h3>
+                      <p className="cs-muted">How the supervisor makes an explainable and reliable assignment using the decision engine.</p>
+                      <ol className="cs-flow3">
+                        {workflow.map((item, index) => <li key={item.title}><b>{index + 1}</b><div><h4>{item.title}</h4><p>{item.text}</p></div></li>)}
+                      </ol>
+                    </div>
+                  </div>
+                </section>
+              </>)}
+              {f.id === 'fp-trust' && (<>
+                <section className="cs-band" aria-labelledby="cs-demo">
+                  <div className="cs-band-inner">
+                    <h2 id="cs-demo" data-reveal>One flow. Every decision explainable.</h2>
+                    <p className="cs-band-sub" data-reveal>This PoC demonstrates that a transparent, traceable assignment process can be designed end to end without disrupting the existing workflow.</p>
+                    <ul className="cs-band-list">
+                      {demonstrates.map((item, index) => (
+                        <li key={item.title} data-reveal><span>{String(index + 1).padStart(2, '0')}</span><h3>{item.title}</h3><p>{item.text}</p></li>
+                      ))}
+                    </ul>
+                  </div>
+                </section>
+                <section className="cs-section" id="requirements" aria-labelledby="cs-req">
+                  <div className="cs-two">
+                    <header data-reveal>
+                      <h2 id="cs-req">The requirements that <em>couldn't be traded away</em></h2>
+                      <p className="cs-sub">These were the constraints that shaped every screen. They were not feature requests. They were the minimum conditions required for trust.</p>
+                    </header>
+                    <ul className="cs-req">
+                      {requirements.map(({ icon: Icon, text }) => (
+                        <li key={text} data-reveal><span className="cs-req-icon"><Icon size={22} strokeWidth={1.5} aria-hidden="true" /></span><p>{text}</p></li>
+                      ))}
+                    </ul>
+                  </div>
+                </section>
+              </>)}
+              {f.id === 'fp-process' && (
+                <section className="cs-section" id="process-stages" aria-labelledby="cs-process">
+                  <header className="section-head" data-reveal>
+                    <h2 id="cs-process">How the product concept became <em>a first UX direction</em></h2>
+                    <p>Before designing the screens, I worked through four stages: aligning with the product team, framing the problem from stakeholder input, exploring early directions with AI-assisted tools, and shaping the first concept for the PoC.</p>
+                  </header>
+                  <ol className="cs-stages">
+                    {stages.map((item, index) => (
+                      <li key={item.title} data-reveal><span>{String(index + 1).padStart(2, '0')}</span><h3>{item.title}</h3><p>{item.text}</p></li>
+                    ))}
+                  </ol>
+                </section>
+              )}
+              {f.id === 'fp-decisions' && (
+                <section className="cs-section" id="decisions" aria-labelledby="cs-decisions">
+                  <header className="section-head" data-reveal>
+                    <h2 id="cs-decisions">Four decisions that shaped <em>the core experience</em></h2>
+                    <p>Each decision came directly from the way the dispatch engine works, rather than being imposed as a UI convention.</p>
+                  </header>
+                  <ul className="cs-decisions">
+                    {decisions.map(({ icon: Icon, title, text }, index) => (
+                      <li key={title} data-reveal>
+                        <div className="cs-dec-top"><span className="cs-dec-icon"><Icon size={22} strokeWidth={1.5} aria-hidden="true" /></span><b>{String(index + 1).padStart(2, '0')}</b></div>
+                        <h3>{title}</h3><p>{text}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {f.id === 'fp-stack' && (
+                <section className="cs-section" aria-labelledby="cs-stack">
+                  <header className="section-head" data-reveal>
+                    <h2 id="cs-stack">Wijha had to fit the existing operational stack, <em>not compete with it</em></h2>
+                    <p>The end-to-end flow, from the moment a work item arrives to the moment the result returns to the client system.</p>
+                  </header>
+                  <ol className="cs-stack" data-reveal tabIndex={0} aria-label="How Wijha routes a work item, scrolls sideways">
+                    {stack.map((item, index) => (
+                      <li key={item.title} className={item.accent ? 'is-accent' : undefined}><span>{index + 1}</span><h4>{item.title}</h4><p>{item.text}</p></li>
+                    ))}
+                  </ol>
+                  <div className="cs-two-cols" data-reveal>
+                    <div><h3>Upstream</h3><p>The client system provides the work item and available context Wijha needs, so supervisors do not have to re-enter information already captured upstream.</p></div>
+                    <div><h3>Side by side</h3><p>Existing client systems remain the systems of record. Wijha adds the decision layer that determines who should handle each work item and why.</p></div>
+                  </div>
+                </section>
+              )}
+              {f.id === 'fp-screens' && open[f.id] && (<>
+                <CaseJourney project="wijha"/>
+                <div className="cs-screens">
+                  {screens.map((screen, index) => (
+                    <section key={screen.id} className={`cs-screen${index % 2 ? ' is-inverted' : ''}`} aria-labelledby={`cs-${screen.id}`}>
+                      <div className="cs-screen-inner">
+                        <div className="cs-screen-text" data-reveal>
+                          <span>{String(index + 1).padStart(2, '0')} / 04</span>
+                          <h3 id={`cs-${screen.id}`}>{screen.title}</h3>
+                          <p className="cs-screen-sub">{screen.subtitle}</p>
+                          <RtlTag/>
+                          <ul className="cs-points">
+                            {screen.points.map((point) => <li key={point.title}><h4>{point.title}</h4><p>{point.text}</p></li>)}
+                          </ul>
+                        </div>
+                        <div className="cs-screen-shot"><WijhaWindow file={screen.file} alt={screen.alt}/></div>
+                      </div>
+                    </section>
+                  ))}
+                </div>
+              </>)}
+            </div>
+          </details>
+        ))}
       </section>
 
       <section className="cs-finale">

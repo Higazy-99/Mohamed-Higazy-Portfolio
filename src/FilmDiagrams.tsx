@@ -125,7 +125,7 @@ export function JourneyMap({ mode }: { mode: 'asis' | 'tobe' }) {
   const ids = (kind: 'd' | 'c', i: number) => detailIdx.map((ri) => `${uid}-${kind}-${ri}-${i}`).join(' ');
   const toggleBtn = (i: number, kind: 'd' | 'c') => (
     <button type="button" className="jm-btn" aria-expanded={open[i]} aria-controls={ids(kind, i)} onClick={() => toggle(i)} data-magnetic>
-      {open[i] ? 'Hide details' : 'Show details'}<ChevronDown size={16} strokeWidth={1.8} aria-hidden="true" />
+      {open[i] ? 'Hide details' : 'Show details'}<span className="sr-only"> for {stages[i].name}</span><ChevronDown size={16} strokeWidth={1.8} aria-hidden="true" />
     </button>
   );
   return (

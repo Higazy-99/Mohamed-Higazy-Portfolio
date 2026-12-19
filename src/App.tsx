@@ -32,21 +32,22 @@ const BEHANCE = 'https://www.behance.net/mohamedhigazy92';
 type Point = { x: number; y: number };
 
 /* ---------- Content ---------- */
+/* w and h are each file's own size. Logos are drawn at the same visual area, so a wide wordmark is not smaller than a round emblem. */
 const clients = [
-  { name: 'Ministry of Culture', src: '/logos/ministry-of-culture.webp', h: 62, w: 98 },
-  { name: 'stc', src: '/logos/stc.svg', h: 38, w: 76 },
-  { name: 'Expo 2030 Riyadh', src: '/logos/expo-2030.webp', h: 74, w: 40 },
-  { name: 'TAM', src: '/logos/tam.webp', h: 40, w: 115 },
-  { name: 'Diriyah Company', src: '/logos/diriyah.webp', h: 72, w: 72 },
-  { name: 'Golf Saudi', src: '/logos/golf-saudi.webp', h: 60, w: 82 },
-  { name: 'Misk Foundation', src: '/logos/misk.webp', h: 58, w: 115 },
-  { name: 'Tarjim Initiative', src: '/logos/tarjim.webp', h: 70, w: 190 },
-  { name: 'King Salman Foundation', src: '/logos/king-salman-foundation.webp', h: 66, w: 80 },
-  { name: 'Literature, Publishing & Translation Commission', src: '/logos/lptc.webp', h: 56, w: 134 },
-  { name: 'Film Commission', src: '/logos/film-commission.webp', h: 40, w: 199 },
-  { name: 'Jameel Finance', src: '/logos/jameel-finance.webp', h: 64, w: 78 },
-  { name: 'Hawi', src: '/logos/hawi.webp', h: 44, w: 170 },
-  { name: 'innovaDigits', src: '/logos/innovadigits.webp', h: 34, w: 207 },
+  { name: 'Ministry of Culture', src: '/logos/ministry-of-culture.webp', w: 197, h: 124 },
+  { name: 'stc', src: '/logos/stc.svg', w: 1000, h: 500 },
+  { name: 'Expo 2030 Riyadh', src: '/logos/expo-2030.webp', w: 80, h: 148 },
+  { name: 'TAM', src: '/logos/tam.webp', w: 230, h: 80 },
+  { name: 'Diriyah Company', src: '/logos/diriyah.webp', w: 144, h: 144 },
+  { name: 'Golf Saudi', src: '/logos/golf-saudi.webp', w: 163, h: 120 },
+  { name: 'Misk Foundation', src: '/logos/misk.webp', w: 230, h: 116 },
+  { name: 'Tarjim Initiative', src: '/logos/tarjim.webp', w: 380, h: 140 },
+  { name: 'King Salman Foundation', src: '/logos/king-salman-foundation.webp', w: 160, h: 132 },
+  { name: 'Literature, Publishing & Translation Commission', src: '/logos/lptc.webp', w: 267, h: 112 },
+  { name: 'Film Commission', src: '/logos/film-commission.webp', w: 328, h: 66 },
+  { name: 'Jameel Finance', src: '/logos/jameel-finance.webp', w: 156, h: 128 },
+  { name: 'Hawi', src: '/logos/hawi.webp', w: 339, h: 88 },
+  { name: 'innovaDigits', src: '/logos/innovadigits.webp', w: 414, h: 68 },
 ];
 
 
@@ -307,7 +308,7 @@ function ScrollProgress() {
 }
 
 /* ---------- Small components ---------- */
-function TestiQuote({ text, limit = 400 }: { text: string; limit?: number }) {
+function TestiQuote({ text, who, limit = 400 }: { text: string; who: string; limit?: number }) {
   const [open, setOpen] = useState(false);
   const quoteId = useId();
   const long = text.length > limit;
@@ -316,7 +317,7 @@ function TestiQuote({ text, limit = 400 }: { text: string; limit?: number }) {
       <blockquote id={quoteId} className={long && !open ? 'is-clamped' : undefined}><p>{text}</p></blockquote>
       {long && (
         <button type="button" className="testi-more" aria-expanded={open} aria-controls={quoteId} onClick={() => setOpen((value) => !value)}>
-          {open ? 'Show less' : 'Read more'}
+          {open ? 'Show less' : 'Read more'}<span className="sr-only"> of {who}’s recommendation</span>
         </button>
       )}
     </>
@@ -385,7 +386,7 @@ function Testimonials() {
         onPointerCancel={() => drag.current = null}>
         {testimonials.map((item,i) => <figure key={item.name} data-current={stacked || active===i} inert={!stacked && active!==i} aria-roledescription={stacked ? undefined : 'slide'} aria-label={stacked ? undefined : `${i+1} of ${testimonials.length}`}>
           <div className="voice-head"><span aria-hidden="true">“</span><small>0{i+1} / 0{testimonials.length}</small></div>
-          <TestiQuote text={item.quote} limit={stacked ? 220 : 400}/>
+          <TestiQuote text={item.quote} who={item.name} limit={stacked ? 220 : 400}/>
           <figcaption><strong>{item.name}</strong>{item.role}<p className="recommendation-relation">{item.relation}</p></figcaption>
         </figure>)}
       </div>
@@ -535,16 +536,26 @@ function WorkGallery({ openCase }: { openCase: OpenCase }) {
             <button key={title} aria-pressed={i === active} aria-label={title} onClick={() => jump(i)}>0{i+1}<span> &nbsp; {title}</span></button>)}
         </div>}
       </div>
+      {/* Snap points, one per project, at the scroll position where that project is fully in view (the same spot jump() uses). */}
+      {pinned && highlights.map(({ path }, i) => <span key={path} className="snap-mark" aria-hidden="true" style={{top: `calc((100% - 100svh) * ${(i + .5) / count})`}}/>)}
     </div>
   );
 }
+
+/* One list for the header, the floating bar and the drawer, in the order the sections appear on the page. */
+const homeSections = [
+  { id: 'work', label: 'Work' },
+  { id: 'about', label: 'About' },
+  { id: 'process', label: 'How I work' },
+  { id: 'testimonials', label: 'Testimonials' },
+  { id: 'contact', label: 'Contact' },
+];
 
 function FloatingNav({ openMenu }: { openMenu: () => void }) {
   const [section, setSection] = useState('');
   const dock = useRef<HTMLElement>(null);
   /* the same hide-on-scroll-down as the case pages, so the bar never sits over the text on a phone */
   useNavAutoHide(dock, true);
-  const destinations = ['Work','About','Process','Testimonials','Contact'];
   useEffect(() => {
     const nodes = document.querySelectorAll('.studio > section:not(.stage), .studio-contact');
     const update = () => {
@@ -565,18 +576,21 @@ function FloatingNav({ openMenu }: { openMenu: () => void }) {
   }, []);
   return <nav ref={dock} aria-label="Quick navigation" className="dock" inert={!section}>
     <a href="#top" aria-label="Back to top"><HMark/></a>
-    {destinations.map(name => <a key={name} href={'#'+name.toLowerCase()} aria-current={section === name.toLowerCase() ? 'location' : undefined}>{name}</a>)}
+    {homeSections.map(({ id, label }) => <a key={id} href={'#'+id} aria-current={section === id ? 'location' : undefined}>{label}</a>)}
     <button onClick={openMenu} aria-label="Open navigation"><Menu size={20}/></button>
   </nav>;
 }
 
+/* The hero strip starts one project in, so the first project is not shown twice in a row (strip, then Selected work). */
+const featured = [...highlights.slice(1), highlights[0]];
+
 function Home({ navigate }: { navigate: (path: string) => void }) {
   const [index, setIndex] = useState(0);
   const [method, setMethod] = useState(0);
-  const current = highlights[index];
+  const current = featured[index];
   const menu = useRef<HTMLDialogElement>(null);
   const start = useRef<number | null>(null);
-  const move = (direction: number) => setIndex(i => (i + direction + highlights.length) % highlights.length);
+  const move = (direction: number) => setIndex(i => (i + direction + featured.length) % featured.length);
   const openCase = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -590,7 +604,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
     document.startViewTransition(() => navigate(to));
   };
   const links = <>
-    <a href="#top">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#process">Process</a><a href="#contact">Contact</a>
+    <a href="#top">Home</a>{homeSections.map(({ id, label }) => <a key={id} href={'#'+id}>{label}</a>)}
   </>;
   return (
     <main id="main" tabIndex={-1} className="studio">
@@ -606,7 +620,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
         </aside>
         <dialog className="drawer" ref={menu} aria-label="Navigation" onClick={() => menu.current?.close()}>
           <button aria-label="Close menu"><X /></button>
-          <nav>{links}<a href="#testimonials">Testimonials</a><a href="/cv.pdf?v=2" target="_blank" rel="noreferrer">Resume ↗</a></nav>
+          <nav>{links}<a href="/cv.pdf?v=2" target="_blank" rel="noreferrer">Resume ↗</a></nav>
         </dialog>
         <header className="mast">
           <a className="wordmark" href="#top" aria-label="Higazy home"><HMark />IGAZY<span>.</span></a>
@@ -663,7 +677,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
           }}>
           <div className="paging">
             <span>Featured work</span>
-            <div><b>0{index+1}</b><i><em style={{width: (index+1)*100/highlights.length + '%'}}/></i>{String(highlights.length).padStart(2, '0')}</div>
+            <div><b>0{index+1}</b><i><em style={{width: (index+1)*100/featured.length + '%'}}/></i>{String(featured.length).padStart(2, '0')}</div>
           </div>
           <a className="spot" href={current.path} onClick={openCase} aria-live="polite">
             <picture key={current.path}>
@@ -707,7 +721,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
         <div className="partners">
           <h3>Teams I’ve worked with</h3>
           <ul data-reveal>{clients.map((client, i) =>
-            <li key={client.name} style={{transitionDelay: (i % 7) * 65 + "ms"}}><img loading="lazy" src={client.src} alt={client.name}/></li>)}</ul>
+            <li key={client.name} style={{transitionDelay: (i % 7) * 65 + "ms", '--logo-h': Math.min(58, Math.round(Math.sqrt(2300 * client.h / client.w)))} as React.CSSProperties}><img loading="lazy" src={client.src} alt={client.name} width={client.w} height={client.h}/></li>)}</ul>
         </div>
       </section>
       <section id="process" className="practice">

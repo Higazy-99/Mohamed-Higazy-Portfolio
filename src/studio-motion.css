@@ -99,7 +99,8 @@
   .journey .screen-preview:hover span { transform:scale(1.1); }
   .case-page .related-project-arrow { transition:rotate .4s var(--ease), background .3s; }
   @supports (animation-timeline:view()) {
-    .letter-word > span { animation:gather linear both; animation-timeline:view(); }
+    /* the letters settle while the heading is still well inside the screen, so the footer heading never stays mid-move over the line below */
+    .letter-word > span { animation:gather linear both; animation-timeline:view(); animation-range:entry 0% cover 35%; }
     .letter-word > span:nth-child(even) { --lift:-.65em; }
     .studio .track-record div,.practice details, .studio .bio p + p,.quotes blockquote,.studio-contact nav a,
     .case-page .cs-section :is(.cs-panel,.cs-screen,.cs-left > header,.cs-right > figure,.cs-stats,.stc-stats,.fid-stats),

@@ -2,11 +2,12 @@ import CaseCover from './CaseCover';
 import { SeeAll } from './SeeAll';
 import { CaseSummary, useFoldList } from './MobileCase';
 import CaseJourney from './CaseJourney';
-import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Zoomable } from './CaseStudy';
 import './film.css';
 import './fanid-mobile.css';
+import './case-layers.css';
 
 /* UX case study: Fan-ID for the AFC Asian Cup 2027. UX work up to the proof of concept; the UI was designed by a Product Designer. */
 
@@ -446,19 +447,80 @@ function CriteriaMatrix() {
   );
 }
 
+/* Fan-ID in two layers: the story stays open, the original sections fold under "Full process". */
+
+const mkToc = [
+  ['context', 'Context'],
+  ['role', 'My role'],
+  ['decisions-key', 'Decisions'],
+  ['journey-key', 'Fan journey'],
+  ['outcome', 'Outcome'],
+  ['process', 'Full process'],
+];
+
+type PhoneShot = { screen: string; x: number; y: number; note: string; top?: boolean };
+type PinNote = { x: number; y: number; note: string };
+type DecStage =
+  | { kind: 'pair'; shots: PhoneShot[] }
+  | { kind: 'one'; screen: string; pins: PinNote[] };
+
+const poc = (id: string) => pocScreens.find((s) => s.id === id)!;
+
+/* Where each decision shows in the proof of concept. Notes come from the screen notes. */
+const decStages: DecStage[] = [
+  { kind: 'pair', shots: [
+    { screen: 'poc-1', x: 63, y: 57, top: true, note: 'The featured match sits at the top with a Book now action.' },
+    { screen: 'poc-5', x: 3, y: 28, note: 'Travel is booked in the same app: one form for route, dates, passengers and cabin class, and one clear action.' },
+  ] },
+  { kind: 'one', screen: 'poc-6', pins: [
+    { x: 93, y: 43, note: 'The digital ID holds the photo, visa and passport numbers, a QR code and a barcode.' },
+    { x: 5, y: 58, note: 'It sits next to wallet and orders.' },
+    { x: 99, y: 94, note: 'It lives under Profile, one of five tabs in the bottom bar.' },
+  ] },
+  { kind: 'one', screen: 'poc-7', pins: [
+    { x: 20, y: 55, note: "Tapping the ID opens it full screen: the fan's name, a large QR code and the Fan-ID number, ready to scan at the gate." },
+    { x: 33, y: 81.7, note: 'The fan tier sits below as a small badge.' },
+    { x: 3, y: 89.8, note: 'My Fan experience leads to perks and rewards.' },
+  ] },
+];
+
+const fold = [
+  { id: 'fp-context', label: 'The brief and the approach', meta: 'Client, platform, goal, constraints · 6 steps from research to PoC' },
+  { id: 'fp-bench', label: 'Four tournaments in detail', meta: 'Russia 2018 · Euro 2020 · Qatar 2022 · Euro 2024, with key learnings' },
+  { id: 'fp-criteria', label: 'Fourteen benchmarking criteria', meta: 'What each covers, best practice, why it matters · filter by group' },
+  { id: 'fp-guide', label: 'AFC and DGA guidelines', meta: '6 guidelines that shaped the work' },
+  { id: 'fp-persona', label: 'Persona: the traveling fan', meta: 'Goals, needs and frustrations, each linked to a stage or criterion' },
+  { id: 'fp-principles', label: 'Five UX principles', meta: 'Which are in the PoC and which are still to design · trends considered' },
+  { id: 'fp-poc', label: 'Walkthrough, seven screens and how they answer the research', meta: 'Guided walkthrough · 7 PoC screens · research-to-screen table' },
+];
+
 export default function FanIdCase({ onBack }: { onBack: () => void }) {
   const guideFold = useFoldList('fid-guide');
   const principleFold = useFoldList('fid-principle');
   const root = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const setFold = (id: string, value: boolean) => setOpen((o) => ({ ...o, [id]: value }));
+  const allOpen = fold.every((f) => open[f.id]);
+  const reveal = (id: string) => {
+    setFold(id, true);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.getElementById(id)?.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => el.classList.add('is-visible', 'in', 'revealed'));
+      document.getElementById(id)?.scrollIntoView({ block: 'start' });
+    }));
+  };
+  const More = ({ to, children }: { to: string; children: string }) => (
+    <button type="button" className="stc-more mk-more" onClick={() => reveal(to)} data-magnetic>{children} <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></button>
+  );
   /* Zoomable lives in CaseStudy.tsx (shared). Its opener and dialog get their dialog semantics here, after mount. */
   useEffect(() => {
     const el = root.current;
     if (!el) return;
     el.querySelectorAll('button.cs-zoom').forEach((button) => button.setAttribute('aria-haspopup', 'dialog'));
     el.querySelectorAll('dialog.cs-dialog').forEach((dialog) => dialog.setAttribute('aria-label', 'Enlarged image'));
-  }, []);
+  }, [open]);
+  const mkMeta = meta.filter((m) => ['Year', 'Role', 'Team', 'Status'].includes(m.label));
   return (
-    <article ref={root} className="cs fid" aria-labelledby="fid-title">
+    <article ref={root} className="cs fid mk" aria-labelledby="fid-title">
       <header className="cs-hero">
         <p className="eyebrow">UX case study · Digital identity · Sports events</p>
         <h1 id="fid-title">Fan-ID</h1>
@@ -466,128 +528,131 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
         <p className="cs-lead">One Fan-ID for the AFC Under-23 Asian Cup 2026 and the AFC Asian Cup 2027. I worked on the UX side: benchmarking, the fan journey and UX principles, and followed the design process through to the proof of concept.</p>
         <CaseSummary items={summary}/>
         <dl className="cs-meta">
-          {meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
+          {mkMeta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
         <CaseCover project="fan-id"/>
-        <dl className="fid-stats">
-          {stats.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
+        <dl className="mk-tldr" aria-label="In short">
+          {summary.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.text}</dd></div>)}
         </dl>
         <nav className="cs-toc" aria-label="In this case study">
-          <a href="#walkthrough">Walkthrough</a>
-          {toc.map(([id, label]) => <a key={id} href={`#${id}`} data-magnetic>{label}</a>)}
-          <a href="#outcome">Outcome</a>
+          {mkToc.map(([id, label]) => <a key={id} href={`#${id}`} data-magnetic>{label}</a>)}
         </nav>
+        <p className="mk-read">The story reads in about 6 minutes. The full research is folded at the end.</p>
       </header>
-      <CaseJourney project="fan-id"/>
 
       <section className="cs-section" id="context" aria-labelledby="fid-context">
-        <div className="cs-two">
-          <header data-reveal>
-            <span className="eyebrow">01 · Context</span>
-            <h2 id="fid-context">One identity for the <em>whole fan journey</em></h2>
-            <p className="cs-sub">Fans cross airports, hotels, fan zones, metro lines and stadium gates. The Fan-ID had to work at every one of them.</p>
-          </header>
-          <dl className="cs-facts" data-reveal>
-            {facts.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.text}</dd></div>)}
-          </dl>
-        </div>
-      </section>
-
-      <section className="cs-section" id="approach" aria-labelledby="fid-approach">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">02 · Approach and research</span>
-          <h2 id="fid-approach">From research to <em>a proof of concept</em></h2>
-          <p>The research is desk research: a review of case studies from major tournaments, turned into a benchmarking matrix, then into a fan journey and a set of principles.</p>
+        <header className="mk-head" data-reveal>
+          <span className="eyebrow">01 · Context</span>
+          <h2 id="fid-context">One identity for the <em>whole fan journey</em></h2>
+          <div className="mk-head-aside">
+            <p>Fans cross airports, hotels, fan zones, metro lines and stadium gates. The Fan-ID had to work at every one of them.</p>
+            <p className="mk-small">{facts[1].text}</p>
+          </div>
         </header>
-        <ol className="fid-steps">
-          {steps.map((step, index) => (
-            <li key={step.title} data-reveal style={{ transitionDelay: `${(index % 3) * 80}ms` }}>
-              <span>{String(index + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.text}</p>
-            </li>
-          ))}
-        </ol>
-
-        <h3 className="fid-sub" data-reveal>Four tournaments, <em>four fan identity systems</em></h3>
-        <p className="fid-sub-lead" data-reveal>I selected leading events with advanced fan identity systems and extracted what worked for the Asian Cup context.</p>
-        <ul className="fid-bench">
-          {benchmarks.map((item, index) => (
-            <li key={item.title} data-reveal style={{ transitionDelay: `${(index % 2) * 80}ms` }}>
-              <figure className="fid-shot"><Zoomable src={`${BASE}/${item.img.src}`} alt={item.img.alt} w={item.img.w} h={item.img.h} /></figure>
-              <span className="fid-year">{item.year}</span>
-              <h3>{item.title}</h3>
-              <p className="fid-lead">{item.about}</p>
-              <details className="fid-more">
-                <summary className="btn btn-line"><span className="when-closed">See details</span><span className="when-open">Hide details</span><span className="sr-only"> for {item.title}</span></summary>
-                <h4>Key learnings</h4>
-                <ul>{item.learnings.map((line) => <li key={line.label}><b>{line.label}.</b> {line.text}</li>)}</ul>
-                {item.source && <p className="fid-source">Source: <a href={item.source.href} target="_blank" rel="noopener noreferrer">{item.source.label}<span className="sr-only"> (opens in a new tab)</span></a></p>}
-              </details>
+        <ul className="mk-bench" data-reveal aria-label="Four tournaments benchmarked">
+          {benchmarks.map((b) => (
+            <li key={b.title}>
+              <figure><img src={`${BASE}/${b.img.src}`} alt={b.img.alt} width={b.img.w} height={b.img.h} loading="lazy" /></figure>
+              <span className="mk-kicker">{b.year}</span>
+              <h3>{b.title}</h3>
+              <p>{b.learnings[0].label}</p>
             </li>
           ))}
         </ul>
+        <div className="mk-foot" data-reveal>
+          <p>The research is desk research: four recent tournaments with fan identity systems, turned into a benchmarking matrix, then into a fan journey and a set of principles.</p>
+          <More to="fp-bench">See what each tournament taught</More>
+        </div>
       </section>
 
-      <section className="cs-section" id="criteria" aria-labelledby="fid-criteria">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">03 · Benchmarking matrix</span>
-          <h2 id="fid-criteria">Fourteen criteria for <em>a fan identity platform</em></h2>
-          <p>Every criterion is set out the same way: what it covers, the best practice observed across the tournaments, and why it matters for Fan-ID. Filter by group to focus.</p>
+      <section className="cs-section mk-role" id="role" aria-labelledby="fid-role">
+        <header className="mk-head" data-reveal>
+          <span className="eyebrow">02 · My role</span>
+          <h2 id="fid-role">From four tournaments <em>to seven screens</em></h2>
+          <div className="mk-head-aside">
+            <p>{facts[4].text}</p>
+            <More to="fp-criteria">See the 14 criteria</More>
+          </div>
         </header>
-        <div data-reveal><SeeAll label="See all 14 criteria"><CriteriaMatrix /></SeeAll></div>
-      </section>
-
-      <section className="cs-section" id="standards" aria-labelledby="fid-standards">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">04 · AFC and DGA guidelines</span>
-          <h2 id="fid-standards">Designed within <em>the guidelines</em></h2>
-          <p>The platform follows a new design system that adheres to the brand guidelines of the AFC LOC and its partners, the Ministry of Sports and the DGA. Six guidelines shaped the work.</p>
-        </header>
-        <ol className="fid-guide">
-          {guidelines.map((item, index) => (
-            <li key={item.title} data-reveal style={{ transitionDelay: `${(index % 3) * 80}ms` }}>
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              {guideFold.head(index, item.title)}
-              <div {...guideFold.body(index)}><p>{item.text}</p></div>
-            </li>
+        <ol className="mk-chain" data-reveal aria-label="From research to screens">
+          {[['14', 'Benchmarking criteria', 'from the platform requirements'], ['8', 'Journey stages', 'pre-arrival to loyalty'], ['5', 'UX principles', 'for high security and scale'], ['7', 'PoC screens', 'UI by the Product Designer']].map(([n, l, sub]) => (
+            <li key={l}><b>{n}</b><span>{l}</span><small>{sub}</small></li>
           ))}
         </ol>
       </section>
 
-      <section className="cs-section" id="persona" aria-labelledby="fid-persona">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">05 · Persona</span>
-          <h2 id="fid-persona">Designing for <em>the traveling fan</em></h2>
-          <p>A persona built from the desk research and the journey map. It gives the team one shared fan to design for.</p>
+      <section className="cs-section mk-decs" id="decisions-key" aria-labelledby="fid-decs">
+        <header className="mk-head" data-reveal>
+          <span className="eyebrow">03 · Key decisions</span>
+          <h2 id="fid-decs">Three decisions <em>the research settled</em></h2>
+          <div className="mk-head-aside"><p>The benchmark did more than list best practice. It settled three questions about what the Fan-ID should be. The screens show where each choice landed.</p></div>
         </header>
-        <div className="fid-persona" data-reveal>
-          <div className="fid-persona-card">
-            <img className="fid-persona-photo" src={`${BASE}/persona.svg`} alt="Illustration of the traveling fan wearing a scarf, a backpack and a Fan-ID lanyard" width={400} height={400} />
-            <span className="fid-persona-tag">Proto-persona · International fan</span>
-            <h3>The traveling fan</h3>
-            <p>A fan who travels to the tournament and passes through the airport, the hotel, the fan zone, the metro and the stadium gate.</p>
-            <p className="fid-persona-note">Built from desk research and the benchmark, not from interviews. To be validated with fans before build.</p>
-            <p className="fid-persona-seg">The research also names two other segments: hardcore supporters and casual fans.</p>
-          </div>
-          <div className="fid-persona-grid">
-            <div><h4>Goals</h4><ul>{persona.goals.map((item) => <li key={item.text}><span>{item.text}</span><em>{item.ref}</em></li>)}</ul></div>
-            <div><h4>Needs</h4><ul>{persona.needs.map((item) => <li key={item.text}><span>{item.text}</span><em>{item.ref}</em></li>)}</ul></div>
-            <div className="fid-persona-pains"><h4>Frustrations</h4><ul>{persona.frustrations.map((item) => <li key={item.text}><span>{item.text}</span><em>{item.ref}</em></li>)}</ul></div>
-            <div className="fid-persona-mood">
-              <h4>Emotion across the journey</h4>
-              <Curve />
-              <p className="fid-persona-ends"><span>Pre-arrival</span><span>Post-event</span></p>
-              <p>Curious but cautious at registration, relieved at the airport, briefly confused by the menus, excited in the fan zone, confident on match day.</p>
-            </div>
-          </div>
-        </div>
-        <p className="cs-note">Every goal, need and frustration links back to a journey stage or a benchmarking criterion.</p>
+        <ol className="mk-dec">
+          {decisions.map((item, index) => {
+            const st = decStages[index];
+            return (
+              <li key={item.q} className={index % 2 ? 'is-flip' : undefined}>
+                <div className="mk-dec-txt" data-reveal>
+                  <span className="mk-dec-n">{String(index + 1).padStart(2, '0')}</span>
+                  <h3>{item.q}</h3>
+                  <ul className="mk-opts" aria-label="Options">
+                    {item.options.map((option, oi) => (
+                      <li key={option} className={oi === item.chosen ? 'is-chosen' : undefined}><small>{oi === item.chosen ? 'Chosen' : 'Considered'}</small>{option}</li>
+                    ))}
+                  </ul>
+                  <p className="mk-we">{item.we}</p>
+                  <dl className="mk-why">
+                    <div><dt>Why</dt><dd>{item.why}</dd></div>
+                    <div><dt>Trade-off</dt><dd>{item.trade}</dd></div>
+                  </dl>
+                </div>
+                {st.kind === 'pair' ? (
+                  <div className="mk-stage is-phone" data-reveal>
+                    {st.shots.map((shot, si) => {
+                      const s = poc(shot.screen);
+                      return (
+                        <figure key={shot.screen}>
+                          <figcaption className="mk-shot-label">{s.title}</figcaption>
+                          <div className={`mk-frame${shot.top ? ' is-top' : ''}`}>
+                            <img src={`${BASE}/${s.src}`} alt={s.alt} width={s.w} height={s.h} loading="lazy" />
+                            <span className="mk-pin" style={{ left: `${shot.x}%`, top: `${shot.y}%` }} aria-hidden="true">{si + 1}</span>
+                          </div>
+                          <p className="mk-shot-note"><b aria-hidden="true">{si + 1}</b>{shot.note}</p>
+                        </figure>
+                      );
+                    })}
+                  </div>
+                ) : (() => {
+                  const s = poc(st.screen);
+                  return (
+                    <div className="mk-stage is-phone is-solo" data-reveal>
+                      <figure>
+                        <figcaption className="mk-shot-label">{s.title}</figcaption>
+                        <div className="mk-frame">
+                          <img src={`${BASE}/${s.src}`} alt={s.alt} width={s.w} height={s.h} loading="lazy" />
+                          {st.pins.map((p, i) => <span key={p.note} className="mk-pin" style={{ left: `${p.x}%`, top: `${p.y}%` }} aria-hidden="true">{i + 1}</span>)}
+                        </div>
+                      </figure>
+                      <ol className="mk-pin-notes">
+                        {st.pins.map((p, i) => <li key={p.note}><b aria-hidden="true">{i + 1}</b>{p.note}</li>)}
+                      </ol>
+                    </div>
+                  );
+                })()}
+              </li>
+            );
+          })}
+        </ol>
       </section>
 
-      <section className="cs-section" id="journey" aria-labelledby="fid-journey">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">06 · Fan journey map</span>
-          <h2 id="fid-journey">Eight stages, <em>digital and physical</em>: a hypothesised journey</h2>
-          <p>Each stage combines digital touchpoints (app, website, notifications) with physical ones (airport, hotel, stadium), the fan's emotions and pain points, and a short story to humanize the journey. Every stage also carries an insight from the benchmarked tournaments. The stories and feelings are hypotheses drawn from the benchmark.</p>
+      <section className="cs-section" id="journey-key" aria-labelledby="fid-journey">
+        <header className="mk-head" data-reveal>
+          <span className="eyebrow">04 · Fan journey</span>
+          <h2 id="fid-journey">Eight stages, <em>digital and physical</em></h2>
+          <div className="mk-head-aside">
+            <p>Each stage combines digital touchpoints with physical ones, the fan's emotions and pain points. Every stage carries an insight from the benchmarked tournaments. The stories and feelings are hypotheses drawn from the benchmark.</p>
+            <More to="fp-persona">See the persona behind it</More>
+          </div>
         </header>
         <div className="fid-journey-wrap" data-reveal>
           <JourneyGrid />
@@ -596,115 +661,8 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
         <p className="cs-note">The emotion curve is a visual reading of the Feelings row.</p>
       </section>
 
-      <section className="cs-band" id="principles" aria-labelledby="fid-principles">
-        <div className="cs-band-inner">
-          <span className="eyebrow" data-reveal>07 · UX principles</span>
-          <h2 id="fid-principles" data-reveal>Five principles for a high-security, high-scale Fan-ID</h2>
-          <ul className="cs-band-list">
-            {principles.map((item, index) => (
-              <li key={item.title} data-reveal style={{ transitionDelay: `${(index % 2) * 80}ms` }}>
-                <span>{String(index + 1).padStart(2, '0')}</span>{principleFold.head(index, item.title)}
-                <div {...principleFold.body(index)}>
-                <p>{item.text}</p>
-                {item.applied ? <small className="fid-applied">Applied in the PoC · {item.applied}</small> : <small className="fid-applied is-not">Not yet shown in the PoC</small>}
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className="fid-applied-note" data-reveal>Tags show which principles are visible in the proof-of-concept screens, and which are still to design.</p>
-          <p className="fid-trends" data-reveal><b>Trends considered</b>{trends.map((item) => <span key={item}>{item}</span>)}</p>
-        </div>
-      </section>
-
-      <section className="cs-section" id="decisions" aria-labelledby="fid-decisions">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">08 · Key decisions</span>
-          <h2 id="fid-decisions">Three decisions <em>the research settled</em></h2>
-          <p>The benchmark did more than list best practice. It settled three questions about what the Fan-ID should be.</p>
-        </header>
-        <ol className="fid-dec">
-          {decisions.map((item, index) => (
-            <li key={item.q} data-reveal>
-              <h3><span>{String(index + 1).padStart(2, '0')}</span>{item.q}</h3>
-              <div className="fid-dec-row">
-                <h4>Options</h4>
-                <ul className="fid-dec-opts">
-                  {item.options.map((option, oi) => <li key={option} className={oi === item.chosen ? 'is-chosen' : undefined}>{option}{oi === item.chosen && <span className="sr-only"> (chosen)</span>}</li>)}
-                </ul>
-              </div>
-              <div className="fid-dec-row">
-                <h4>We chose</h4>
-                <p className="fid-dec-we">{item.we}</p>
-              </div>
-              <div className="fid-dec-cols">
-                <div><h4>Why</h4><p>{item.why}</p></div>
-                <div><h4>Trade-off</h4><p>{item.trade}</p></div>
-              </div>
-              <div className="fid-dec-row">
-                <h4>Where to see it</h4>
-                <ul className="fid-links" aria-label="Proof-of-concept screens">{item.screens.map((screen) => <li key={screen}>{screen}</li>)}</ul>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="cs-section" id="poc" aria-labelledby="fid-poc">
-        <header className="section-head" data-reveal>
-          <span className="eyebrow">09 · Proof of concept</span>
-          <h2 id="fid-poc">Research, <em>made visible</em></h2>
-          <p>Seven screens from the proof of concept, in the order a fan meets them, from the home screen to booking, travel and the Fan-ID pass at the gate. Each one is tagged with the criteria, principles and journey stages from this study that it aligns with. The UI was designed by the Product Designer on the team.</p>
-          <p className="cs-note">Scope: the proof of concept covers the fan-facing app, from booking and travel to the Fan-ID pass. Registration, identity verification and consent flows were outside its scope, and are the next to design (principles 04 and 05).</p>
-        </header>
-        <ol className="fid-poc">
-          {pocScreens.map((screen, index) => (
-            <li key={screen.id} data-reveal style={{ transitionDelay: `${(index % 3) * 80}ms` }}>
-              <div className="fid-screen"><Zoomable src={`${BASE}/${screen.src}`} alt={screen.alt} w={screen.w} h={screen.h} /></div>
-              <div className="fid-step"><span>{String(index + 1).padStart(2, '0')}</span><strong>{screen.title}</strong></div>
-              <p>{screen.note}</p>
-              <ul className="fid-links" aria-label="Links to the research">
-                {screen.links.map((link) => <li key={link}>{link}</li>)}
-              </ul>
-            </li>
-          ))}
-        </ol>
-
-        <div className="fid-answers" data-reveal>
-          <h3 id="fid-answers-title">How the proof of concept answers the research</h3>
-          <div className="fid-table-wrap">
-            <table className="fid-table fid-map">
-              <caption className="sr-only">What the research asked for, where it comes from, and how the proof of concept answers it</caption>
-              <thead>
-                <tr><th scope="col">The research asked for</th><th scope="col">Source</th><th scope="col">How the proof of concept answers it</th><th scope="col">Screens</th></tr>
-              </thead>
-              <tbody>
-                {answers.map((row) => (
-                  <tr key={row.asks}>
-                    <th scope="row" data-label="The research asked for"><span className="fid-t">{row.asks}</span></th>
-                    <td data-label="Source">{row.source}</td>
-                    <td data-label="How the proof of concept answers it" className="fid-why">{row.answer}</td>
-                    <td data-label="Screens" className="fid-scr">{row.screens}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <ul className="fid-map-cards" aria-labelledby="fid-answers-title">
-            {answers.map((row) => (
-              <li key={row.asks}>
-                <h4>{row.asks}</h4>
-                <dl>
-                  <div><dt>Source</dt><dd>{row.source}</dd></div>
-                  <div className="fid-map-why"><dt>How the proof of concept answers it</dt><dd>{row.answer}</dd></div>
-                  <div><dt>Screens</dt><dd className="fid-scr">{row.screens}</dd></div>
-                </dl>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <section id="outcome" className="cs-section cs-close">
+        <span className="eyebrow mk-ch">05 · Outcome</span>
         <div className="cs-panel is-dark" data-reveal>
           <span className="eyebrow">My contribution</span>
           <p>The UX research foundation, the 14-criteria benchmarking matrix, the eight-stage fan journey map and the UX principles, and following the design process until the proof of concept was delivered.</p>
@@ -714,6 +672,173 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
           <p>Delivered as a proof of concept, not yet tested with users. Next: validate the journey and the proof of concept with real fans across languages and abilities before build, starting with registration, verification and stadium entry.</p>
           <p className="fid-gap">Not yet shown in these seven screens: Arabic and right-to-left layouts, accessibility checks and consent flows.</p>
         </div>
+      </section>
+
+      <section className="mk-process" id="process" aria-labelledby="fid-process">
+        <header className="section-head">
+          <span className="eyebrow">Full process</span>
+          <h2 id="fid-process">The full research, <em>as it was</em></h2>
+          <p>The original sections, unchanged. Open what you want to check.</p>
+          <button type="button" className="btn btn-line mk-all" onClick={() => setOpen(Object.fromEntries(fold.map((f) => [f.id, !allOpen])))} data-magnetic>{allOpen ? 'Close all' : 'Open all'}</button>
+        </header>
+        {fold.map((f, i) => (
+          <details key={f.id} id={f.id} className="mk-fold" open={!!open[f.id]} onToggle={(e) => setFold(f.id, (e.currentTarget as HTMLDetailsElement).open)}>
+            <summary>
+              <span className="mk-letter">{String.fromCharCode(65 + i)}</span>
+              <span className="mk-sum"><b>{f.label}</b><small>{f.meta}</small></span>
+              <span className="mk-plus" aria-hidden="true">+</span>
+            </summary>
+            <div className="mk-in">
+              {f.id === 'fp-context' && (<>
+                <dl className="cs-facts">
+                  {facts.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.text}</dd></div>)}
+                </dl>
+                <ol className="fid-steps">
+                  {steps.map((step, index) => (
+                    <li key={step.title} data-reveal><span>{String(index + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.text}</p></li>
+                  ))}
+                </ol>
+              </>)}
+              {f.id === 'fp-bench' && (
+                <ul className="fid-bench">
+                  {benchmarks.map((item) => (
+                    <li key={item.title} data-reveal>
+                      <figure className="fid-shot"><Zoomable src={`${BASE}/${item.img.src}`} alt={item.img.alt} w={item.img.w} h={item.img.h} /></figure>
+                      <span className="fid-year">{item.year}</span>
+                      <h3>{item.title}</h3>
+                      <p className="fid-lead">{item.about}</p>
+                      <details className="fid-more">
+                        <summary className="btn btn-line"><span className="when-closed">See details</span><span className="when-open">Hide details</span><span className="sr-only"> for {item.title}</span></summary>
+                        <h4>Key learnings</h4>
+                        <ul>{item.learnings.map((line) => <li key={line.label}><b>{line.label}.</b> {line.text}</li>)}</ul>
+                        {item.source && <p className="fid-source">Source: <a href={item.source.href} target="_blank" rel="noopener noreferrer">{item.source.label}<span className="sr-only"> (opens in a new tab)</span></a></p>}
+                      </details>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {f.id === 'fp-criteria' && (
+                <div>
+                  <p className="cs-muted">Every criterion is set out the same way: what it covers, the best practice observed across the tournaments, and why it matters for Fan-ID. Filter by group to focus.</p>
+                  <SeeAll label="See all 14 criteria"><CriteriaMatrix /></SeeAll>
+                </div>
+              )}
+              {f.id === 'fp-guide' && (
+                <div>
+                  <p className="cs-muted">The platform follows a new design system that adheres to the brand guidelines of the AFC LOC and its partners, the Ministry of Sports and the DGA. Six guidelines shaped the work.</p>
+                  <ol className="fid-guide">
+                    {guidelines.map((item, index) => (
+                      <li key={item.title} data-reveal>
+                        <span>{String(index + 1).padStart(2, '0')}</span>
+                        {guideFold.head(index, item.title)}
+                        <div {...guideFold.body(index)}><p>{item.text}</p></div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+              {f.id === 'fp-persona' && (<>
+                <div className="fid-persona">
+                  <div className="fid-persona-card">
+                    <img className="fid-persona-photo" src={`${BASE}/persona.svg`} alt="Illustration of the traveling fan wearing a scarf, a backpack and a Fan-ID lanyard" width={400} height={400} />
+                    <span className="fid-persona-tag">Proto-persona · International fan</span>
+                    <h3>The traveling fan</h3>
+                    <p>A fan who travels to the tournament and passes through the airport, the hotel, the fan zone, the metro and the stadium gate.</p>
+                    <p className="fid-persona-note">Built from desk research and the benchmark, not from interviews. To be validated with fans before build.</p>
+                    <p className="fid-persona-seg">The research also names two other segments: hardcore supporters and casual fans.</p>
+                  </div>
+                  <div className="fid-persona-grid">
+                    <div><h4>Goals</h4><ul>{persona.goals.map((item) => <li key={item.text}><span>{item.text}</span><em>{item.ref}</em></li>)}</ul></div>
+                    <div><h4>Needs</h4><ul>{persona.needs.map((item) => <li key={item.text}><span>{item.text}</span><em>{item.ref}</em></li>)}</ul></div>
+                    <div className="fid-persona-pains"><h4>Frustrations</h4><ul>{persona.frustrations.map((item) => <li key={item.text}><span>{item.text}</span><em>{item.ref}</em></li>)}</ul></div>
+                    <div className="fid-persona-mood">
+                      <h4>Emotion across the journey</h4>
+                      <Curve />
+                      <p className="fid-persona-ends"><span>Pre-arrival</span><span>Post-event</span></p>
+                      <p>Curious but cautious at registration, relieved at the airport, briefly confused by the menus, excited in the fan zone, confident on match day.</p>
+                    </div>
+                  </div>
+                </div>
+                <p className="cs-note">Every goal, need and frustration links back to a journey stage or a benchmarking criterion.</p>
+              </>)}
+              {f.id === 'fp-principles' && (
+                <section className="cs-band" aria-labelledby="fid-principles">
+                  <div className="cs-band-inner">
+                    <h2 id="fid-principles" data-reveal>Five principles for a high-security, high-scale Fan-ID</h2>
+                    <ul className="cs-band-list">
+                      {principles.map((item, index) => (
+                        <li key={item.title} data-reveal>
+                          <span>{String(index + 1).padStart(2, '0')}</span>{principleFold.head(index, item.title)}
+                          <div {...principleFold.body(index)}>
+                            <p>{item.text}</p>
+                            {item.applied ? <small className="fid-applied">Applied in the PoC · {item.applied}</small> : <small className="fid-applied is-not">Not yet shown in the PoC</small>}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="fid-applied-note" data-reveal>Tags show which principles are visible in the proof-of-concept screens, and which are still to design.</p>
+                    <p className="fid-trends" data-reveal><b>Trends considered</b>{trends.map((item) => <span key={item}>{item}</span>)}</p>
+                  </div>
+                </section>
+              )}
+              {f.id === 'fp-poc' && open[f.id] && (<>
+                <CaseJourney project="fan-id"/>
+                <section className="cs-section" id="poc" aria-labelledby="fid-poc">
+                  <header className="section-head" data-reveal>
+                    <h2 id="fid-poc">Research, <em>made visible</em></h2>
+                    <p>Seven screens from the proof of concept, in the order a fan meets them, from the home screen to booking, travel and the Fan-ID pass at the gate. Each one is tagged with the criteria, principles and journey stages from this study that it aligns with. The UI was designed by the Product Designer on the team.</p>
+                    <p className="cs-note">Scope: the proof of concept covers the fan-facing app, from booking and travel to the Fan-ID pass. Registration, identity verification and consent flows were outside its scope, and are the next to design (principles 04 and 05).</p>
+                  </header>
+                  <ol className="fid-poc">
+                    {pocScreens.map((screen, index) => (
+                      <li key={screen.id} data-reveal>
+                        <div className="fid-screen"><Zoomable src={`${BASE}/${screen.src}`} alt={screen.alt} w={screen.w} h={screen.h} /></div>
+                        <div className="fid-step"><span>{String(index + 1).padStart(2, '0')}</span><strong>{screen.title}</strong></div>
+                        <p>{screen.note}</p>
+                        <ul className="fid-links" aria-label="Links to the research">
+                          {screen.links.map((link) => <li key={link}>{link}</li>)}
+                        </ul>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="fid-answers" data-reveal>
+                    <h3 id="fid-answers-title">How the proof of concept answers the research</h3>
+                    <div className="fid-table-wrap">
+                      <table className="fid-table fid-map">
+                        <caption className="sr-only">What the research asked for, where it comes from, and how the proof of concept answers it</caption>
+                        <thead>
+                          <tr><th scope="col">The research asked for</th><th scope="col">Source</th><th scope="col">How the proof of concept answers it</th><th scope="col">Screens</th></tr>
+                        </thead>
+                        <tbody>
+                          {answers.map((row) => (
+                            <tr key={row.asks}>
+                              <th scope="row" data-label="The research asked for"><span className="fid-t">{row.asks}</span></th>
+                              <td data-label="Source">{row.source}</td>
+                              <td data-label="How the proof of concept answers it" className="fid-why">{row.answer}</td>
+                              <td data-label="Screens" className="fid-scr">{row.screens}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <ul className="fid-map-cards" aria-labelledby="fid-answers-title">
+                      {answers.map((row) => (
+                        <li key={row.asks}>
+                          <h4>{row.asks}</h4>
+                          <dl>
+                            <div><dt>Source</dt><dd>{row.source}</dd></div>
+                            <div className="fid-map-why"><dt>How the proof of concept answers it</dt><dd>{row.answer}</dd></div>
+                            <div><dt>Screens</dt><dd className="fid-scr">{row.screens}</dd></div>
+                          </dl>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </section>
+              </>)}
+            </div>
+          </details>
+        ))}
       </section>
 
       <section className="cs-finale">

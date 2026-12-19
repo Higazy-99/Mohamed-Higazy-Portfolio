@@ -283,3 +283,9 @@
 .see-all-btn:hover svg { color: inherit; }
 .see-all-body { margin-top: 20px; }
 @media (prefers-reduced-motion: reduce) { .see-all-btn, .see-all-btn svg { transition: none; } }
+
+/* Selected work: the pinned scroll settles on one project instead of stopping between two. */
+.work-track.pinned { position: relative; }
+/* the negative margin cancels the page scroll-padding, so a snap lands exactly where jump() scrolls to */
+.snap-mark { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-margin-top: calc(-1 * var(--mobile-nav-offset, 88px)); pointer-events: none; }
+html:has(.work-track.pinned) { scroll-snap-type: y proximity; }

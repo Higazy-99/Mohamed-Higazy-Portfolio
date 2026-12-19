@@ -1,14 +1,9 @@
-@font-face {
-  font-family: Anton;
-  src: url("/fonts/anton.woff2") format("woff2");
-  font-display: swap;
-}
-/* Display face for headlines (var(--headline) in editorial.css); Anton stays as its fallback. Rockstar Demo, free for personal use: see public/fonts/rockstar-license.txt. */
+/* Display face for every headline (var(--headline) in editorial.css). It is preloaded in index.html and blocks briefly instead of swapping, so no other face shows first. Rockstar Demo, free for personal use: see public/fonts/rockstar-license.txt. */
 @font-face {
   font-family: Rockstar;
   src: url("/fonts/rockstar.woff2") format("woff2");
   font-weight: 800;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
   font-family: "DM Sans";
@@ -131,7 +126,7 @@
 .role::before { content: ''; height: 2px; width: 32px; background: var(--accent); }
 .identity h1 {
   margin: 24px 0;
-  font: 400 clamp(48px,6.35vw,144px)/1.02 Anton, sans-serif;
+  font: 800 clamp(48px,6.35vw,144px)/1.02 var(--headline);
   text-transform: uppercase;
   letter-spacing: -.012em;
   color: var(--accent);
@@ -230,7 +225,7 @@
 .studio figcaption { margin-top: 30px; color: #bfc0ba; }
 .studio figcaption strong { display: block; color: white; font-size: 18px; }
 .studio-contact { grid-template-columns: 2fr 1fr; padding-bottom: 34px; background: #0b0c0d; }
-.studio-contact h2 { font: 400 clamp(62px,8vw,180px)/1.02 Anton, sans-serif; text-transform: uppercase; color: var(--accent); letter-spacing: -.012em; }
+.studio-contact h2 { font: 800 clamp(62px,8vw,180px)/1.02 var(--headline); text-transform: uppercase; color: var(--accent); letter-spacing: -.012em; }
 .studio-contact > div:first-child a { font-size: clamp(17px,2vw,40px); letter-spacing: -.02em; }
 .studio-contact .availability { margin: 8px 0 18px; max-width: 46ch; font-size: clamp(15px,1.2vw,19px); line-height: 1.5; color: #bfc0ba; }
 .studio-contact nav { display: grid; }

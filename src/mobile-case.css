@@ -1,0 +1,64 @@
+/* Mobile-first case study patterns. Desktop is untouched: every visible change sits under 760px. */
+
+/* 1 · Summary card */
+.m-summary { display: none; }
+@media (max-width: 760px) {
+  #main .cs-hero .m-summary {
+    display: grid; gap: 0; margin: 24px 0 0; padding: 4px 20px;
+    border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface);
+  }
+  #main .m-summary > div { padding: 16px 0; }
+  #main .m-summary > div + div { border-top: 1px solid var(--line); }
+  #main .m-summary dt { margin: 0 0 6px; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  #main .m-summary dd { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.5; }
+}
+
+/* 3 · Accordion rows. The wrapper adds no box, so the desktop layout of each card is unchanged. */
+.fold-body { display: contents; }
+.fold-body[hidden] { display: none; }
+.fold-h { flex: 1 1 auto; min-width: 0; margin: 0; }
+.fold-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 44px; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer;
+}
+.fold-btn svg { flex: none; color: var(--accent); transition: rotate 200ms var(--ease, ease); }
+.fold-btn[aria-expanded='true'] svg { rotate: 180deg; }
+.fold-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .fold-btn svg { transition: none; } }
+
+/* 2 · Wide comparison tables become one card per row.
+   The Book Fair competitor matrix: one card per app, Smart Book Fair first. */
+@media (max-width: 760px) {
+  #main .bf-matrix-scroll:has(.bf-matrix) { overflow: visible; border: 0; background: none; box-shadow: none; }
+  #main .bf-scroll-hint:has(+ .bf-matrix-scroll .bf-matrix) { display: none; }
+  #main .bf-matrix { min-width: 0; text-align: left; }
+  #main .bf-matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #main .bf-matrix, #main .bf-matrix tbody, #main .bf-matrix tr, #main .bf-matrix th, #main .bf-matrix td { display: block; width: auto; }
+  #main .bf-matrix tbody { display: flex; flex-direction: column; gap: 12px; }
+  #main .bf-matrix tbody tr { border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); overflow: hidden; }
+  #main .bf-matrix tbody tr.is-ours { order: -1; border-color: var(--accent); }
+  #main .bf-matrix tbody th { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 16px; }
+  #main .bf-matrix tbody th small { margin-top: 0; }
+  #main .bf-matrix td { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 16px; border-top: 1px solid var(--line); }
+  #main .bf-matrix td::before { content: attr(data-label); font-size: 14px; line-height: 1.35; color: var(--ink); }
+  #main .bf-matrix td .bf-m { flex: none; text-align: right; }
+}
+
+/* 4 · Interactive prototype becomes swipeable screens (STC Inspector, phones only) */
+.stc-swipe-note { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.stc-swipe-note svg { flex: none; margin-top: 2px; color: var(--accent); }
+.stc-swipe-row {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 14px;
+  margin: 0; padding: 0 0 14px; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin;
+}
+.is-web .stc-swipe-row { grid-auto-columns: 88%; }
+.stc-swipe-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.stc-swipe-slide { scroll-snap-align: start; min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); }
+.stc-swipe-slide img { display: block; width: 100%; height: auto; border-radius: var(--card-radius); user-select: none; }
+.is-phone .stc-swipe-slide img { max-height: 62svh; object-fit: contain; }
+.stc-swipe-slide .stc-count { margin: 14px 0 4px; font-size: 13px; color: var(--muted); }
+.stc-swipe-slide .stc-count b { color: var(--accent); }
+.stc-swipe-slide h3 { margin: 0; font-size: 18px; line-height: 1.25; }
+.stc-swipe-slide h3 + p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }

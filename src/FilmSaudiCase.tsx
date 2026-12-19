@@ -1,5 +1,6 @@
 import CaseCover from './CaseCover';
 import { SeeAll } from './SeeAll';
+import { CaseSummary, useFoldList } from './MobileCase';
 import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowRight, ArrowUpRight, BadgePercent, Building2, ChevronDown, ChevronLeft, ChevronRight, FileCheck2, MapPin, MoveHorizontal, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -62,6 +63,12 @@ const meta = [
   { label: 'Scope', value: 'Heuristic evaluation, journey, flows, IA' },
   { label: 'Tools', value: 'Miro' },
   { label: 'Status', value: 'Audit delivered' },
+];
+
+const summary = [
+  { label: 'The problem', text: "Where filmmakers get stuck across Film Saudi, Daw and Abde'a." },
+  { label: 'What I did', text: "A heuristic evaluation of four areas, every issue rated by severity, and how the journey, flows and structure should work." },
+  { label: 'Outcome', text: "Audit delivered: ten findings, four of them High. Not yet validated with users." },
 ];
 
 const stats = [
@@ -488,6 +495,7 @@ function FlowLegend() {
 }
 
 export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
+  const planFold = useFoldList('fs-plan');
   const [asisView, setAsisView] = useState<View>('journey');
   const [tobeView, setTobeView] = useState<View>('journey');
   const [openFinding, setOpenFinding] = useState<number | null>(null);
@@ -502,6 +510,7 @@ export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
         <h1 id="fs-title">Film Saudi</h1>
         <p className="case-subtitle">Where the filmmaker's journey breaks, and how to fix it.</p>
         <p className="cs-lead">A heuristic evaluation of the Film Saudi platform and the services it connects to, Daw and Abde'a. I reviewed four areas against Nielsen's usability heuristics, rated every issue by severity, and mapped how the journey, the flows and the structure should work.</p>
+        <CaseSummary items={summary}/>
         <dl className="cs-meta fs-meta">
           {meta.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
         </dl>
@@ -701,12 +710,14 @@ export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
         <ol className="fs-plan">
           {plan.map((item, index) => (
             <li key={item.title} data-reveal style={{ transitionDelay: `${(index % 2) * 80}ms` }}>
-              <div className="fs-plan-head"><span>{String(index + 1).padStart(2, '0')}</span><h3>{item.title}</h3></div>
+              <div className="fs-plan-head"><span>{String(index + 1).padStart(2, '0')}</span>{planFold.head(index, item.title)}</div>
+              <div {...planFold.body(index)}>
               <p>{item.text}</p>
               <h4>What to do</h4>
               <ul>
                 {item.fixes.map((fix) => <li key={fix.text}><Sev level={fix.tone} /><span>{fix.text}</span></li>)}
               </ul>
+              </div>
             </li>
           ))}
         </ol>

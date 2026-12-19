@@ -150,7 +150,6 @@
 .jm-cards { display: none; }
 .jm-tools { display: flex; justify-content: flex-end; margin-bottom: 12px; }
 .jm-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--btn-radius); background: transparent; font-size: var(--fs-sm); color: var(--ink); cursor: pointer; transition: border-color 200ms var(--ease); }
-.has-cursor .jm-btn { cursor: none; }
 .jm-btn:hover { border-color: var(--ink); }
 .jm-btn svg { transition: rotate 200ms var(--ease); }
 .jm-btn[aria-expanded='true'] svg { rotate: 180deg; }
@@ -566,7 +565,6 @@ html.is-modal:has(.film .fsd[open]) { scrollbar-gutter: stable; }
 .fs-tasks.is-compact { align-items: start; }
 .fs-tasks.is-compact > li { padding: 0; }
 .fs-tasks.is-compact summary { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 20px; list-style: none; cursor: pointer; border-radius: inherit; }
-.has-cursor .fs-tasks.is-compact summary { cursor: none; }
 .fs-tasks.is-compact summary::-webkit-details-marker { display: none; }
 .fs-tasks.is-compact summary > span { font-family: var(--display); font-size: 20px; font-weight: 600; line-height: 1; letter-spacing: -0.04em; color: var(--accent); }
 .fs-tasks.is-compact summary h4 { margin: 0; font-size: 17px; line-height: 1.2; }
@@ -616,7 +614,6 @@ html.is-modal:has(.film .fsd[open]) { scrollbar-gutter: stable; }
 .fs-view-top .eyebrow { margin-bottom: 0; }
 .fs-seg { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: var(--btn-radius); background: var(--surface); }
 .fs-seg button { min-height: 44px; padding: 8px 20px; border: 0; border-radius: var(--btn-radius); background: transparent; font: inherit; font-size: var(--fs-sm); font-weight: 500; color: var(--ink); cursor: pointer; transition: background-color 200ms var(--ease), color 200ms var(--ease); }
-.has-cursor .fs-seg button { cursor: none; }
 .fs-seg button:hover { background: color-mix(in oklab, var(--accent) 8%, var(--surface)); }
 .fs-seg button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
 .fs-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

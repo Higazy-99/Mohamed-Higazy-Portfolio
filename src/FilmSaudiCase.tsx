@@ -566,7 +566,7 @@ export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
             </li>
           ))}
         </ol>
-        <h3 className="fs-sub" data-reveal>Four tasks I tested</h3>
+        <h3 className="fs-sub" data-reveal>Four tasks I walked through</h3>
         <ol className="fs-tasks is-compact" data-reveal>
           {tasks.map((task, index) => (
             <li key={task.title}>

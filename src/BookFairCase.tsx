@@ -1,3 +1,4 @@
+import { RtlTag } from './RtlTag';
 import CaseCover from './CaseCover';
 import CaseJourney from './CaseJourney';
 import { ArrowLeft, ArrowUpRight, BarChart3, Bell, CalendarCheck, Check, CircleCheck, ClipboardList, Compass, DoorOpen, Gift, HeartHandshake, LayoutDashboard, Lightbulb, MapPin, MessageSquareText, Minus, Navigation, PenLine, QrCode, Search, Smartphone, Sparkles, Star, Target, Ticket, Trophy, UserCheck, Users, X, type LucideIcon } from 'lucide-react';
@@ -231,6 +232,7 @@ function Device({ shot, className }: { shot: Shot; className?: string }) {
   return (
     <div className={`bf-device${className ? ` ${className}` : ''}`}>
       <Zoomable src={`${BASE}/${shot.src}`} alt={shot.alt} w={shot.w} h={shot.h} />
+      <RtlTag/>
     </div>
   );
 }
@@ -571,6 +573,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
         </header>
         <figure className="bf-dash" data-reveal>
           <Zoomable src={`${BASE}/dashboard.webp`} alt="Admin dashboard: four summary figures with trend lines above a floor plan of the fair, with a heat map that marks the crowded areas in red and yellow" w={2000} h={1203} />
+          <RtlTag/>
         </figure>
         <ol className="bf-modules">
           {dashboard.map((item, index) => (

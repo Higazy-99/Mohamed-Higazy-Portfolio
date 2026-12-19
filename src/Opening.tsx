@@ -1,17 +1,26 @@
 import { useLayoutEffect, useState } from 'react';
 
+const VISIT_KEY = 'mh-last-visit';
+const VISIT_GAP = 30 * 60 * 1000;
+
+/** Records that the site is in use, so the opening screen does not play again during this visit. */
+export function markVisit() {
+  try { localStorage.setItem(VISIT_KEY, String(Date.now())); } catch { /* Private browsing */ }
+}
+
 export default function Opening() {
   const [progress, setProgress] = useState<number | null>(null);
   useLayoutEffect(() => {
     if (location.hash || scrollY || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    try { if (sessionStorage.getItem('mh-opened')) return; } catch { /* Private browsing */ }
+    // Once per visit: skip it if this browser used the site in the last 30 minutes, in any tab.
+    try { if (Date.now() - Number(localStorage.getItem(VISIT_KEY) || 0) < VISIT_GAP) return; } catch { /* Private browsing */ }
     const start = performance.now();
     let frame = 0;
     const tick = (now: number) => {
       const elapsed = Math.max(0, now - start);
       if (elapsed > 2000) {
         setProgress(null);
-        try { sessionStorage.setItem('mh-opened', '1'); } catch { /* Optional */ }
+        markVisit();
         return;
       }
       setProgress(Math.min(100, Math.floor(elapsed / 16)));

@@ -56,7 +56,7 @@ for c in cases:
         d.text((left, y), line, font=tf, fill=(255, 255, 255, 255))
         y += int(tf.size * 1.08)
     d.text((left, H - 120), 'Mohamed Higazy', font=font(34, 700), fill=(255, 255, 255, 255))
-    d.text((left, H - 76), 'CX / UX Designer', font=font(26, 500), fill=(255, 255, 255, 190))
+    d.text((left, H - 76), 'UX Designer', font=font(26, 500), fill=(255, 255, 255, 190))
     path = os.path.join(OUT, c['slug'] + '.jpg')
     img.save(path, 'JPEG', quality=88, optimize=True, progressive=False)
     print(c['slug'], img.size, os.path.getsize(path) // 1024, 'KB')

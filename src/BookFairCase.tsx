@@ -14,7 +14,7 @@ const BASE = '/case/book-fair';
 const meta = [
   { label: 'Project', value: 'Smart Book Fair' },
   { label: 'Year', value: '2025' },
-  { label: 'Role', value: 'CX / UX Designer' },
+  { label: 'Role', value: 'UX Designer' },
   { label: 'Team', value: 'With a Product Designer (UI)' },
   { label: 'Scope', value: 'Experience strategy, visitor journey, features and admin dashboard' },
   { label: 'Status', value: 'Concept delivered' },

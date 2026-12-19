@@ -1,5 +1,5 @@
 import { Lettering } from './Signal';
-import Opening from './Opening';
+import Opening, { markVisit } from './Opening';
 import CoverArt from './CoverArt';
 import ScrollThread from './ScrollThread';
 import { highlights, WIJHA_PATH, FANID_PATH, FILM_PATH, STC_PATH, BOOKFAIR_PATH } from './selection';
@@ -440,7 +440,7 @@ const practice = [
   {name: 'Journey mapping & service design', path: BOOKFAIR_PATH, text: 'I map what a visitor needs alongside the work behind the scenes. At the book fair, that meant connecting a visitor’s route with live crowd information for organisers.'},
   {name: 'Product flows & handoff', path: STC_PATH, text: 'I work through edge cases with developers. At STC, a review revealed that inspectors needed explicit confirmation after sending a violation.'},
   {name: 'UX audits', path: FILM_PATH, text: 'I trace a task across the service, rate blockers by severity and propose fixes. For Film Saudi, four high-severity issues shaped the first round of recommendations.'},
-  {name: 'Vibe coding', path: '', text: 'I turn proofs of concept into interactive prototypes with AI-assisted coding. I can try a flow, change how it responds to input and test the next version before handoff.'},
+  {name: 'AI-assisted prototyping', path: '', text: 'I turn proofs of concept into interactive prototypes with AI-assisted coding. I can try a flow, change how it responds to input and test the next version before handoff.'},
 ];
 
 type OpenCase = (event: React.MouseEvent<HTMLAnchorElement>) => void;
@@ -597,7 +597,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
           <div className="hero-proof" aria-hidden="true">
             <span className="role">My work in numbers</span>
             <div><strong>25+</strong> Proofs of concept</div>
-            <div><strong>5</strong> Products launched</div>
+            <div><strong>5</strong> Advanced to live products</div>
             <div><strong>10+</strong> UX audits</div>
           </div>
           <div className="hero-lab" aria-hidden="true">
@@ -612,7 +612,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
             </svg>
           </div>
           <div className="identity">
-            <span className="role">UX &amp; Product Designer</span>
+            <span className="role">UX Designer</span>
             <h1 id="intro-title"><span>Mohamed</span> <span>Higazy.</span></h1>
             <p><MapPin size={16}/> Giza, Egypt</p>
           </div>
@@ -628,7 +628,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
           </div>
           <div className="pitch">
             <h2>Making complex<br/>services simple.</h2>
-            <p>I turn complex problems into clear, intuitive digital experiences.</p>
+            <p>I design government and enterprise services in Saudi Arabia, in Arabic and English, from research to clickable prototype.</p>
             <a href="#work">View selected work <ArrowDownRight size={19}/></a>
           </div>
         </div>
@@ -673,7 +673,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
           <a href="/cv.pdf" download>Download CV <Download size={16}/></a>
         </div>
         <div data-reveal>
-          <p className="reading">{"I’m Mohamed, a UX & Product Designer based in Giza. I’ve spent over three years designing for government and enterprise teams in Saudi Arabia.".split(' ').map((word, i, words) =>
+          <p className="reading">{"I’m Mohamed, a UX Designer based in Giza. I’ve spent over three years designing Arabic and English services for government and enterprise teams in Saudi Arabia.".split(' ').map((word, i, words) =>
             <span key={i} style={{ animationRange: `entry 0% cover ${24 + 34 * i / words.length}%` }}>{word} </span>)}</p>
           <p>At Tabby, I helped customers resolve payment issues across three countries. That experience shaped the questions I ask at TAM. Where does the next step become unclear? Who takes over when something goes wrong?</p>
           <p>I use research, service blueprints and interactive prototypes to work through those questions with product and engineering teams.</p>
@@ -715,6 +715,7 @@ function HomeFooter() {
     <footer id="contact" className="studio-contact">
       <div>
         <h2 data-reveal><Lettering text="Let’s talk."/></h2>
+        <p className="availability">Open to UX roles in Egypt and Saudi Arabia, remote or hybrid.</p>
         <a href={`mailto:${EMAIL}`}>{EMAIL} <ArrowUpRight/></a>
       </div>
       <nav aria-label="Contact links">
@@ -786,6 +787,8 @@ function App({ initialPath }: { initialPath?: string } = {}) {
   useSpotlight(pointerEffects);
   const navRef = useRef<HTMLElement>(null);
   useNavAutoHide(navRef, isCase);
+  // Runs after the opening screen has read the last visit, so it plays at most once per visit.
+  useEffect(() => { markVisit(); }, [path]);
 
   return (
     <>

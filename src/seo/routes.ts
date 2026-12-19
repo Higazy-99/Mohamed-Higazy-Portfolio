@@ -15,10 +15,10 @@ export type SeoRoute = {
 export const routes: SeoRoute[] = [
   {
     path: '/',
-    title: 'Mohamed Higazy – UX & Product Designer',
-    description: 'UX & Product Designer in Giza, Egypt. User research, service design and digital products across web and mobile.',
+    title: 'Mohamed Higazy – UX Designer',
+    description: 'UX Designer in Giza, Egypt. User research, service design and digital products across web and mobile.',
     ogImage: '/og/higazy-hero.jpg',
-    ogImageAlt: 'Mohamed Higazy, UX & Product Designer',
+    ogImageAlt: 'Mohamed Higazy, UX Designer',
     type: 'website',
   },
   {

@@ -648,12 +648,12 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
         </aside>
         <dialog className="drawer" ref={menu} aria-label="Navigation" onClick={() => menu.current?.close()}>
           <button aria-label="Close menu"><X /></button>
-          <nav>{links}<a href="/cv.pdf?v=2" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a></nav>
+          <nav>{links}<a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a></nav>
         </dialog>
         <header className="mast">
           <a className="wordmark" href="#top" aria-label="Higazy home"><HMark />IGAZY<span>.</span></a>
           <nav aria-label="Main navigation">{links}</nav>
-          <a className="resume-link" href="/cv.pdf?v=2" target="_blank" rel="noreferrer">Resume <ArrowUpRight size={17}/></a>
+          <a className="resume-link" href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <ArrowUpRight size={17}/></a>
         </header>
         <div className="scene">
           <NightSky/>
@@ -733,7 +733,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
         <div data-reveal>
           <h2><Lettering text="About me"/></h2>
           <img className="bio-photo" src="/frames/center.webp" loading="lazy" alt=""/>
-          <a href="/cv.pdf?v=2" download>Download resume <Download size={16}/></a>
+          <a href="/cv.pdf?v=3" download>Download resume <Download size={16}/></a>
         </div>
         <div data-reveal>
           <p className="reading">{"I’m Mohamed, a UX Designer based in Giza. I’ve spent over three years designing complex services for government and enterprise teams, from early research to products that went live.".split(' ').map((word, i, words) =>
@@ -784,7 +784,7 @@ function HomeFooter() {
       <nav aria-label="Contact links">
         <a href={LINKEDIN}>LinkedIn <ArrowUpRight/></a>
         <a href={BEHANCE}>Behance <ArrowUpRight/></a>
-        <a href="/cv.pdf?v=2" target="_blank" rel="noreferrer">Resume <ArrowUpRight/></a>
+        <a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <ArrowUpRight/></a>
       </nav>
       <div className="closing-name" aria-hidden="true">Higazy.</div>
       <div className="signature">

@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from 'react';
+import { useCopy } from './i18n';
 
 const VISIT_KEY = 'mh-last-visit';
 const VISIT_GAP = 30 * 60 * 1000;
@@ -10,6 +11,7 @@ export function markVisit() {
 
 export default function Opening() {
   const [progress, setProgress] = useState<number | null>(null);
+  const { opening } = useCopy();
   useLayoutEffect(() => {
     if (location.hash || scrollY || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // Once per visit: skip it if this browser used the site in the last 30 minutes, in any tab.
@@ -44,6 +46,6 @@ export default function Opening() {
         <circle cx="59" cy="150" r="4"/><circle cx="59" cy="90" r="4"/>
       </g>
     </svg>
-    <strong>{['Research', 'Design', 'Higazy.'].map(word => <i key={word}>{word}</i>)}</strong>
+    <strong>{opening.map(word => <i key={word}>{word}</i>)}</strong>
   </div>;
 }

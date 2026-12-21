@@ -38,7 +38,8 @@ function seoPages(): Plugin {
       const homeHead = headHtml(routes[0], site);
       if (!home.includes(homeHead)) throw new Error('seo-pages: the home head block was not found in dist/index.html');
       for (const route of routes.slice(1)) {
-        const html = home.replace(homeHead, headHtml(route, site));
+        let html = home.replace(homeHead, headHtml(route, site));
+        if (route.lang) html = html.replace('<html lang="en">', `<html lang="${route.lang}" dir="rtl">`);
         // /work/x is served from x.html (cleanUrls) and /work/x/ from x/index.html, so both forms get the same page
         const folderFile = join(root, route.path, 'index.html');
         mkdirSync(dirname(folderFile), { recursive: true });

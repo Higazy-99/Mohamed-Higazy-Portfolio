@@ -5,7 +5,9 @@ import ScrollThread from './ScrollThread';
 import { highlights, WIJHA_PATH, FANID_PATH, FILM_PATH, STC_PATH, BOOKFAIR_PATH } from './selection';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-import { ChevronDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Download, MapPin, Menu, Plus, ArrowUp, X } from 'lucide-react';
+import { ChevronDown, ArrowDownLeft, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, Download, MapPin, Menu, Plus, ArrowUp, X, type LucideProps } from 'lucide-react';
+import { LangContext, homeCopy, langOf, useCopy, useLang } from './i18n';
+import './ar.css';
 import { useEffect, useLayoutEffect, useId, useRef, useState, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import projects from './projects.json';
@@ -30,6 +32,12 @@ const EMAIL = 'eng.mohamedhigazy@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/mohamedhigazy91/';
 const BEHANCE = 'https://www.behance.net/mohamedhigazy92';
 type Point = { x: number; y: number };
+
+/* Arrows that point along the reading direction: in Arabic (RTL) "out" points up-left and "next" points left. */
+const OutArrow = (props: LucideProps) => useLang() === 'ar' ? <ArrowUpLeft {...props}/> : <ArrowUpRight {...props}/>;
+const DownArrow = (props: LucideProps) => useLang() === 'ar' ? <ArrowDownLeft {...props}/> : <ArrowDownRight {...props}/>;
+const PrevArrow = (props: LucideProps) => useLang() === 'ar' ? <ArrowRight {...props}/> : <ArrowLeft {...props}/>;
+const NextArrow = (props: LucideProps) => useLang() === 'ar' ? <ArrowLeft {...props}/> : <ArrowRight {...props}/>;
 
 /* ---------- Content ---------- */
 /* w and h are each file's own size. Logos are drawn at the same visual area, so a wide wordmark is not smaller than a round emblem. */
@@ -336,14 +344,16 @@ function ScrollProgress() {
 /* ---------- Small components ---------- */
 function TestiQuote({ text, who, limit = 400 }: { text: string; who: string; limit?: number }) {
   const [open, setOpen] = useState(false);
+  const t = useCopy();
   const quoteId = useId();
   const long = text.length > limit;
   return (
     <>
-      <blockquote id={quoteId} className={long && !open ? 'is-clamped' : undefined}><p>{text}</p></blockquote>
+      {/* the recommendations are quoted in the language they were written in */}
+      <blockquote id={quoteId} lang="en" dir="ltr" className={long && !open ? 'is-clamped' : undefined}><p>{text}</p></blockquote>
       {long && (
         <button type="button" className="testi-more" aria-expanded={open} aria-controls={quoteId} onClick={() => setOpen((value) => !value)}>
-          {open ? 'Show less' : 'Read more'}<span className="sr-only"> of {who}’s recommendation</span>
+          {open ? t.showLess : t.readMore}<span className="sr-only">{t.ofRecommendation(who)}</span>
         </button>
       )}
     </>
@@ -369,36 +379,47 @@ function Testimonials() {
   const stacked = useStackedTestimonials();
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef<number | null>(null);
+  const t = useCopy();
+  const rtl = useLang() === 'ar';
+  /* In Arabic the rail runs right to left: "next" sits to the left, and dragging or pressing the arrow keys follows that. */
+  const sign = rtl ? -1 : 1;
   const move = (direction: number) => {
     const rail = track.current!;
     const target = rail.children[(active + direction + testimonials.length) % testimonials.length] as HTMLElement;
-    rail.scrollTo({left: target.offsetLeft});
+    if (!rtl) {
+      rail.scrollTo({left: target.offsetLeft});
+      return;
+    }
+    // RTL scroll positions are negative, so line the card's right edge up with the rail's right edge instead
+    rail.scrollBy({left: target.getBoundingClientRect().right - rail.getBoundingClientRect().right});
   };
   return (
     <>
       <div data-reveal>
-        <h2 id="testimonials-title"><Lettering text="In good company"/></h2>
+        <h2 id="testimonials-title"><Lettering text={t.testimonialsTitle}/></h2>
         <div className="pager">
-          <button aria-label="Previous testimonial" onClick={() => move(-1)}><ArrowLeft/></button>
-          <button aria-label="Next testimonial" onClick={() => move(1)}><ArrowRight/></button>
+          <button aria-label={t.aria.prevTestimonial} onClick={() => move(-1)}><PrevArrow/></button>
+          <button aria-label={t.aria.nextTestimonial} onClick={() => move(1)}><NextArrow/></button>
         </div>
-        <p className="recommendations-context">A few words from the people I’ve designed, built and taught alongside.</p>
+        <p className="recommendations-context">{t.testimonialsContext}</p>
+        {t.testimonialsNote && <p className="recommendations-note">{t.testimonialsNote}</p>}
         <div className="recommendations-progress" role="status" aria-live="polite" aria-atomic="true">
-          <span className="sr-only">Recommendation {active+1} of {testimonials.length}</span>
+          <span className="sr-only">{t.recommendation(active+1, testimonials.length)}</span>
           <span aria-hidden="true">0{active+1}</span><i aria-hidden="true"><b style={{width: (active+1)*100/testimonials.length+'%'}}/></i><span aria-hidden="true">0{testimonials.length}</span>
         </div>
-        <a href={LINKEDIN}>View on LinkedIn <ArrowUpRight size={16}/></a>
+        <a href={LINKEDIN}>{t.viewOnLinkedIn} <OutArrow size={16}/></a>
       </div>
       <div className="quotes" data-stacked={stacked || undefined} onKeyDown={e => {
           if (!stacked && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
             e.preventDefault();
-            move(e.key === 'ArrowLeft' ? -1 : 1);
+            move((e.key === 'ArrowLeft' ? -1 : 1) * sign);
           }
-        }} ref={track} tabIndex={stacked ? undefined : 0} aria-label="Professional recommendations" role="group" aria-roledescription={stacked ? undefined : 'carousel'}
+        }} ref={track} tabIndex={stacked ? undefined : 0} aria-label={t.aria.recommendations} role="group" aria-roledescription={stacked ? undefined : 'carousel'}
         onScroll={e => {
           const rail = e.currentTarget;
           if (stacked) return;
-          setActive(Math.round(rail.scrollLeft / (rail.children[1] as HTMLElement).offsetLeft));
+          const step = Math.abs((rail.children[1] as HTMLElement).offsetLeft - (rail.children[0] as HTMLElement).offsetLeft);
+          setActive(Math.round(Math.abs(rail.scrollLeft) / Math.max(1, step)));
         }}
         onPointerDown={e => {
           if (stacked || e.pointerType !== 'mouse' || e.button || (e.target as HTMLElement).closest('button')) return;
@@ -406,14 +427,14 @@ function Testimonials() {
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
         onPointerUp={e => {
-          if (drag.current !== null && Math.abs(drag.current - e.clientX) > 40) move(Math.sign(drag.current - e.clientX));
+          if (drag.current !== null && Math.abs(drag.current - e.clientX) > 40) move(Math.sign(drag.current - e.clientX) * sign);
           drag.current = null;
         }}
         onPointerCancel={() => drag.current = null}>
         {testimonials.map((item,i) => <figure key={item.name} data-current={stacked || active===i} inert={!stacked && active!==i} aria-roledescription={stacked ? undefined : 'slide'} aria-label={stacked ? undefined : `${i+1} of ${testimonials.length}`}>
           <div className="voice-head"><span aria-hidden="true">“</span><small>0{i+1} / 0{testimonials.length}</small></div>
           <TestiQuote text={item.quote} who={item.name} limit={stacked ? 220 : 400}/>
-          <figcaption><strong>{item.name}</strong>{item.role}<p className="recommendation-relation">{item.relation}</p></figcaption>
+          <figcaption lang="en" dir="ltr"><strong>{item.name}</strong>{item.role}<p className="recommendation-relation">{item.relation}</p></figcaption>
         </figure>)}
       </div>
     </>
@@ -423,6 +444,7 @@ function Testimonials() {
 function Clocks() {
   // empty until the page is in the browser, so the server HTML and the first browser render are identical
   const [now, setNow] = useState<Date | null>(null);
+  const t = useCopy();
   useEffect(() => {
     setNow(new Date());
     const timer = window.setInterval(() => setNow(new Date()), 30000);
@@ -431,7 +453,7 @@ function Clocks() {
   const time = (timeZone: string) => (now ? new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone }).format(now) : '--:--');
   return (
     <p className="clocks">
-      <span>Cairo <time>{time('Africa/Cairo')}</time></span>
+      <span>{t.cairo} <time>{time('Africa/Cairo')}</time></span>
     </p>
   );
 }
@@ -471,26 +493,10 @@ function useRoute(initialPath?: string) {
   return [path, navigate] as const;
 }
 
-const stories: Record<string, string> = {
-  [STC_PATH]: 'I mapped how a field inspector and an admin share one ticket, from assignment to the final report.',
-  [FANID_PATH]: 'I compared four tournaments to design a fan journey from registration to the stadium gate.',
-  [FILM_PATH]: 'I traced where filmmakers get stuck across three platforms and prioritized ten usability findings.',
-  [WIJHA_PATH]: 'I explored how supervisors could review an AI recommendation before assigning work.',
-  [BOOKFAIR_PATH]: 'I connected visitor wayfinding and signing queues with the organizer’s view of crowd levels.',
-};
-
-const practice = [
-  {name: 'Research & benchmarking', path: FANID_PATH, text: 'I compare how existing products handle a task. For Fan-ID, I looked at how tickets, identity checks and transport worked together across four tournaments.'},
-  {name: 'Journey mapping & service design', path: BOOKFAIR_PATH, text: 'I map what a visitor needs alongside the work behind the scenes. At the book fair, that meant connecting a visitor’s route with live crowd information for organizers.'},
-  {name: 'Workflow design', path: STC_PATH, text: 'I turn business requirements into user stories and workflows. For STC, I wrote 44 user stories for two roles, inspector and admin, and mapped how one ticket moves between them across 15 screens.'},
-  {name: 'UX audits', path: FILM_PATH, text: 'I trace a task across the service, rate blockers by severity and propose fixes. For Film Saudi, four high-severity issues shaped the first round of recommendations.'},
-  {name: 'Concept design', path: WIJHA_PATH, text: 'I shape early product and service ideas into concepts and PoC screens a client can react to. For Wijha, a dispatch engine idea became four PoC screens.'},
-  {name: 'AI-assisted prototyping', path: '', text: 'I turn proofs of concept into interactive prototypes with AI-assisted coding. I can try a flow, change how it responds to input and review the next version before handoff.'},
-];
-
 type OpenCase = (event: React.MouseEvent<HTMLAnchorElement>) => void;
 
 function WorkGallery({ openCase }: { openCase: OpenCase }) {
+  const t = useCopy();
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [pinned, setPinned] = useState(false);
@@ -540,11 +546,14 @@ function WorkGallery({ openCase }: { openCase: OpenCase }) {
     <div ref={track} className={pinned ? 'work-track pinned' : 'work-track'} style={pinned ? {height: (100 + count * 70) + 'svh'} : undefined}>
       <div className="gallery-frame">
         <div className="gallery-heading">
-          <h2>Selected work</h2>
-          <span>{pinned && <b>0{active+1} / </b>}0{count}{!pinned && ' projects'}</span>
+          <h2>{t.selectedWork}</h2>
+          <span>{pinned && <b>0{active+1} / </b>}0{count}{!pinned && ` ${t.projects}`}</span>
         </div>
         <div className="slides">
-          {highlights.map(({ project, title, detail, path }, i) =>
+          {highlights.map(({ project, path, ...item }, i) => {
+            const { title, detail } = t.projectTitles[path] ?? item;
+            const status = project.preview?.facts.find(([label]) => label === 'Status')?.[1] ?? '';
+            return (
             <a className="slide" key={path} href={path} onClick={openCase} inert={pinned && active !== i}>
               <div className="artwork" style={{backgroundImage: `url(${project.cover})`}} data-project={path.split("/").pop()}>
                 <CoverArt src={project.cover}/>
@@ -552,15 +561,18 @@ function WorkGallery({ openCase }: { openCase: OpenCase }) {
               <div className="story">
                 <small>{detail}</small>
                 <h3>{title}</h3>
-                <p>{stories[path]}</p>
-                <span>{project.preview?.facts.find(([label]) => label === 'Status')?.[1]}</span>
-                <strong>View case study <ArrowUpRight size={19}/></strong>
+                <p>{t.stories[path]}</p>
+                <span>{t.status[status] ?? status}</span>
+                <strong>{t.viewCase} <OutArrow size={19}/></strong>
               </div>
-            </a>)}
+            </a>);
+          })}
         </div>
         {pinned && <div className="chapters">
-          {highlights.map(({ title }, i) =>
-            <button key={title} aria-pressed={i === active} aria-label={title} onClick={() => jump(i)}>0{i+1}<span> &nbsp; {title}</span></button>)}
+          {highlights.map(({ path, title: english }, i) => {
+            const title = t.projectTitles[path]?.title ?? english;
+            return <button key={path} aria-pressed={i === active} aria-label={title} onClick={() => jump(i)}>0{i+1}<span> &nbsp; {title}</span></button>;
+          })}
         </div>}
       </div>
       {/* Snap points, one per project, at the scroll position where that project is fully in view (the same spot jump() uses). */}
@@ -570,17 +582,22 @@ function WorkGallery({ openCase }: { openCase: OpenCase }) {
 }
 
 /* One list for the header, the floating bar and the drawer, in the order the sections appear on the page. */
-const homeSections = [
-  { id: 'work', label: 'Work' },
-  { id: 'about', label: 'About' },
-  { id: 'process', label: 'How I work' },
-  { id: 'testimonials', label: 'Testimonials' },
-  { id: 'contact', label: 'Contact' },
-];
+const useHomeSections = () => {
+  const { nav } = useCopy();
+  return [
+    { id: 'work', label: nav.work },
+    { id: 'about', label: nav.about },
+    { id: 'process', label: nav.process },
+    { id: 'testimonials', label: nav.testimonials },
+    { id: 'contact', label: nav.contact },
+  ];
+};
 
 function FloatingNav({ openMenu }: { openMenu: () => void }) {
   const [section, setSection] = useState('');
   const dock = useRef<HTMLElement>(null);
+  const t = useCopy();
+  const homeSections = useHomeSections();
   /* the same hide-on-scroll-down as the case pages, so the bar never sits over the text on a phone */
   useNavAutoHide(dock, true);
   useStepAsideAtFooter(dock);
@@ -602,10 +619,10 @@ function FloatingNav({ openMenu }: { openMenu: () => void }) {
       window.removeEventListener('resize', update);
     };
   }, []);
-  return <nav ref={dock} aria-label="Quick navigation" className="dock" inert={!section}>
-    <a href="#top" aria-label="Back to top"><HMark/></a>
+  return <nav ref={dock} aria-label={t.aria.quickNav} className="dock" inert={!section}>
+    <a href="#top" aria-label={t.aria.backToTop}><HMark/></a>
     {homeSections.map(({ id, label }) => <a key={id} href={'#'+id} aria-current={section === id ? 'location' : undefined}>{label}</a>)}
-    <button onClick={openMenu} aria-label="Open navigation"><Menu size={20}/></button>
+    <button onClick={openMenu} aria-label={t.aria.openMenu}><Menu size={20}/></button>
   </nav>;
 }
 
@@ -613,9 +630,13 @@ function FloatingNav({ openMenu }: { openMenu: () => void }) {
 const featured = [...highlights.slice(1), highlights[0]];
 
 function Home({ navigate }: { navigate: (path: string) => void }) {
+  const t = useCopy();
+  const rtl = useLang() === 'ar';
+  const homeSections = useHomeSections();
   const [index, setIndex] = useState(0);
   const [method, setMethod] = useState(0);
   const current = featured[index];
+  const currentTitle = t.projectTitles[current.path] ?? current;
   const menu = useRef<HTMLDialogElement>(null);
   const start = useRef<number | null>(null);
   const move = (direction: number) => setIndex(i => (i + direction + featured.length) % featured.length);
@@ -632,8 +653,10 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
     document.startViewTransition(() => navigate(to));
   };
   const links = <>
-    <a href="#top">Home</a>{homeSections.map(({ id, label }) => <a key={id} href={'#'+id}>{label}</a>)}
+    <a href="#top">{t.nav.home}</a>{homeSections.map(({ id, label }) => <a key={id} href={'#'+id}>{label}</a>)}
   </>;
+  /* A plain link, so the other language loads as its own page with the right direction from the first paint. */
+  const switchLang = <a className="lang-switch" href={t.otherLang.href} hrefLang={t.otherLang.lang} lang={t.otherLang.lang} aria-label={t.otherLang.label}>{t.otherLang.short}</a>;
   return (
     <main id="main" tabIndex={-1} className="studio">
       <Opening/>
@@ -642,30 +665,34 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
       <HeroSequence>
       <section className="stage" aria-labelledby="intro-title">
         <aside className="rail">
-          <button aria-label="Open menu" onClick={() => menu.current?.showModal()}><Menu size={26} /></button>
+          <button aria-label={t.aria.openMenu} onClick={() => menu.current?.showModal()}><Menu size={26} /></button>
           <a href={LINKEDIN}>LinkedIn</a>
           <a href={BEHANCE}>Behance</a>
         </aside>
-        <dialog className="drawer" ref={menu} aria-label="Navigation" onClick={() => menu.current?.close()}>
-          <button aria-label="Close menu"><X /></button>
-          <nav>{links}<a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a></nav>
+        <dialog className="drawer" ref={menu} aria-label={t.aria.navigation} onClick={() => menu.current?.close()}>
+          <button aria-label={t.aria.closeMenu}><X /></button>
+          <nav>{links}<a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">{t.nav.resume} <span aria-hidden="true">{rtl ? '↖' : '↗'}</span></a>{switchLang}</nav>
         </dialog>
         <header className="mast">
-          <a className="wordmark" href="#top" aria-label="Higazy home"><HMark />IGAZY<span>.</span></a>
-          <nav aria-label="Main navigation">{links}</nav>
-          <a className="resume-link" href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <ArrowUpRight size={17}/></a>
+          {/* the wordmark is a Latin logo, so it keeps its left-to-right order on the Arabic page */}
+          <a className="wordmark" href="#top" aria-label={t.aria.home} dir="ltr"><HMark />IGAZY<span>.</span></a>
+          <nav aria-label={t.aria.mainNav}>{links}</nav>
+          <div className="mast-actions">
+            {switchLang}
+            <a className="resume-link" href="/cv.pdf?v=3" target="_blank" rel="noreferrer">{t.nav.resume} <OutArrow size={17}/></a>
+          </div>
         </header>
         <div className="scene">
           <NightSky/>
           <div className="hero-proof" aria-hidden="true">
-            <span className="role">My work in numbers</span>
-            <div><strong>25+</strong> Proofs of concept</div>
-            <div><strong>5</strong> Advanced to live products</div>
-            <div><strong>10+</strong> UX audits</div>
+            <span className="role">{t.proofTitle}</span>
+            <div><strong>25+</strong> {t.proof[0]}</div>
+            <div><strong>5</strong> {t.proof[1]}</div>
+            <div><strong>10+</strong> {t.proof[2]}</div>
           </div>
           <div className="hero-lab" aria-hidden="true">
-            <span className="role">Interactive prototyping</span>
-            <strong>From PoC to <br/>prototype.</strong>
+            <span className="role">{t.labTitle}</span>
+            <strong>{t.lab[0]} <br/>{t.lab[1]}</strong>
             <svg viewBox="0 0 290 80" fill="none" stroke="currentColor">
               <rect x="2" y="6" width="80" height="64" rx="6"/><path d="M12 19h59M12 29h33v29H12zM51 32h19M51 40h14"/>
               <path className="link-flow" d="M92 38h92m-8-7 8 7-8 7" strokeWidth="2"/>
@@ -675,94 +702,94 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
             </svg>
           </div>
           <div className="identity">
-            <span className="role">UX Designer</span>
-            <h1 id="intro-title"><span>Mohamed</span> <span>Higazy.</span></h1>
-            <p><MapPin size={16}/> Giza, Egypt</p>
+            <span className="role">{t.role}</span>
+            <h1 id="intro-title"><span>{t.name[0]}</span> <span>{t.name[1]}</span></h1>
+            <p><MapPin size={16}/> {t.location}</p>
           </div>
           <div className="portrait">
             <img
               src="/portrait.webp"
               width={1672}
               height={941}
-              alt="Portrait of Mohamed Higazy"
+              alt={t.aria.portrait}
               fetchPriority="high"
               draggable={false}
             />
           </div>
           <div className="pitch">
-            <h2>Making complex<br/>services simple.</h2>
-            <p>Many users. Strict rules. Long journeys. I&nbsp;turn complex government and enterprise services into one clear experience.</p>
-            <a href="#work">View selected work <ArrowDownRight size={19}/></a>
+            <h2>{t.pitchTitle[0]}<br/>{t.pitchTitle[1]}</h2>
+            <p>{t.pitch}</p>
+            <a href="#work">{t.pitchCta} <DownArrow size={19}/></a>
           </div>
         </div>
-        <div className="strip" role="group" aria-label="Featured projects" aria-roledescription="carousel"
+        <div className="strip" role="group" aria-label={t.aria.featured} aria-roledescription="carousel"
           onTouchStart={event => start.current = event.touches[0].clientX}
           onTouchEnd={event => {
             if (start.current === null) return;
             const dx = start.current - event.changedTouches[0].clientX;
-            if (Math.abs(dx) > 55) move(Math.sign(dx));
+            if (Math.abs(dx) > 55) move(Math.sign(dx) * (rtl ? -1 : 1));
             start.current = null;
           }}>
           <div className="paging">
-            <span>Featured work</span>
+            <span>{t.featured}</span>
             <div><b>0{index+1}</b><i><em style={{width: (index+1)*100/featured.length + '%'}}/></i>{String(featured.length).padStart(2, '0')}</div>
           </div>
           <a className="spot" href={current.path} onClick={openCase} aria-live="polite">
             <picture key={current.path}>
               <CoverArt src={current.project.cover} priority/>
             </picture>
-            <div key={current.title}><strong>{current.title} <ArrowUpRight size={19}/></strong>{current.detail}</div>
+            <div key={current.path}><strong>{currentTitle.title} <OutArrow size={19}/></strong>{currentTitle.detail}</div>
           </a>
           <div className="pager">
-            <button aria-label="Previous project" onClick={() => move(-1)}><ArrowLeft/></button>
-            <button aria-label="Next project" onClick={() => move(1)}><ArrowRight/></button>
+            <button aria-label={t.aria.prevProject} onClick={() => move(-1)}><PrevArrow/></button>
+            <button aria-label={t.aria.nextProject} onClick={() => move(1)}><NextArrow/></button>
           </div>
         </div>
       </section>
       </HeroSequence>
       <section id="work" className="collection">
         <WorkGallery openCase={openCase}/>
-        <details className="archive"><summary>More work on Behance <Plus/></summary>
+        <details className="archive"><summary>{t.moreWork} <Plus/></summary>
           {projects.filter(project => project.url.startsWith('https')).map(project =>
             <a key={project.id} href={project.url} target="_blank" rel="noreferrer">
-              {project.title}<img loading="lazy" src={`/archive/${project.id}.webp`} alt=""/><ArrowUpRight/>
+              <span lang="en" dir="ltr">{project.title}</span><img loading="lazy" src={`/archive/${project.id}.webp`} alt=""/><OutArrow/>
             </a>)}
         </details>
       </section>
       <section id="about" className="bio">
         <div data-reveal>
-          <h2><Lettering text="About me"/></h2>
+          <h2><Lettering text={t.aboutTitle}/></h2>
           <img className="bio-photo" src="/frames/center.webp" loading="lazy" alt=""/>
-          <a href="/cv.pdf?v=3" download>Download resume <Download size={16}/></a>
+          <a href="/cv.pdf?v=3" download>{t.downloadResume} <Download size={16}/></a>
         </div>
         <div data-reveal>
-          <p className="reading">{"I’m Mohamed, a UX Designer based in Giza. I’ve spent over three years designing complex services for government and enterprise teams, from early research to products that went live.".split(' ').map((word, i, words) =>
+          <p className="reading">{t.aboutLead.split(' ').map((word, i, words) =>
             <span key={i} style={{ animationRange: `entry 0% cover ${24 + 34 * i / words.length}%` }}>{word} </span>)}</p>
-          <p>At Tabby, I helped customers resolve payment issues across three countries. That experience shaped the questions I asked at TAM. Where does the next step become unclear? Who takes over when something goes wrong?</p>
-          <p>I use research, service blueprints and interactive prototypes to work through those questions with product and engineering teams.</p>
-          <dl className="track-record" aria-label="Work in numbers">
-            <div><dt>Proofs of concept designed</dt><dd>25+</dd></div>
-            <div><dt>Advanced to live products</dt><dd>5</dd></div>
-            <div><dt>Live products audited</dt><dd>10+</dd></div>
+          <p>{t.about[0]}</p>
+          <p>{t.about[1]}</p>
+          <dl className="track-record" aria-label={t.aria.workInNumbers}>
+            <div><dt>{t.track[0]}</dt><dd>25+</dd></div>
+            <div><dt>{t.track[1]}</dt><dd>5</dd></div>
+            <div><dt>{t.track[2]}</dt><dd>10+</dd></div>
           </dl>
         </div>
         <div className="partners">
-          <h3>Teams I’ve worked with</h3>
+          <h3>{t.teams}</h3>
           <ul data-reveal>{clients.map((client, i) =>
             <li key={client.name} style={{transitionDelay: (i % 7) * 65 + "ms", '--logo-h': Math.min(58, Math.round(Math.sqrt(2300 * client.h / client.w)))} as React.CSSProperties}><img loading="lazy" src={client.src} alt={client.name} width={client.w} height={client.h}/></li>)}</ul>
         </div>
       </section>
       <section id="process" className="practice">
         <div className="method-visual">
-          <h2 data-reveal><Lettering text="How I work"/></h2>
+          <h2 data-reveal><Lettering text={t.processTitle}/></h2>
           <PracticeShape index={method}/>
         </div>
         <div data-reveal>
-          {practice.map(({ name, text, path }, i) =>
+          {t.practice.map(({ name, text, path }, i) =>
             <details name="practice" key={name} open={i === method} onToggle={event => { if (event.currentTarget.open) setMethod(i); }}>
               <summary>{name} <Plus/></summary>
               <p>{text}</p>
-              {path && <a href={path} onClick={openCase}>Explore {highlights.find(item => item.path === path)?.title} <ArrowUpRight size={17}/></a>}
+              {path && <a href={path} onClick={openCase}>{t.explore} {t.projectTitles[path]?.title ?? highlights.find(item => item.path === path)?.title} <OutArrow size={17}/></a>}
             </details>)}
         </div>
       </section>
@@ -774,23 +801,24 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
 }
 
 function HomeFooter() {
+  const t = useCopy();
   return (
     <footer id="contact" className="studio-contact">
       <div>
-        <h2 data-reveal><Lettering text="Let’s talk."/></h2>
-        <p className="availability">Open to UX roles in Egypt and Saudi Arabia, remote or hybrid.</p>
-        <a href={`mailto:${EMAIL}`}>{EMAIL} <ArrowUpRight/></a>
+        <h2 data-reveal><Lettering text={t.talk}/></h2>
+        <p className="availability">{t.availability}</p>
+        <a href={`mailto:${EMAIL}`}><bdi>{EMAIL}</bdi> <OutArrow/></a>
       </div>
-      <nav aria-label="Contact links">
-        <a href={LINKEDIN}>LinkedIn <ArrowUpRight/></a>
-        <a href={BEHANCE}>Behance <ArrowUpRight/></a>
-        <a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <ArrowUpRight/></a>
+      <nav aria-label={t.aria.contactLinks}>
+        <a href={LINKEDIN}>LinkedIn <OutArrow/></a>
+        <a href={BEHANCE}>Behance <OutArrow/></a>
+        <a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">{t.nav.resume} <OutArrow/></a>
       </nav>
-      <div className="closing-name" aria-hidden="true">Higazy.</div>
+      <div className="closing-name" aria-hidden="true">{t.closingName}</div>
       <div className="signature">
-        <a className="wordmark" href="#top" aria-label="Higazy home"><HMark/>IGAZY<span>.</span></a>
+        <a className="wordmark" href="#top" aria-label={t.aria.home} dir="ltr"><HMark/>IGAZY<span>.</span></a>
         <Clocks/>
-        <a href="#top">Back to top <ArrowUp/></a>
+        <a href="#top">{t.backToTop} <ArrowUp/></a>
       </div>
     </footer>
   );
@@ -843,6 +871,12 @@ function App({ initialPath }: { initialPath?: string } = {}) {
   const isStc = path === STC_PATH;
   const isBookFair = path === BOOKFAIR_PATH;
   const isCase = isWijha || isFanId || isFilm || isStc || isBookFair;
+  const lang = isCase ? 'en' : langOf(path);
+  // the built page already has the right lang and dir; this keeps them right after moving between pages in the app
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }, [lang]);
   const goWork = () => {
     navigate('/');
     requestAnimationFrame(() => {
@@ -863,8 +897,8 @@ function App({ initialPath }: { initialPath?: string } = {}) {
   useEffect(() => { markVisit(); }, [path]);
 
   return (
-    <>
-      <a className="skip-link" href="#main">Skip to content</a>
+    <LangContext.Provider value={lang}>
+      <a className="skip-link" href="#main">{homeCopy[lang].skip}</a>
       {isCase && <>
         {pointerEffects && <Cursor />}
         <ScrollProgress />
@@ -888,7 +922,7 @@ function App({ initialPath }: { initialPath?: string } = {}) {
       <HomeFooter key={`footer-${path}`}/>
       <Analytics />
       <SpeedInsights />
-    </>
+    </LangContext.Provider>
   );
 }
 

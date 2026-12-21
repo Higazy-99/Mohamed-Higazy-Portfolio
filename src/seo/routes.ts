@@ -10,6 +10,8 @@ export type SeoRoute = {
   ogImage: string;
   ogImageAlt: string;
   type: 'website' | 'article';
+  /** Pages in another language than English. Sets <html lang> and dir in the built file. */
+  lang?: 'ar';
 };
 
 export const routes: SeoRoute[] = [
@@ -20,6 +22,15 @@ export const routes: SeoRoute[] = [
     ogImage: '/og/higazy-hero.jpg?v=2',
     ogImageAlt: 'Mohamed Higazy, UX Designer',
     type: 'website',
+  },
+  {
+    path: '/ar',
+    title: 'محمد حجازي – مصمم تجربة المستخدم',
+    description: 'مصمم تجربة مستخدم من الجيزة، مصر. أحوّل الخدمات الحكومية وخدمات المؤسسات المعقّدة، بمستخدميها الكُثر وأنظمتها الصارمة، إلى تجربة واحدة واضحة.',
+    ogImage: '/og/higazy-hero.jpg?v=2',
+    ogImageAlt: 'محمد حجازي، مصمم تجربة المستخدم',
+    type: 'website',
+    lang: 'ar',
   },
   {
     path: '/work/wijha',

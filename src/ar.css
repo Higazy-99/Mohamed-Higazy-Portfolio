@@ -1,0 +1,130 @@
+/* Arabic home page (/ar): fonts, right-to-left layout and motion.
+   Everything here is scoped to [dir=rtl] or :lang(ar), so the English pages are untouched.
+   Thmanyah is listed first and is used once its files are in src/fonts/ar; until then IBM Plex Sans Arabic (SIL OFL) stands in.
+   Latin words inside Arabic text (STC, PoC, LinkedIn) fall through to DM Sans, the English site's face. */
+@font-face { font-family: "Plex Arabic"; src: url("./fonts/ar/plex-arabic-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("./fonts/ar/plex-arabic-600.woff2") format("woff2"); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("./fonts/ar/plex-arabic-700.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
+
+:root[dir="rtl"] {
+  --ar-text: "Thmanyah Sans", "Plex Arabic", "DM Sans", sans-serif;
+  --ar-display: "Thmanyah Serif Display", "Thmanyah Sans", "Plex Arabic", "DM Sans", sans-serif;
+  --headline: var(--ar-display);
+  /* +1 in English, -1 in Arabic: horizontal nudges and slides follow the reading direction */
+  --dir: -1;
+}
+:root { --dir: 1; }
+
+[dir="rtl"] .studio, [dir="rtl"] .studio-contact, [dir="rtl"] .skip-link, [dir="rtl"] .drawer {
+  --display: var(--ar-text);
+  font-family: var(--ar-text);
+}
+/* Arabic never takes letter spacing (it pulls joined letters apart) or capitals */
+[dir="rtl"] :is(.studio, .studio-contact) :is(h1, h2, h3, .role, .paging > span, .story small, .partners h3, summary, .pitch h2, p, a:not(.wordmark), dt, button) {
+  letter-spacing: 0;
+}
+[dir="rtl"] .studio-contact .wordmark, [dir="rtl"] .mast .wordmark { letter-spacing: -.04em; font-family: "DM Sans", sans-serif; }
+
+/* ---------- Type: Arabic needs more room above and below the line ---------- */
+[dir="rtl"] .identity h1 { font-weight: 800; line-height: 1.22; font-size: min(7.4vw, 16svh); }
+[dir="rtl"] .identity h1 span { padding-block: .04em; }
+[dir="rtl"] .studio .slide h3 { line-height: 1.25; font-weight: 700; }
+[dir="rtl"] .studio-contact h2 { line-height: 1.2; font-size: min(11vw, 230px); }
+[dir="rtl"] .closing-name { line-height: 1.15; font-size: 24vw; font-weight: 800; }
+[dir="rtl"] .studio :is(.collection,.bio,.practice,#testimonials) h2 { font-weight: 700; line-height: 1.3; }
+[dir="rtl"] .pitch h2 { font-weight: 700; line-height: 1.35; }
+[dir="rtl"] .pitch p, [dir="rtl"] .story p, [dir="rtl"] .practice p, [dir="rtl"] .bio p + p { line-height: 1.85; }
+[dir="rtl"] .bio p.reading { line-height: 1.75; }
+[dir="rtl"] .role, [dir="rtl"] .paging > span, [dir="rtl"] .story small, [dir="rtl"] .partners h3 { font-size: 15px; font-weight: 600; }
+[dir="rtl"] .hero-proof strong, [dir="rtl"] .hero-lab strong { line-height: 1.25; }
+[dir="rtl"] .hero-lab strong { font-size: 3.4vw; }
+[dir="rtl"] .studio summary { font-weight: 500; }
+/* numbers and Latin names stay in the English face, so 25+ and STC look the same on both pages */
+[dir="rtl"] :is(.hero-proof strong, .track-record dd, .paging div, .gallery-heading span, .chapters button, .quotes small, .clocks) { font-family: "DM Sans", sans-serif; }
+.recommendations-note { margin-top: 10px; font-size: 14px; color: #a6a7a1; }
+
+/* ---------- Layout: mirror what CSS positions by left/right ---------- */
+[dir="rtl"] .rail { border-right: 0; border-left: 1px solid var(--rule); }
+[dir="rtl"] .rail a { transform: none; }
+[dir="rtl"] .mast nav a::after { transform-origin: right; }
+.mast-actions { display: flex; align-items: center; gap: 10px; }
+.lang-switch {
+  display: grid; place-items: center; min-width: 46px; height: 46px; padding: 0 12px;
+  border: 1px solid var(--rule); color: #f6fafb; font-weight: 600; font-size: 15px;
+  transition: border-color .3s var(--ease), color .3s var(--ease);
+}
+.lang-switch:hover, .lang-switch:focus-visible { border-color: var(--accent); color: var(--accent); }
+.lang-switch:lang(ar) { font-family: "Plex Arabic", sans-serif; font-size: 18px; }
+.drawer .lang-switch { justify-content: start; border: 0; border-bottom: 1px solid var(--rule); height: auto; padding: 0; font-size: inherit; }
+[dir="rtl"] .scene .portrait img { transform-origin: 100% 32%; }
+[dir="rtl"] .night-sky { scale: -1 1; }
+[dir="rtl"] .orbit svg { rotate: calc(var(--zoom-step) * -36deg + var(--lab) * -72deg); }
+[dir="rtl"] .archive img { right: auto; left: 14%; transform: translateY(10px) rotate(3deg); }
+[dir="rtl"] .archive a:is(:hover,:focus-visible) img { transform: rotate(-3deg); }
+[dir="rtl"] .chapters button { text-align: right; }
+[dir="rtl"] .chapters::before { transform-origin: right; }
+[dir="rtl"] .quotes figure:last-child { margin-right: 0; margin-left: 9%; }
+[dir="rtl"] .practice-shape { margin: 40px 0 0 auto; }
+[dir="rtl"] .clocks time { margin-left: 0; margin-right: 4px; }
+[dir="rtl"] .skip-link { left: auto; right: 12px; }
+[dir="rtl"] .quotes blockquote { text-align: left; }
+[dir="rtl"] .quotes figcaption { text-align: left; }
+[dir="rtl"] .spot img { animation-name: unveil-rtl; }
+@keyframes unveil-rtl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+
+/* arrows nudge toward where they point */
+[dir="rtl"] .stage a:hover svg:not(.h-mark), [dir="rtl"] .slide:hover svg { transform: translate(-3px,-3px); }
+[dir="rtl"] .stage .pitch a:hover svg { transform: translate(-3px,3px); }
+[dir="rtl"] .studio-contact a:hover svg:not(.h-mark), [dir="rtl"] .practice a:hover svg { translate: -3px -3px; }
+
+/* ---------- Loading screen ---------- */
+[dir="rtl"] .opening > span { right: auto; left: 6vw; }
+[dir="rtl"] .opening strong { left: auto; right: 6vw; height: 1.3em; line-height: 1.3; font-weight: 800; }
+
+/* ---------- Phones and portrait tablets ---------- */
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  [dir="rtl"] .mast { padding-left: var(--pad); padding-right: 0; }
+  [dir="rtl"] .strip { padding-left: 12px; padding-right: 0; }
+  [dir="rtl"] .quotes figure:last-child { margin-left: 0; }
+  [dir="rtl"] .identity h1 { font-size: min(12.5vw, 80px); }
+  [dir="rtl"] .studio-contact h2 { font-size: 19vw; }
+  [dir="rtl"] .hero-lab strong { font-size: 7vw; }
+  [dir="rtl"] .practice-shape { margin: 14px auto 0; }
+  .lang-switch { min-width: 40px; height: 40px; padding: 0 10px; }
+}
+@media (max-width: 1024px) and (orientation: portrait), (max-width: 760px) {
+  [dir="rtl"] .stage .strip { padding-right: 0; padding-left: 55px; }
+}
+@media (max-width: 760px) {
+  [dir="rtl"] .quotes figure { padding-left: clamp(24px,3vw,56px); padding-right: 0; }
+}
+@media (max-width: 380px) {
+  [dir="rtl"] .stage .strip { padding-left: 44px; }
+}
+@media (max-width: 1024px) and (max-height: 719px) {
+  [dir="rtl"] .pinned .slide:not([hidden]) { text-align: right; }
+}
+
+/* ---------- Motion, Arabic only ----------
+   1. The name rises line by line (as in English) and a lime rule then draws under it from the right, the way Arabic is read.
+   2. The pitch headline arrives word by word.
+   3. Section headings gather word by word on scroll (see Signal.tsx: whole words, so letters stay joined). */
+@media (prefers-reduced-motion: no-preference) {
+  [dir="rtl"] .identity h1 { position: relative; }
+  [dir="rtl"] .identity h1::after {
+    content: ''; position: absolute; inset-inline: 0 18%; bottom: -.08em; height: max(3px,.05em);
+    background: var(--accent); transform-origin: right; animation: rule-in .9s .55s var(--ease) both;
+  }
+  [dir="rtl"] .pitch h2 { animation: word-rise .8s .25s var(--ease) both; }
+  [dir="rtl"] .letter-word > span { --lift: .55em; }
+  [dir="rtl"] .letter-word:nth-child(even) > span { --lift: -.45em; }
+  [dir="rtl"] .studio .slide h3 { transition: color .25s, translate .5s var(--ease); }
+  [dir="rtl"] .studio .slide:hover h3 { translate: calc(var(--dir) * 10px) 0; }
+  [dir="rtl"] .strip .spot div { animation: slide-in-rtl .5s var(--ease); }
+}
+@keyframes rule-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes word-rise { from { opacity: 0; clip-path: inset(0 0 100% 0); translate: 0 .4em; } to { opacity: 1; clip-path: inset(-10%); translate: 0; } }
+@keyframes slide-in-rtl { from { opacity: 0; translate: -24px 0; } to { opacity: 1; translate: 0; } }
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  [dir="rtl"] .identity h1::after { inset-inline: 15%; }
+}

@@ -1,14 +1,17 @@
 /* Arabic home page (/ar): fonts, right-to-left layout and motion.
    Everything here is scoped to [dir=rtl] or :lang(ar), so the English pages are untouched.
-   Thmanyah is listed first and is used once its files are in src/fonts/ar; until then IBM Plex Sans Arabic (SIL OFL) stands in.
-   Latin words inside Arabic text (STC, PoC, LinkedIn) fall through to DM Sans, the English site's face. */
-@font-face { font-family: "Plex Arabic"; src: url("./fonts/ar/plex-arabic-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Plex Arabic"; src: url("./fonts/ar/plex-arabic-600.woff2") format("woff2"); font-weight: 500 600; font-display: swap; }
-@font-face { font-family: "Plex Arabic"; src: url("./fonts/ar/plex-arabic-700.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
+   Thmanyah Sans (thmanyah LLC): free for personal and commercial use, websites included, as part of a bundled product; the files
+   may not be redistributed or hosted on their own. They are imported from src/fonts/ar, so Vite bundles them into /assets.
+   It covers Arabic letters only here (unicode-range), so Latin words inside Arabic text (STC, PoC, LinkedIn) and numbers keep
+   the English site's faces: DM Sans for text and Rockstar for display. */
+@font-face { font-family: "Thmanyah Sans"; src: url("./fonts/ar/thmanyah-sans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2060; }
+@font-face { font-family: "Thmanyah Sans"; src: url("./fonts/ar/thmanyah-sans-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2060; }
+@font-face { font-family: "Thmanyah Sans"; src: url("./fonts/ar/thmanyah-sans-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2060; }
+@font-face { font-family: "Thmanyah Sans"; src: url("./fonts/ar/thmanyah-sans-Black.woff2") format("woff2"); font-weight: 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2060; }
 
 :root[dir="rtl"] {
-  --ar-text: "Thmanyah Sans", "Plex Arabic", "DM Sans", sans-serif;
-  --ar-display: "Thmanyah Serif Display", "Thmanyah Sans", "Plex Arabic", Rockstar, "DM Sans", sans-serif;
+  --ar-text: "Thmanyah Sans", "DM Sans", sans-serif;
+  --ar-display: "Thmanyah Sans", Rockstar, "DM Sans", sans-serif;
   --headline: var(--ar-display);
   /* +1 in English, -1 in Arabic: horizontal nudges and slides follow the reading direction */
   --dir: -1;
@@ -54,7 +57,7 @@
   transition: border-color .3s var(--ease), color .3s var(--ease);
 }
 .lang-switch:hover, .lang-switch:focus-visible { border-color: var(--accent); color: var(--accent); }
-.lang-switch:lang(ar) { font-family: "Plex Arabic", sans-serif; font-size: 18px; }
+.lang-switch:lang(ar) { font-family: "Thmanyah Sans", sans-serif; font-size: 18px; }
 .drawer .lang-switch { justify-content: start; border: 0; border-bottom: 1px solid var(--rule); height: auto; padding: 0; font-size: inherit; }
 [dir="rtl"] .scene .portrait img { transform-origin: 100% 32%; }
 [dir="rtl"] .night-sky, [dir="rtl"] .scroll-thread, [dir="rtl"] .hero-lab svg { scale: -1 1; }

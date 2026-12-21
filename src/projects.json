@@ -79,7 +79,7 @@
   {
     "id": 1000000003,
     "url": "/work/film-saudi",
-    "cover": "/case/film-saudi/cover.webp",
+    "cover": "/case/film-saudi/cover.webp?v=2",
     "category": "UX audit · Heuristic evaluation · 2025",
     "title": "Film Saudi – UX Audit",
     "description": "A heuristic evaluation of a film-industry platform: 10 findings rated by severity, with recommendations, an improved journey, flows and information architecture.",
@@ -128,7 +128,7 @@
   {
     "id": 1000000004,
     "url": "/work/stc-inspector",
-    "cover": "/case/stc-inspector/cover.webp",
+    "cover": "/case/stc-inspector/cover.webp?v=2",
     "category": "UX case study · Field inspection · 2025",
     "title": "STC Inspector – Field Inspection MVP",
     "description": "One workflow for the inspector on site and the admin behind the desk, delivered as an MVP.",

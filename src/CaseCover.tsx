@@ -1,8 +1,8 @@
 import CoverArt from './CoverArt';
 const spreads = {
-  'stc-inspector': ['m-home', 'm-inspection', 'm-violation-sent'],
+  'stc-inspector': [],
   'fan-id': ['phone-home', 'phone-seats', 'phone-pass'],
-  'film-saudi': ['hero'],
+  'film-saudi': [],
   'book-fair': ['dashboard'],
   wijha: [],
 };

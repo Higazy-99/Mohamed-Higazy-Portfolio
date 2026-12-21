@@ -130,7 +130,8 @@ const en: HomeCopy = {
 
 /* Arabic copy: Modern Standard Arabic in a plain, direct voice that reads naturally in both Egypt and Saudi Arabia.
    Product and company names stay as they are written (STC, Fan-ID, Film Saudi, TAM, Tabby, Behance, LinkedIn);
-   method names are in Arabic first, with the English term only where recruiters search for it (PoC). */
+   method names are in Arabic first, with the English term only where recruiters search for it (PoC).
+   Fan-ID is written with word joiners (\u2060) around its hyphen, so an Arabic line never breaks it in two. */
 const ar: HomeCopy = {
   skip: 'تخطَّ إلى المحتوى',
   homePath: AR_PATH,
@@ -159,7 +160,7 @@ const ar: HomeCopy = {
   moreWork: 'أعمال أخرى على Behance',
   projectTitles: {
     [STC_PATH]: { title: 'STC Inspector', detail: 'منتج أولي للتفتيش الميداني' },
-    [FANID_PATH]: { title: 'Fan-ID', detail: 'كأس آسيا' },
+    [FANID_PATH]: { title: 'Fan\u2060-\u2060ID', detail: 'كأس آسيا' },
     [FILM_PATH]: { title: 'Film Saudi', detail: 'تقييم تجربة منصة' },
     [WIJHA_PATH]: { title: 'وجهة', detail: 'مفهوم لتوزيع المهام بالذكاء الاصطناعي' },
     [BOOKFAIR_PATH]: { title: 'معرض الكتاب الذكي', detail: 'تجربة الزوّار' },
@@ -189,7 +190,7 @@ const ar: HomeCopy = {
   teams: 'جهات عملتُ معها',
   processTitle: 'طريقة عملي',
   practice: [
-    {name: 'البحث والمقارنة المعيارية', path: FANID_PATH, text: 'أقارن كيف تتعامل المنتجات القائمة مع المهمة نفسها. في Fan-ID، درستُ كيف عملت التذاكر والتحقق من الهوية والتنقّل معًا عبر أربع بطولات.'},
+    {name: 'البحث والمقارنة المعيارية', path: FANID_PATH, text: 'أقارن كيف تتعامل المنتجات القائمة مع المهمة نفسها. في Fan\u2060-\u2060ID، درستُ كيف عملت التذاكر والتحقق من الهوية والتنقّل معًا عبر أربع بطولات.'},
     {name: 'خرائط الرحلة وتصميم الخدمة', path: BOOKFAIR_PATH, text: 'أرسم ما يحتاجه الزائر جنبًا إلى جنب مع العمل الذي يجري خلف الكواليس. في معرض الكتاب، كان ذلك ربط مسار الزائر بمعلومات الازدحام اللحظية لدى المنظّمين.'},
     {name: 'تصميم مسارات العمل', path: STC_PATH, text: 'أحوّل متطلبات العمل إلى قصص مستخدم ومسارات عمل. في STC، كتبتُ 44 قصة مستخدم لدورين، المفتّش والمسؤول، ورسمتُ انتقال التذكرة الواحدة بينهما عبر 15 شاشة.'},
     {name: 'تقييم تجربة المستخدم', path: FILM_PATH, text: 'أتتبّع المهمة عبر الخدمة كاملة، وأصنّف العوائق حسب شدّتها، وأقترح الحلول. في Film Saudi، حدّدت أربع مشكلات عالية الخطورة أولى جولات التوصيات.'},

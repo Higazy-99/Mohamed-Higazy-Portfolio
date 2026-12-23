@@ -1,0 +1,27 @@
+/* Client logo band under the hero (preview/logo-marquee). */
+.logo-marquee { padding: 34px 0 38px; border-block: 1px solid var(--rule); background: #0b0c0d; overflow: hidden; }
+.logo-marquee-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 var(--pad); margin-bottom: 26px; }
+.studio .logo-marquee h2 { font: 500 13px/1.2 var(--display); letter-spacing: .12em; text-transform: uppercase; color: #a9aba5; margin: 0; }
+.logo-marquee-viewport { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.logo-marquee-track { display: flex; width: max-content; animation: logo-marquee 60s linear infinite; }
+.logo-marquee-row { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; }
+.logo-marquee-row li { display: grid; place-items: center; height: 64px; padding: 0 clamp(26px, 3.4vw, 56px); }
+.logo-marquee-row img { width: auto; max-width: 190px; height: calc(var(--logo-h, 36) * 1px); object-fit: contain; filter: brightness(0) invert(1); opacity: .62; transition: opacity .3s; }
+.logo-marquee-row li:hover img { opacity: 1; }
+.logo-marquee:is(:hover, :focus-within) .logo-marquee-track { animation-play-state: paused; }
+@keyframes logo-marquee { to { translate: -50% 0; } }
+/* Arabic page reads right to left, so the band moves the other way. */
+[dir="rtl"] .logo-marquee-track { animation-direction: reverse; }
+@media (max-width: 760px) {
+  .logo-marquee { padding: 26px 0 28px; }
+  .logo-marquee-head { padding: 0 6vw; margin-bottom: 18px; }
+  .logo-marquee-track { animation-duration: 45s; }
+  .logo-marquee-row li { height: 52px; padding: 0 24px; }
+  .logo-marquee-row img { height: calc(var(--logo-h, 36) * .8px); max-width: 130px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-track { animation: none; width: auto; }
+  .logo-marquee-row[aria-hidden] { display: none; }
+  .logo-marquee-row { flex-wrap: wrap; justify-content: center; row-gap: 8px; padding: 0 var(--pad); }
+  .logo-marquee-viewport { mask-image: none; -webkit-mask-image: none; }
+}

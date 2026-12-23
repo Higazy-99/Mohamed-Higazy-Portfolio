@@ -24,6 +24,7 @@ import './home-a11y.css';
 import './studio.css';
 import './journey.css';
 import './editorial.css';
+import './logo-marquee.css';
 import { HeroSequence, NightSky, PracticeShape } from './StudioMotion';
 
 const EMAIL = 'eng.mohamedhigazy@gmail.com';
@@ -609,6 +610,22 @@ function FloatingNav({ openMenu }: { openMenu: () => void }) {
   </nav>;
 }
 
+
+/* Client logos as a slow, single-colour band under the hero. The second copy only makes the loop seamless and is hidden from assistive tech.
+   It pauses on hover and on keyboard focus, and stands still for reduced motion. */
+function LogoMarquee() {
+  const row = (copy: boolean) => <ul className="logo-marquee-row" aria-hidden={copy || undefined}>{clients.map(client =>
+    <li key={client.name} style={{'--logo-h': Math.min(48, Math.round(Math.sqrt(3200 * client.h / client.w)))} as React.CSSProperties}>
+      <img loading="lazy" src={client.src} alt={copy ? '' : client.name} width={client.w} height={client.h}/>
+    </li>)}</ul>;
+  return <section className="logo-marquee" aria-labelledby="logo-marquee-title">
+    <div className="logo-marquee-head">
+      <h2 id="logo-marquee-title">Teams I’ve worked with</h2>
+    </div>
+    <div className="logo-marquee-viewport"><div className="logo-marquee-track">{row(false)}{row(true)}</div></div>
+  </section>;
+}
+
 /* The hero strip starts one project in, so the first project is not shown twice in a row (strip, then Selected work). */
 const featured = [...highlights.slice(1), highlights[0]];
 
@@ -720,6 +737,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
         </div>
       </section>
       </HeroSequence>
+      <LogoMarquee/>
       <section id="work" className="collection">
         <WorkGallery openCase={openCase}/>
         <details className="archive"><summary>More work on Behance <Plus/></summary>
@@ -745,11 +763,6 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
             <div><dt>Advanced to live products</dt><dd>5</dd></div>
             <div><dt>Live products audited</dt><dd>10+</dd></div>
           </dl>
-        </div>
-        <div className="partners">
-          <h3>Teams I’ve worked with</h3>
-          <ul data-reveal>{clients.map((client, i) =>
-            <li key={client.name} style={{transitionDelay: (i % 7) * 65 + "ms", '--logo-h': Math.min(58, Math.round(Math.sqrt(2300 * client.h / client.w)))} as React.CSSProperties}><img loading="lazy" src={client.src} alt={client.name} width={client.w} height={client.h}/></li>)}</ul>
         </div>
       </section>
       <section id="process" className="practice">

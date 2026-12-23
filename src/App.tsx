@@ -764,11 +764,6 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
             <div><dt>Live products audited</dt><dd>10+</dd></div>
           </dl>
         </div>
-        <div className="partners">
-          <h3>Teams I’ve worked with</h3>
-          <ul data-reveal>{clients.map((client, i) =>
-            <li key={client.name} style={{transitionDelay: (i % 7) * 65 + "ms", '--logo-h': Math.min(58, Math.round(Math.sqrt(2300 * client.h / client.w)))} as React.CSSProperties}><img loading="lazy" src={client.src} alt={client.name} width={client.w} height={client.h}/></li>)}</ul>
-        </div>
       </section>
       <section id="process" className="practice">
         <div className="method-visual">

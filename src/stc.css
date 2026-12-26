@@ -24,6 +24,7 @@
 .stc-pains small { align-self: flex-start; margin-top: 10px; padding: 2px 10px; border-radius: var(--btn-radius); background: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: #fff; }
 .stc-pains p { margin-top: 8px; font-size: var(--fs-sm); line-height: 1.5; color: var(--muted); }
 .stc-pains li.is-out { border-style: dashed; border-color: var(--line); background: transparent; }
+.stc-pains-top { margin-top: clamp(20px, 2.4vw, 32px); }
 .stc-pains li.is-out small { background: transparent; border: 1px solid var(--line); color: var(--muted); }
 .stc-scope-sum { max-width: 60ch; margin-top: clamp(28px, 3vw, 40px); margin-bottom: 16px; font-size: var(--fs-sm); line-height: 1.55; color: var(--muted); }
 .stc-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(24px, 3vw, 40px); }

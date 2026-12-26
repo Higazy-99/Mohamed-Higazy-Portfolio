@@ -415,6 +415,17 @@ export default function StcInspectorCase({ onBack }: { onBack: () => void }) {
           <p>The project teams raised six pain points. The MVP took on four of them and focused on two of the three users; the hotel side was left for a later phase.</p>
           <More to="fp-context">See the pain points and scope</More>
         </div>
+        <div className="stc-pains-top" data-reveal>
+          <ul className="stc-pains">
+            {pains.filter((p) => p.inMvp).map((p) => (
+              <li key={p.pain}>
+                <h4>{p.pain}</h4>
+                <small>In the MVP</small>
+                <p>{p.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="cs-section mk-role" id="role" aria-labelledby="stc-role">

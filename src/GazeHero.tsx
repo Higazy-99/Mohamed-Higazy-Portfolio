@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { ArrowUpRight, Menu } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Menu } from 'lucide-react';
 import { HMark } from './HMark';
 import './gaze-hero.css';
 
@@ -80,6 +80,7 @@ export default function GazeHero({ openMenu, linkedin, behance }: { openMenu: ()
       css.setProperty('--sink', track(SINK, p).toFixed(4));
       css.setProperty('--near', track(NEAR, p).toFixed(4));
       css.setProperty('--end', track(END, p).toFixed(4));
+      if (p > .006 || p < .003) root.classList.toggle('begun', p > .006); // the scroll sign steps aside once, then stands still
       bar.style.transform = `scaleX(${p.toFixed(4)})`;
       for (const { name, el, t, words } of groups) {
         const [a, b, c, e] = t, n = words.length, on = p > a && p < e;
@@ -154,6 +155,8 @@ export default function GazeHero({ openMenu, linkedin, behance }: { openMenu: ()
         <img src="/gaze/rest.webp" width={1181} height={911} alt="Portrait of Mohamed Higazy" fetchPriority="high" draggable={false}/>
       </div></div>
 
+      <div className="gz-shade" aria-hidden="true"/>
+      <p className="gz-cue" aria-hidden="true"><span>Scroll<ArrowDown size={14} strokeWidth={1.75}/></span></p>
       <nav className="gz-foot" aria-label="Profiles"><a href={linkedin}>LinkedIn</a><a href={behance}>Behance</a></nav>
     </section>
     <div className="gz-still">

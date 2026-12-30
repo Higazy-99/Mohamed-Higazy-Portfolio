@@ -5,7 +5,7 @@ import ScrollThread from './ScrollThread';
 import { highlights, WIJHA_PATH, FANID_PATH, FILM_PATH, STC_PATH, BOOKFAIR_PATH } from './selection';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-import { ChevronDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Download, MapPin, Menu, Plus, ArrowUp, X } from 'lucide-react';
+import { ChevronDown, ArrowLeft, ArrowRight, ArrowUpRight, Download, Menu, Plus, ArrowUp, X } from 'lucide-react';
 import { useEffect, useLayoutEffect, useId, useRef, useState, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import projects from './projects.json';
@@ -25,7 +25,8 @@ import './studio.css';
 import './journey.css';
 import './editorial.css';
 import './logo-marquee.css';
-import { HeroSequence, NightSky, PracticeShape } from './StudioMotion';
+import { PracticeShape } from './StudioMotion';
+import GazeHero from './GazeHero';
 
 const EMAIL = 'eng.mohamedhigazy@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/mohamedhigazy91/';
@@ -626,16 +627,9 @@ function LogoMarquee() {
   </section>;
 }
 
-/* The hero strip starts one project in, so the first project is not shown twice in a row (strip, then Selected work). */
-const featured = [...highlights.slice(1), highlights[0]];
-
 function Home({ navigate }: { navigate: (path: string) => void }) {
-  const [index, setIndex] = useState(0);
   const [method, setMethod] = useState(0);
-  const current = featured[index];
   const menu = useRef<HTMLDialogElement>(null);
-  const start = useRef<number | null>(null);
-  const move = (direction: number) => setIndex(i => (i + direction + featured.length) % featured.length);
   const openCase = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -656,87 +650,11 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
       <Opening/>
       <ScrollThread/>
       <FloatingNav openMenu={() => menu.current?.showModal()}/>
-      <HeroSequence>
-      <section className="stage" aria-labelledby="intro-title">
-        <aside className="rail">
-          <button aria-label="Open menu" onClick={() => menu.current?.showModal()}><Menu size={26} /></button>
-          <a href={LINKEDIN}>LinkedIn</a>
-          <a href={BEHANCE}>Behance</a>
-        </aside>
-        <dialog className="drawer" ref={menu} aria-label="Navigation" onClick={() => menu.current?.close()}>
-          <button aria-label="Close menu"><X /></button>
-          <nav>{links}<a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a></nav>
-        </dialog>
-        <header className="mast">
-          <a className="wordmark" href="#top" aria-label="Higazy home"><HMark />IGAZY<span>.</span></a>
-          <nav aria-label="Main navigation">{links}</nav>
-          <a className="resume-link" href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <ArrowUpRight size={17}/></a>
-        </header>
-        <div className="scene">
-          <NightSky/>
-          <div className="hero-proof" aria-hidden="true">
-            <span className="role">My work in numbers</span>
-            <div><strong>25+</strong> Proofs of concept</div>
-            <div><strong>5</strong> Advanced to live products</div>
-            <div><strong>10+</strong> UX audits</div>
-          </div>
-          <div className="hero-lab" aria-hidden="true">
-            <span className="role">Interactive prototyping</span>
-            <strong>From PoC to <br/>prototype.</strong>
-            <svg viewBox="0 0 290 80" fill="none" stroke="currentColor">
-              <rect x="2" y="6" width="80" height="64" rx="6"/><path d="M12 19h59M12 29h33v29H12zM51 32h19M51 40h14"/>
-              <path className="link-flow" d="M92 38h92m-8-7 8 7-8 7" strokeWidth="2"/>
-              <rect x="194" y="6" width="92" height="64" rx="6"/><path d="M206 19h68M206 30h43"/>
-              <rect x="206" y="43" width="36" height="14" rx="7" fill="currentColor"/>
-              <path className="lab-pointer" fill="#0b0c0d" strokeWidth="2" d="m233 49 8 22 4-10 11-2z"/>
-            </svg>
-          </div>
-          <div className="identity">
-            <span className="role">UX Designer</span>
-            <h1 id="intro-title"><span>Mohamed</span> <span>Higazy.</span></h1>
-            <p><MapPin size={16}/> Giza, Egypt</p>
-          </div>
-          <div className="portrait">
-            <img
-              src="/portrait.webp"
-              width={1672}
-              height={941}
-              alt="Portrait of Mohamed Higazy"
-              fetchPriority="high"
-              draggable={false}
-            />
-          </div>
-          <div className="pitch">
-            <h2>Making complex<br/>services simple.</h2>
-            <p>Many users. Strict rules. Long journeys. I&nbsp;turn complex government and enterprise services into one clear experience.</p>
-            <a href="#work">View selected work <ArrowDownRight size={19}/></a>
-          </div>
-        </div>
-        <div className="strip" role="group" aria-label="Featured projects" aria-roledescription="carousel"
-          onTouchStart={event => start.current = event.touches[0].clientX}
-          onTouchEnd={event => {
-            if (start.current === null) return;
-            const dx = start.current - event.changedTouches[0].clientX;
-            if (Math.abs(dx) > 55) move(Math.sign(dx));
-            start.current = null;
-          }}>
-          <div className="paging">
-            <span>Featured work</span>
-            <div><b>0{index+1}</b><i><em style={{width: (index+1)*100/featured.length + '%'}}/></i>{String(featured.length).padStart(2, '0')}</div>
-          </div>
-          <a className="spot" href={current.path} onClick={openCase} aria-live="polite">
-            <picture key={current.path}>
-              <CoverArt src={current.project.cover} priority/>
-            </picture>
-            <div key={current.title}><strong>{current.title} <ArrowUpRight size={19}/></strong>{current.detail}</div>
-          </a>
-          <div className="pager">
-            <button aria-label="Previous project" onClick={() => move(-1)}><ArrowLeft/></button>
-            <button aria-label="Next project" onClick={() => move(1)}><ArrowRight/></button>
-          </div>
-        </div>
-      </section>
-      </HeroSequence>
+      <GazeHero openMenu={() => menu.current?.showModal()} linkedin={LINKEDIN} behance={BEHANCE}/>
+      <dialog className="drawer gz-drawer" ref={menu} aria-label="Navigation" onClick={() => menu.current?.close()}>
+        <button aria-label="Close menu"><X /></button>
+        <nav>{links}<a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a></nav>
+      </dialog>
       <LogoMarquee/>
       <section id="work" className="collection">
         <WorkGallery openCase={openCase}/>

@@ -17,7 +17,7 @@ export const routes: SeoRoute[] = [
     path: '/',
     title: 'Mohamed Higazy – UX Designer',
     description: 'UX Designer in Giza, Egypt. I turn complex government and enterprise services, with many users and strict rules, into one clear experience.',
-    ogImage: '/og/higazy-hero.jpg?v=2',
+    ogImage: '/og/home-calm-hero.jpg',
     ogImageAlt: 'Mohamed Higazy, UX Designer',
     type: 'website',
   },

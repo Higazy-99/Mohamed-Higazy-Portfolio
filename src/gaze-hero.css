@@ -87,6 +87,12 @@
 @keyframes pt-fill { 0%,67% { opacity:0;stroke-dashoffset:1 } 68% { opacity:1;stroke-dashoffset:1 } 84%,92% { opacity:1;stroke-dashoffset:0 } 97%,100% { opacity:0;stroke-dashoffset:0 } }
 .gz-still { display:none; }
 
+.gz-cue { z-index:6; left:0; right:0; bottom:0; margin:0; padding:0 clamp(20px,5vw,96px) calc(30*var(--u)); container-type:inline-size; font-size:15px; pointer-events:none; --rise:0px; }
+.gz-cue span { display:inline-flex; align-items:center; gap:5px; padding:12px 0; color:#d9dbd6; transform:translate3d(calc(50cqw - 50%),calc(-1*var(--rise)),0); }
+.gz.live .gz-cue span { transition:transform .5s cubic-bezier(.3,.7,.2,1); } .gz.begun .gz-cue span { transform:none; }
+/* keeps the sign readable over the neck in the opening, and leaves with it */
+.gz-shade { z-index:3; left:0; right:0; bottom:0; height:min(170px,20%); background:linear-gradient(#0b0c0d00,#0b0c0db8 62%,#0b0c0de6); transition:opacity .5s; pointer-events:none; } .gz.begun .gz-shade { opacity:0; }
+
 .gz-foot { z-index:5; left:0; right:0; bottom:0; display:flex; justify-content:flex-end; gap:28px; padding:0 clamp(20px,5vw,96px) calc(30*var(--u)); font-size:15px; pointer-events:none; }
 .gz-foot a { padding:12px 0; color:#d9dbd6; pointer-events:auto; } .gz-foot a:hover { color:var(--accent); }
 
@@ -106,6 +112,7 @@
   .gz-man { width:calc(640*var(--u)); margin-left:calc(-320*var(--u)); transform:translate3d(0,calc((78 + var(--sink)*96)*var(--u)),0) scale(calc(1 + .1*var(--near) + .3*var(--end))); }
   /* both frames grow and move closer; the notes keep only their lines, the words would be too small */
   .gz-desk { width:calc(462*var(--u)); margin:calc(26*var(--u)) 0 0 calc(50% - 177*var(--u)); } .gz-desk .gz-pt { --g:140px; } .gz-desk .slim { display:inline; } .gz-desk .wide { display:none; } .gz-pt :is(.note,.idea) text { display:none; } .gz-pt .mark { display:inline; }
+  .gz-cue { padding-bottom:calc(14*var(--u)); font-size:14.5px; --rise:30px; } .gz-cue span { color:#f6fafb; }
   .gz-foot { padding-bottom:calc(14*var(--u)); font-size:14.5px; gap:18px; } .gz-foot::before { content:''; position:absolute; right:0; bottom:0; width:calc(250*var(--u)); height:calc(120*var(--u)); background:radial-gradient(farthest-side at 100% 100%,#0b0c0df2 35%,#0b0c0d00); } .gz-foot a { position:relative; color:#f6fafb; }
 }
 /* No scroll story: the same content stands still, in reading order. */

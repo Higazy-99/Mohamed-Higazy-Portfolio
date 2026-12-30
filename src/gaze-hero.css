@@ -19,6 +19,8 @@
 .gz-bar > i { position:absolute; left:0; right:0; bottom:-9px; height:2px; background:var(--accent); transform:scaleX(0); transform-origin:left; pointer-events:none; }
 .stage.gz-stage .gz-bar > :focus-visible { outline:2px solid #f6fafb; outline-offset:3px; overflow:visible; z-index:4; }
 .drawer.gz-drawer { margin:0 0 0 auto; }
+/* the menu sits outside .stage, so it carries the button and link styles it used to get from there */
+.gz-drawer button { display:grid; place-items:center; padding:0; border:0; background:none; cursor:pointer; } .gz-drawer :is(a,button) { transition:all .3s var(--ease); } .gz-drawer :is(a,button):hover { color:var(--accent); }
 
 /* what is being said */
 .gz.live .gz-scene { will-change:transform,opacity; }

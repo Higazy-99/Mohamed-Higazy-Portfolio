@@ -51,6 +51,11 @@
       "source": "/work",
       "destination": "/#work",
       "permanent": false
+    },
+    {
+      "source": "/ar/work",
+      "destination": "/ar#work",
+      "permanent": false
     }
   ],
   "trailingSlash": false,

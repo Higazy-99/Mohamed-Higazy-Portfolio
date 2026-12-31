@@ -319,7 +319,9 @@ export function startPhone(stage: HTMLElement, room: HTMLElement, canvas: HTMLCa
     shade.width = slim.matches ? 320 : 520;
     shade.height = Math.max(1, Math.round(shade.width * height / width));
     /* the middle of each number, so its dot can sit right above it */
-    columns = numbers.map(node => { const range = document.createRange(); range.selectNodeContents(node); const r = range.getBoundingClientRect(); return r.left + r.width / 2 - box.left; });
+    /* right to left the canvas is drawn mirrored (about-phone.css), so the dots are placed from the other edge */
+    const rtl = getComputedStyle(stage).direction === 'rtl';
+    columns = numbers.map(node => { const range = document.createRange(); range.selectNodeContents(node); const r = range.getBoundingClientRect(), x = r.left + r.width / 2 - box.left; return rtl ? width - x : x; });
     slide();
     kick();
   };

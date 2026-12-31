@@ -1,6 +1,18 @@
 import { ChevronDown } from 'lucide-react';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import './fanid-route.css';
+import { useLang } from './lang';
+
+/* The Arabic words for the same screens. */
+const screensAr: Record<string, [string, string, string]> = {
+  flight: ['حجز الرحلة', 'المسار والتواريخ ودرجة السفر في نموذج واحد.', 'نموذج رحلة من مطار لندن هيثرو إلى الرياض، مغادرة الجمعة 31 يناير وعودة الجمعة 7 فبراير، مع زر البحث عن رحلات'],
+  eligibility: ['تأخّر التأشيرات', 'تُفحص الأهلية أولًا، قبل تقديم الطلب.', 'فحص أهلية تأشيرة الدخول، الخطوة 1 من 4، يسأل عن الجنسية والإقامة'],
+  evisa: ['قبول التأشيرة الإلكترونية', 'زر واحد يفتح التأشيرة الإلكترونية في التطبيق.', 'تأكيد بقبول التأشيرة، مع زر My e-visa'],
+  seats: ['الالتباس في التذاكر', 'تعرض كل منصّة سعرها وما تشمله.', 'خريطة الملعب بمقاعد ملوّنة، والمنصّات مدرجة بأسعارها وما تشمله كل منها'],
+  ticket: ['اختناقات عند المداخل', 'رمز QR والبلوك والصف والمقعد في شاشة واحدة.', 'تذكرة مباراة السعودية واليابان برمز QR، والتاريخ، والبلوك B، والصف 15، والمقعد 33'],
+  parking: ['وضوح اللوحات الإرشادية', 'أسهم على عرض الكاميرا تقود إلى موقف السيارات.', 'عرض كاميرا لموقف سيارات بأسهم على الأرض، والمسافة، ورقم الموقف'],
+  assistant: ['الدعم في محادثة واحدة', 'خط المساعدة، والمفقودات، ومشكلات التذاكر.', 'مساعد الدعم باختصارات لخط المساعدة، والمفقودات، ومشكلات حجز التذاكر'],
+};
 
 /* Fan-ID, section 04: eight stages on one line, with the proof-of-concept screens on it.
    Wide pages: the line turns inside the page through three rows. Phones: it runs down the page and draws with the scroll. */
@@ -27,7 +39,10 @@ const screens = {
   assistant: { src: 'journey-assistant.webp', w: 750, h: 1624, from: 0, to: 572, title: 'Support in one chat', note: 'Helpline, lost and found, and ticket issues.', alt: 'Support assistant with shortcuts to the helpline, lost and found, and ticket booking issues' },
 } satisfies Record<string, Screen>;
 
-function Shot({ screen }: { screen: Screen }) {
+function Shot({ screen: en }: { screen: Screen }) {
+  const ar = useLang() === 'ar';
+  const key = (Object.keys(screens) as (keyof typeof screens)[]).find((k) => screens[k] === en)!;
+  const screen = ar ? { ...en, title: screensAr[key][0], note: screensAr[key][1], alt: screensAr[key][2] } : en;
   const cut = { '--from': screen.from, '--to': screen.to } as CSSProperties;
   return (
     <figure className="fr-unit">
@@ -133,6 +148,7 @@ function useRoute() {
 
 export default function FanIdRoute({ stages, onTable }: { stages: StageText[]; onTable: () => void }) {
   const root = useRoute();
+  const ar = useLang() === 'ar';
   const stage = (n: number) => (
     <div className="fr-stage">
       <i className="fr-dot" aria-hidden="true" />
@@ -172,8 +188,8 @@ export default function FanIdRoute({ stages, onTable }: { stages: StageText[]; o
         <div className="fr-turn" data-turn="middle" aria-hidden="true" />
         {stage(8)}
         <div className="fr-foot">
-          <p>Screens designed by the Product Designer. Proof of concept, not yet tested with users.</p>
-          <button type="button" className="stc-more mk-more" onClick={onTable} data-magnetic>See the full journey table <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></button>
+          <p>{ar ? 'صمّم الشاشات مصمّم المنتجات. نموذج لإثبات المفهوم، لم يُختبر مع المستخدمين بعد.' : 'Screens designed by the Product Designer. Proof of concept, not yet tested with users.'}</p>
+          <button type="button" className="stc-more mk-more" onClick={onTable} data-magnetic>{ar ? 'عرض جدول الرحلة كاملًا' : 'See the full journey table'} <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></button>
         </div>
       </div>
     </div>

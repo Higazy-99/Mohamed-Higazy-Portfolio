@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore, type ElementType, type ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import './mobile-case.css';
+import { useT } from './lang';
 
 export const MOBILE_QUERY = '(max-width: 760px)';
 
@@ -21,8 +22,9 @@ export type SummaryItem = { label: string; text: string };
 
 /** Pattern 1: the problem, the work and the outcome in one card under the lead. Shown on phones only. */
 export function CaseSummary({ items }: { items: SummaryItem[] }) {
+  const t = useT();
   return (
-    <dl className="m-summary" aria-label="Case study summary">
+    <dl className="m-summary" aria-label={t('Case study summary', 'ملخص دراسة الحالة')}>
       {items.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.text}</dd></div>)}
     </dl>
   );

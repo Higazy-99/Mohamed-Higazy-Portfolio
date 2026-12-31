@@ -205,3 +205,52 @@ export function FlowList({ steps }: { steps: FlowStep[] }) {
     </ol>
   );
 }
+
+/* The same flows in Arabic, drawn mirrored so they read from right to left. */
+function mirror(flow: Flow, names: Record<string, string>, edges: Record<string, string>): Flow {
+  const flip = (s: Side): Side => (s === 'l' ? 'r' : s === 'r' ? 'l' : s);
+  const fx = ([x, y]: Pt): Pt => [flow.w - x, y];
+  return {
+    w: flow.w, h: flow.h,
+    nodes: flow.nodes.map((n) => ({ ...n, x: flow.w - n.x, label: names[n.id] ?? n.label })),
+    edges: flow.edges.map((e) => ({ ...e, fs: flip(e.fs), ts: flip(e.ts), via: e.via?.map(fx), at: e.at && fx(e.at), label: e.label && (edges[e.label] ?? e.label) })),
+  };
+}
+
+export const inspectorFlowAr = mirror(inspectorFlow, {
+  sign: 'تسجيل الدخول', view: 'عرض المهام المكلّف بها', open: 'فتح المهمة', ar: 'قبول المهمة أو رفضها', dec1: 'قبول المهمة؟',
+  reason: 'ذكر السبب والعودة إلى القائمة', nav: 'التوجّه إلى الموقع', start: 'بدء التفتيش', rec: 'تسجيل المخالفات', rev: 'المراجعة والإرسال',
+  dec2: 'هل يلزم توضيح؟', end: 'النهاية',
+}, { No: 'لا', Yes: 'نعم', Clear: 'واضح', Clarification: 'توضيح' });
+
+export const adminFlowAr = mirror(adminFlow, {
+  login: 'دخول المسؤول', dash: 'لوحة المتابعة', dec1: 'إنشاء عمليات التفتيش أم إدارتها؟', create: 'إنشاء تذكرة جديدة', info: 'إدخال بيانات التذكرة',
+  assign: 'تكليف تلقائي أو يدوي', created: 'إنشاء التذكرة', mon: 'متابعة التذاكر', review: 'مراجعة عمليات التفتيش المكتملة', reassign: 'تكليف مفتّش آخر',
+  remind: 'إرسال تذكير', notes: 'إضافة ملاحظات داخلية', dec2: 'مراجعة التقرير', clar: 'طلب توضيح', complete: 'إتمام التقرير', close: 'إغلاق التذكرة', end: 'إنهاء المهمة',
+}, { Create: 'إنشاء', Manage: 'إدارة', Review: 'مراجعة', 'Not clear': 'غير واضح', Clear: 'واضح' });
+
+export const inspectorStepsAr: FlowStep[] = [
+  { label: 'تسجيل الدخول', kind: 'start' },
+  { label: 'عرض المهام المكلّف بها' },
+  { label: 'فتح المهمة' },
+  { label: 'قبول المهمة أو رفضها' },
+  { label: 'قبول المهمة؟', kind: 'decision', note: 'لا: يذكر المفتّش السبب ويعود إلى القائمة. نعم: يتابع.' },
+  { label: 'التوجّه إلى الموقع' },
+  { label: 'بدء التفتيش' },
+  { label: 'تسجيل المخالفات' },
+  { label: 'المراجعة والإرسال' },
+  { label: 'هل يلزم توضيح؟', kind: 'decision', note: 'نعم: يعود إلى المراجعة والإرسال. لا: النهاية.' },
+  { label: 'النهاية', kind: 'end' },
+];
+
+export const adminStepsAr: FlowStep[] = [
+  { label: 'دخول المسؤول', kind: 'start' },
+  { label: 'لوحة المتابعة' },
+  { label: 'إنشاء عمليات التفتيش أم إدارتها؟', kind: 'decision', note: 'الإنشاء: تذكرة جديدة، ثم بياناتها، ثم تكليف تلقائي أو يدوي، ثم تُنشأ التذكرة. الإدارة: متابعة التذاكر.' },
+  { label: 'متابعة التذاكر', note: 'تكليف مفتّش آخر، أو إرسال تذكير، أو إضافة ملاحظات داخلية، أو مراجعة عمليات التفتيش المكتملة.' },
+  { label: 'مراجعة عمليات التفتيش المكتملة' },
+  { label: 'مراجعة التقرير', kind: 'decision', note: 'غير واضح: يطلب المسؤول توضيحًا، ثم يراجع من جديد. واضح: يتابع.' },
+  { label: 'إتمام التقرير' },
+  { label: 'إغلاق التذكرة' },
+  { label: 'إنهاء المهمة', kind: 'end' },
+];

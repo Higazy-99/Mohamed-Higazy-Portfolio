@@ -6,27 +6,33 @@ import { clamp, isStill, smooth } from './scroll';
 import { wordmarks } from './wordmarks';
 import './home-section.css';
 import './work-pile.css';
+import { caseHref, useLang, useT } from '../lang';
 
 /* One line and one cover per project. The art is the project's own cover, whole; Fan-ID shows the pass itself. */
-const cards: Record<string, { line: string; state: string; mark?: keyof typeof wordmarks; art: { src?: string; w: number; h: number; alt: string } }> = {
+const cards: Record<string, { line: string; state: string; ar: [string, string, string, string]; mark?: keyof typeof wordmarks; art: { src?: string; w: number; h: number; alt: string } }> = {
   [STC_PATH]: {
     line: 'From assignment to final report, the inspector and the admin follow the same ticket.', state: 'Launched', mark: 'stc',
+    ar: ['تذكرة واحدة يتابعها المفتّش والمسؤول، من التكليف حتى التقرير النهائي.', 'أُطلق', 'منتج أولي للتفتيش الميداني', 'غلاف STC Inspector: منصة تجمع المفتّش في الميدان والمسؤول في المكتب على تذكرة واحدة'],
     art: { w: 1600, h: 1200, alt: 'STC Inspector cover: one workflow for the inspector on site and the admin behind the desk' },
   },
   [FANID_PATH]: {
     line: 'Four tournaments compared. One fan journey, from registration to the stadium gate.', state: 'Proof of concept delivered',
+    ar: ['مقارنة بين أربع بطولات، ثم رحلة واحدة للمشجّع من التسجيل حتى بوابة الملعب.', 'سُلّم نموذج إثبات المفهوم', 'كأس آسيا', 'بطاقة المشجّع، ويُمسح رمزها عند بوابة الملعب'],
     art: { src: '/case/fan-id/pass-card.webp', w: 952, h: 2002, alt: 'The fan pass, with the code scanned at the gate' },
   },
   [FILM_PATH]: {
     line: 'Three platforms, ten usability findings, ranked by what blocks filmmakers most.', state: 'Audit delivered', mark: 'film',
+    ar: ['تقييم ثلاث منصات، وعشر ملاحظات على سهولة الاستخدام مرتّبة بحسب ما يعيق صنّاع الأفلام أولًا.', 'سُلّم التقييم', 'تقييم تجربة المنصة', 'غلاف Film Saudi: أين تتعثّر رحلة صانع الأفلام، وكيف تُعالَج'],
     art: { w: 1600, h: 1200, alt: 'Film Saudi cover: where the filmmaker’s journey breaks, and how to fix it' },
   },
   [WIJHA_PATH]: {
     line: 'AI suggests who should take the work. The supervisor has the final say.', state: 'PoC delivered', mark: 'wijha',
+    ar: ['يقترح الذكاء الاصطناعي مَن يتولّى المهمة، ويبقى القرار الأخير للمشرف.', 'سُلّم نموذج إثبات المفهوم', 'مفهوم لتوزيع المهام بالذكاء الاصطناعي', 'غلاف Wijha: لوحة التحكم على حاسوب محمول'],
     art: { w: 1656, h: 980, alt: 'Wijha cover: the dashboard on a laptop' },
   },
   [BOOKFAIR_PATH]: {
     line: 'Visitors find their way and their signing queue. Organizers see where the crowd builds.', state: 'Concept delivered May 2025', mark: 'fair',
+    ar: ['يصل الزائر إلى وجهته وإلى طابور التوقيع، ويرى المنظّمون مواضع الازدحام.', 'سُلّم المفهوم في مايو 2025', 'تجربة الزائر', 'غلاف Smart Book Fair: زائر يستخدم شاشة لمس في المعرض'],
     art: { w: 1400, h: 1400, alt: 'Smart Book Fair cover: a visitor using a touch screen at the fair' },
   },
 };
@@ -47,6 +53,7 @@ export default function WorkPile({ openCase, behance }: { openCase: (event: Mous
   const room = useRef<HTMLDivElement>(null);
   const pile = useRef<HTMLDivElement>(null);
   const [top, setTop] = useState(0);
+  const ar = useLang() === 'ar', t = useT(), sign = ar ? -1 : 1;
 
   /* the last screen of the run is the one About slides over */
   const span = () => run.current!.offsetHeight - 2 * room.current!.offsetHeight;
@@ -73,7 +80,7 @@ export default function WorkPile({ openCase, behance }: { openCase: (event: Mous
         if (e > .5) on = i;
         /* with reduced motion the cards change places instead of travelling */
         card.style.opacity = still && e <= .5 ? '0' : '';
-        card.style.transform = still ? 'none' : `translate3d(0,${((1 - e) * height * 1.02).toFixed(1)}px,0) rotate(${((1 - e) * ARRIVES[i] + over * LIES[i]).toFixed(3)}deg) translate(${(over * SHIFTS[i]).toFixed(1)}px,0)`;
+        card.style.transform = still ? 'none' : `translate3d(0,${((1 - e) * height * 1.02).toFixed(1)}px,0) rotate(${(sign * ((1 - e) * ARRIVES[i] + over * LIES[i])).toFixed(3)}deg) translate(${(sign * over * SHIFTS[i]).toFixed(1)}px,0)`;
         card.style.setProperty('--d', Math.min(.72, over * .42 + deep * .1).toFixed(3));
       });
       setTop(on);
@@ -107,20 +114,20 @@ export default function WorkPile({ openCase, behance }: { openCase: (event: Mous
 
   return (
     <section id="work" className="hs pw" aria-labelledby="work-title">
-      <h2 id="work-title" className="hs-title">Selected work</h2>
+      <h2 id="work-title" className="hs-title">{t('Selected work', 'أعمال مختارة')}</h2>
       <div className="pw-run" ref={run}>
         <div className="pw-room" ref={room}>
           <div className="pw-foot">
             <ol className="pw-index">
               {highlights.map(({ path, title }, i) => <li key={path}><button type="button" aria-current={i === top || undefined} onClick={() => go(i)}>{title}</button></li>)}
             </ol>
-            <a className="hs-go" href={behance}>More work on Behance <Arrow/></a>
+            <a className="hs-go" href={behance}>{t('More work on Behance', 'أعمال أخرى على Behance')} <Arrow/></a>
           </div>
           <div className="pw-pile" ref={pile}>
             {highlights.map(({ path, title, detail, project }, i) => {
-              const { line, state, mark, art } = cards[path];
+              const { mark, art } = cards[path], [line, state, info, alt] = ar ? cards[path].ar : [cards[path].line, cards[path].state, detail, art.alt];
               const slug = path.split('/').pop();
-              const picture = <img data-art={path === WIJHA_PATH ? undefined : ''} src={art.src ?? project.cover} width={art.w} height={art.h} alt={art.alt} loading="lazy" decoding="async"/>;
+              const picture = <img data-art={path === WIJHA_PATH ? undefined : ''} src={art.src ?? project.cover} width={art.w} height={art.h} alt={alt} loading="lazy" decoding="async"/>;
               return (
                 <article key={path} className="pw-card" data-project={slug} data-top={i === top || undefined}
                   onFocus={event => { if (i !== top && event.target.matches(':focus-visible')) go(i, true); }}>
@@ -135,8 +142,8 @@ export default function WorkPile({ openCase, behance }: { openCase: (event: Mous
                     : picture}</div>
                   <div className="pw-info">
                     <p className="pw-line">{line}</p>
-                    <p className="pw-meta">{detail}. {state}</p>
-                    <a className="hs-go" href={path} onClick={openCase}>View case study<span className="sr-only">: {title}</span> <Arrow/></a>
+                    <p className="pw-meta">{info}. {state}</p>
+                    <a className="hs-go" href={caseHref(path, ar)} onClick={openCase}>{t('View case study', 'عرض دراسة الحالة')}<span className="sr-only">: {title}</span> <Arrow/></a>
                   </div>
                 </article>
               );

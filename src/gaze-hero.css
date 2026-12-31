@@ -16,6 +16,7 @@
 .stage .gz-bar > a:is(:hover,:focus-visible) { color:#0b0c0d; } .gz-bar > a:is(:hover,:focus-visible)::before { transform:none; }
 .stage .gz-bar > button { width:58px; justify-content:center; background:var(--accent); color:#0b0c0d; } .stage .gz-bar > button:hover { background:#e9ff96; color:#0b0c0d; }
 .gz-bar > button svg path, .gz-bar > button svg line { transition:transform .25s cubic-bezier(.2,.8,.2,1); transform-origin:left center; } .gz-bar > button:hover svg :nth-child(2) { transform:scaleX(.6); }
+.stage .gz-bar > a.gz-work { padding:0 22px; background:var(--accent); color:#0b0c0d; transition:background-color .2s ease; } .gz-bar > a.gz-work::before { content:none; } .stage .gz-bar > a.gz-work:is(:hover,:focus-visible) { background:#e9ff96; color:#0b0c0d; }
 .gz-bar > i { position:absolute; left:0; right:0; bottom:-9px; height:2px; background:var(--accent); transform:scaleX(0); transform-origin:left; pointer-events:none; }
 .stage.gz-stage .gz-bar > :focus-visible { outline:2px solid #f6fafb; outline-offset:3px; overflow:visible; z-index:4; }
 .drawer.gz-drawer { margin:0 0 0 auto; }
@@ -125,3 +126,9 @@
 }
 @media(prefers-reduced-motion:reduce) and (max-width:900px) { .gz-still { grid-template-columns:1fr; gap:40px; } .gz-pt :is(.note,.idea) text { display:none; } .gz-pt .mark { display:inline; } }
 .gz-read { width:1px; height:1px; overflow:hidden; clip-path:inset(50%); margin:0; white-space:nowrap; }
+/* the narrowest phones: the Work cell needs a little room, so the cells' side padding tightens; text sizes stay */
+.gz-top .wordmark { white-space:nowrap; flex-shrink:0; }
+@media (max-width:380px) {
+  .gz-bar > a { padding:0 12px; }
+  .stage .gz-bar > a.gz-work { padding:0 14px; }
+}

@@ -1,10 +1,10 @@
-import { SITE_NAME, absoluteUrl, findRoute } from './routes';
+import { SITE_NAME, alternates, findRoute, pageUrl } from './routes';
 
 /** Updates the head tags for the current page after a client-side navigation. The first load already has them in the HTML. */
 export function applyRouteHead(path: string) {
   const route = findRoute(path);
   const site = window.location.origin;
-  const url = absoluteUrl(site, route.path) + (route.path === '/' ? '/' : '');
+  const url = pageUrl(site, route.path);
   const image = site + route.ogImage;
   document.title = route.title;
   const set = (selector: string, create: () => HTMLElement, attr: string, value: string) => {
@@ -18,6 +18,10 @@ export function applyRouteHead(path: string) {
   const meta = (key: 'name' | 'property', name: string, value: string) =>
     set(`meta[${key}="${name}"]`, () => { const m = document.createElement('meta'); m.setAttribute(key, name); return m; }, 'content', value);
   set('link[rel="canonical"]', () => { const l = document.createElement('link'); l.rel = 'canonical'; return l; }, 'href', url);
+  for (const [lang, href] of alternates(route, site)) {
+    set(`link[rel="alternate"][hreflang="${lang}"]`, () => { const l = document.createElement('link'); l.rel = 'alternate'; l.hreflang = lang; return l; }, 'href', href);
+  }
+  meta('property', 'og:locale', route.lang === 'ar' ? 'ar_AR' : 'en_US');
   meta('name', 'description', route.description);
   meta('property', 'og:type', route.type);
   meta('property', 'og:site_name', SITE_NAME);

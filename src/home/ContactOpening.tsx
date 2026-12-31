@@ -3,6 +3,7 @@ import Arrow from './Arrow';
 import { clamp, isStill, onScroll, SLIM, smooth } from './scroll';
 import './home-section.css';
 import './contact-opening.css';
+import { CV, useLang, useT } from '../lang';
 
 /* The top of the footer on the home page. The lime line that runs down the side of the page ends here, under the address. */
 export default function ContactOpening({ email, linkedin, behance }: { email: string; linkedin: string; behance: string }) {
@@ -10,6 +11,7 @@ export default function ContactOpening({ email, linkedin, behance }: { email: st
   const path = useRef<SVGPathElement>(null);
   const dot = useRef<SVGCircleElement>(null);
   const mail = useRef<HTMLAnchorElement>(null);
+  const ar = useLang() === 'ar', t = useT();
   useLayoutEffect(() => {
     const line = path.current!;
     let length = 0;
@@ -23,7 +25,8 @@ export default function ContactOpening({ email, linkedin, behance }: { email: st
     };
     const route = () => {
       const box = block.current!.getBoundingClientRect(), word = mail.current!.getBoundingClientRect(), slim = matchMedia(SLIM).matches;
-      const y = word.bottom - box.top - (slim ? 1 : 4), left = word.left - box.left, right = word.right - box.left, middle = left * .55;
+      /* right to left the line is drawn mirrored (contact-opening.css), so it is measured from the other edge */
+      const y = word.bottom - box.top - (slim ? 1 : 4), left = ar ? box.right - word.right : word.left - box.left, right = ar ? box.right - word.left : word.right - box.left, middle = left * .55;
       const k = slim ? .5 : 1, x = slim ? -10 : innerWidth * .036;
       line.setAttribute('d', slim && left < 90
         ? `M-12 ${y - 80}C20 ${y - 63} 86 ${y - 58} 86 ${y - 88}C86 ${y - 112} 45 ${y - 117} 26 ${y - 92}C6 ${y - 65} 6 ${y} 44 ${y}H${right}`
@@ -42,14 +45,14 @@ export default function ContactOpening({ email, linkedin, behance }: { email: st
   }, []);
   return (
     <div className="hs ct" ref={block}>
-      <h2 className="hs-title">Let’s talk.</h2>
-      <p>Open to UX roles in Egypt and Saudi Arabia, remote or hybrid.</p>
+      <h2 className="hs-title">{t('Let’s talk.', 'للتواصل')}</h2>
+      <p>{t('Open to UX roles in Egypt and Saudi Arabia, remote or hybrid.', 'متاح لوظائف تجربة المستخدم في مصر والسعودية، عن بُعد أو بنظام هجين.')}</p>
       <svg className="ct-line" aria-hidden="true"><path ref={path}/><circle ref={dot} r="5"/></svg>
-      <a className="ct-mail" ref={mail} href={`mailto:${email}`}>{email}</a>
-      <nav aria-label="Contact links">
+      <a className="ct-mail" ref={mail} dir="ltr" lang="en" href={`mailto:${email}`}>{email}</a>
+      <nav aria-label={t('Contact links', 'روابط التواصل')}>
         <a href={linkedin}>LinkedIn <Arrow/></a>
         <a href={behance}>Behance <Arrow/></a>
-        <a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <Arrow/></a>
+        <a href={CV} target="_blank" rel="noreferrer">{t('Resume', 'السيرة الذاتية')} <Arrow/></a>
       </nav>
     </div>
   );

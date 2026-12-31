@@ -5,9 +5,36 @@ import { clamp, isStill, onScroll, SLIM } from './scroll';
 import { useMedia } from './useMedia';
 import './home-section.css';
 import './company.css';
+import { useLang, useT } from '../lang';
 
 /* The recommendations word for word. Each is cut around the sentence that stands out; `size` lets a longer one sit smaller. */
-const voices: { name: string; role: string; relation: string; size: number; before?: string; key: string; after?: string }[] = [
+type Voice = { name: string; role: string; relation: string; size: number; before?: string; key: string; after?: string };
+/* Arabic: the same four recommendations, written in Arabic from their meaning. The writers' own gender is not stated, so their titles are worded by field. */
+const voicesAr: Omit<Voice, 'size'>[] = [
+  {
+    name: 'روان عادل', role: 'مصمم منتجات أول، TETCO', relation: 'عملنا معًا قرابة ثلاث سنوات على نماذج إثبات المفهوم وتقييمات تجربة المستخدم وأنظمة التصميم',
+    before: 'عملتُ مع محمد في كل مراحل تجربة المستخدم، من تحليل المشكلات المعقّدة وكشف ما يعيق الاستخدام، إلى استكشاف الحلول وتحويل النتائج إلى تجارب مدروسة.',
+    key: 'فهمه لتجربة المستخدم قوي دائمًا، وتفكيره تحليلي، ويرى المشكلة بعين المستخدم وعين العمل معًا.',
+  },
+  {
+    name: 'صلاح الدين أوغونتايو', role: 'مهندس تصميم منتجات أول', relation: 'عملنا معًا في الفريق نفسه',
+    before: 'عملتُ مع محمد من 2023 إلى 2026 على مشاريع متقدّمة في تجربة المستخدم والواجهات للحكومة السعودية، وكان ذلك شرفًا كبيرًا لي. وهو خبير في تجربة المستخدم وتجربة العملاء، وله موهبة نادرة في تحويل احتياجات المستخدمين المعقّدة إلى تجارب سهلة، وبهذا ساعدنا على تسليم أكثر من 25 نموذجًا لإثبات المفهوم وتحسين منتجاتنا تحسينًا كبيرًا. وأجمل ما في محمد، بعد مهاراته المهنية اللافتة، أخلاقه: يقود بالتعاطف، ويُنصت باهتمام، ويحمل روح التعاون والإيجابية إلى كل مكان يكون فيه.',
+    key: 'لا يصمّم للمستخدمين فقط، بل يهتمّ بفريقه بالقدر نفسه.',
+    after: ' وأي مؤسسة ستكون محظوظة بموهبته وطيبة قلبه.',
+  },
+  {
+    name: 'محمد م. السيد', role: 'مصمم تجربة مستخدم أول', relation: 'كان محمد مدرّبًا مساعدًا لتجربة المستخدم تحت إشرافي',
+    before: 'في كل محاضرة يقدّمها، يظهر شغف محمد بالتدريس والإرشاد.',
+    key: 'لديه قدرة نادرة على تقسيم المفاهيم المعقّدة إلى أجزاء سهلة الفهم',
+    after: '، فيصبح التعلّم ممتعًا ومشوّقًا لطلابنا.',
+  },
+  {
+    name: 'رنيم النملة', role: 'مصمم منتجات', relation: 'عملنا معًا في الشركة نفسها',
+    key: 'خلفيته القوية في تجربة العملاء، ورؤيته لرحلة المستخدم من أولها إلى آخرها، أضافتا دائمًا زاوية نظر قيّمة إلى عملنا.',
+    after: ' ويعجبني أيضًا فضوله الصادق تجاه الذكاء الاصطناعي، وبحثه الدائم عن طرق يحسّن بها طريقة تصميمنا وتجربة المستخدم كلها.',
+  },
+];
+const voices: Voice[] = [
   {
     name: 'Rawan Adel', role: 'Senior Product Designer, TETCO', relation: 'Worked together for nearly three years on PoCs, UX audits and design systems', size: 34,
     before: "Throughout our collaboration, we worked together across the end-to-end UX process—from analyzing complex problems and identifying usability issues to exploring solutions and translating insights into thoughtful user experiences.",
@@ -35,6 +62,8 @@ const voices: { name: string; role: string; relation: string; size: number; befo
 /* In good company: one voice in focus. On phones the four follow one another and each comes into focus as it is reached. */
 export default function Company({ linkedin }: { linkedin: string }) {
   const [voice, setVoice] = useState(0);
+  const ar = useLang() === 'ar', t = useT();
+  const list = ar ? voices.map((voice, i) => ({ ...voice, ...voicesAr[i] })) : voices;
   const [full, setFull] = useState<number[]>([]);
   const [ready, setReady] = useState(false);
   const slim = useMedia(SLIM);
@@ -56,34 +85,35 @@ export default function Company({ linkedin }: { linkedin: string }) {
   }, [slim]);
 
   const onKey = (event: KeyboardEvent) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    const step = (ar ? { ArrowRight: -1, ArrowLeft: 1 } : { ArrowRight: 1, ArrowLeft: -1 })[event.key];
     if (!step) return;
     event.preventDefault();
-    const next = (voice + step + voices.length) % voices.length;
+    const next = (voice + step + list.length) % list.length;
     setVoice(next);
     names.current!.querySelectorAll('button')[next].focus();
   };
 
   return (
     <section id="testimonials" className="hs co" aria-labelledby="testimonials-title">
-      <h2 id="testimonials-title" className="hs-title">In good company</h2>
+      <h2 id="testimonials-title" className="hs-title">{t('In good company', 'قالوا عن العمل معي')}</h2>
       <div className="co-quotes" ref={quotes}>
-        {voices.map(({ name, role, relation, size, before, key, after }, i) => {
+        {list.map(({ name, role, relation, size, before, key, after }, i) => {
           const open = full.includes(i);
           return (
-            <figure key={name} className={[i === voice && 'is-on', open && 'is-open'].filter(Boolean).join(' ') || undefined} style={{ '--f': size } as CSSProperties} inert={ready && !slim && i !== voice}>
+            <figure key={name} lang={ar ? undefined : 'en'} className={[i === voice && 'is-on', open && 'is-open'].filter(Boolean).join(' ') || undefined} style={{ '--f': size } as CSSProperties} inert={ready && !slim && i !== voice}>
               <blockquote>{before && <span className="co-rest">{before} </span>}<b>{key}</b>{after && <span className="co-rest">{after}</span>}</blockquote>
-              {(before || after) && <button type="button" className="co-more" aria-expanded={open} onClick={() => setFull(list => (open ? list.filter(n => n !== i) : [...list, i]))}>{open ? 'Show less' : 'Read the full recommendation'}<span className="sr-only"> from {name}</span></button>}
+              {(before || after) && <button type="button" className="co-more" aria-expanded={open} onClick={() => setFull(list => (open ? list.filter(n => n !== i) : [...list, i]))}>{open ? t('Show less', 'عرض أقل') : t('Read the full recommendation', 'قراءة التوصية كاملة')}<span className="sr-only"> {t('from', 'من')} {name}</span></button>}
               <figcaption><strong>{name}</strong><span>{role}</span><span>{relation}</span></figcaption>
             </figure>
           );
         })}
       </div>
-      <div className="co-names" ref={names} role="group" aria-label="Choose a recommendation" style={{ '--at': voice } as CSSProperties} onKeyDown={onKey}>
-        {voices.map(({ name, role, relation }, i) => <button key={name} type="button" aria-pressed={i === voice} onClick={() => setVoice(i)}><strong>{name}</strong><span>{role}</span><span>{relation}</span></button>)}
+      <div className="co-names" ref={names} role="group" aria-label={t('Choose a recommendation', 'اختيار توصية')} style={{ '--at': voice } as CSSProperties} onKeyDown={onKey}>
+        {list.map(({ name, role, relation }, i) => <button key={name} type="button" aria-pressed={i === voice} onClick={() => setVoice(i)}><strong>{name}</strong><span>{role}</span><span>{relation}</span></button>)}
         <i aria-hidden="true"/>
       </div>
-      <a className="hs-go" href={linkedin}>View on LinkedIn <Arrow/></a>
+      {ar && <p className="co-note">التوصيات مترجمة من الإنجليزية</p>}
+      <a className="hs-go" href={linkedin}>{t('View on LinkedIn', 'عرض النصوص الأصلية على LinkedIn')} <Arrow/></a>
     </section>
   );
 }

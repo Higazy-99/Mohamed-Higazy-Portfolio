@@ -1,0 +1,9 @@
+/* Arabic pages only: added to the Arabic stylesheet by scripts/prerender.mjs, so English pages never load these files.
+   Arabic letters inside any label set in DM Sans or Rockstar take Thmanyah Sans, so no label falls back to a system face. */
+@font-face { font-family:"Thmanyah Sans"; src:url("/fonts/ar/thmanyah-sans-Light.woff2") format("woff2"); font-weight:300; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face { font-family:"Thmanyah Sans"; src:url("/fonts/ar/thmanyah-sans-Regular.woff2") format("woff2"); font-weight:400; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face { font-family:"Thmanyah Sans"; src:url("/fonts/ar/thmanyah-sans-Medium.woff2") format("woff2"); font-weight:500; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face { font-family:"Thmanyah Sans"; src:url("/fonts/ar/thmanyah-sans-Bold.woff2") format("woff2"); font-weight:700; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face { font-family:"Thmanyah Sans"; src:url("/fonts/ar/thmanyah-sans-Black.woff2") format("woff2"); font-weight:900; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face { font-family:"DM Sans"; src:url("/fonts/ar/thmanyah-sans-Medium.woff2") format("woff2"); font-weight:100 1000; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face { font-family:Rockstar; src:url("/fonts/ar/thmanyah-sans-Bold.woff2") format("woff2"); font-weight:800; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }

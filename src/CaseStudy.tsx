@@ -1,3 +1,4 @@
+import { useLang } from './lang';
 import { RtlTag } from './RtlTag';
 import CaseCover from './CaseCover';
 import { CaseSummary, useFoldList } from './MobileCase';
@@ -282,6 +283,7 @@ export function SafeImg({ src, alt, width, height, className, loading }: { src: 
 }
 
 export function Zoomable({ src, alt, w, h, className }: { src: string; alt: string; w: number; h: number; className?: string }) {
+  const ar = useLang() === 'ar';
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
@@ -294,12 +296,12 @@ export function Zoomable({ src, alt, w, h, className }: { src: string; alt: stri
 
   return (
     <>
-      <button type="button" className={`cs-zoom ${className ?? ''}`} onClick={() => setOpen(true)} data-cursor="view" aria-haspopup="dialog" aria-label={`Enlarge image: ${alt}`}>
+      <button type="button" className={`cs-zoom ${className ?? ''}`} onClick={() => setOpen(true)} data-cursor="view" aria-haspopup="dialog" aria-label={ar ? `تكبير الصورة: ${alt}` : `Enlarge image: ${alt}`}>
         <SafeImg src={src} alt={alt} width={w} height={h} loading="lazy" />
-        <span className="cs-zoom-hint" aria-hidden="true"><Maximize2 size={15} strokeWidth={1.6} /> Enlarge</span>
+        <span className="cs-zoom-hint" aria-hidden="true"><Maximize2 size={15} strokeWidth={1.6} /> {ar ? 'تكبير' : 'Enlarge'}</span>
       </button>
-      <dialog ref={dialogRef} className="cs-dialog" aria-label="Enlarged image" onClose={() => setOpen(false)} onClick={(event) => event.target === dialogRef.current && setOpen(false)}>
-        <button type="button" className="cs-dialog-close" onClick={() => setOpen(false)} aria-label="Close enlarged image"><X size={18} strokeWidth={1.6} /></button>
+      <dialog ref={dialogRef} className="cs-dialog" aria-label={ar ? 'صورة مكبّرة' : 'Enlarged image'} onClose={() => setOpen(false)} onClick={(event) => event.target === dialogRef.current && setOpen(false)}>
+        <button type="button" className="cs-dialog-close" onClick={() => setOpen(false)} aria-label={ar ? 'إغلاق الصورة المكبّرة' : 'Close enlarged image'}><X size={18} strokeWidth={1.6} /></button>
         {open && <img src={src} alt={alt} />}
       </dialog>
     </>

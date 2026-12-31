@@ -1,6 +1,14 @@
 import { useRef, useState } from 'react';
 import { LockKeyhole, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react';
 import './wijha-window.css';
+import { useLang } from './lang';
+
+const titlesAr: Record<string, string> = {
+  'operations-view': 'نظرة على العمليات',
+  'layer-configuration': 'ضبط الطبقات',
+  'work-assignment': 'تكليف المهمة',
+  'assignment-decision': 'قرار التكليف',
+};
 
 const screens = {
   'operations-view': ['Operations overview', 1800, 1455],
@@ -29,12 +37,14 @@ function Screen({ name, alt }: { name: ScreenName; alt: string }) {
 
 export default function WijhaWindow({ file, alt }: Props) {
   const name = file;
-  const [title, width, height] = screens[name];
+  const ar = useLang() === 'ar';
+  const [titleEn, width, height] = screens[name];
+  const title = ar ? titlesAr[name] : titleEn;
   const dialog = useRef<HTMLDialogElement>(null);
   const [zoom, setZoom] = useState(false);
   const description = alt || 'Wijha · ' + title;
   return <>
-    <button type="button" className="wijha-window" aria-haspopup="dialog" aria-label={`Enlarge ${title}`}
+    <button type="button" className="wijha-window" aria-haspopup="dialog" aria-label={ar ? `تكبير ${title}` : `Enlarge ${title}`}
       style={{'--screen-ratio':width / height} as React.CSSProperties}
       onClick={() => dialog.current?.showModal()}>
       <span className="wijha-bar" aria-hidden="true">
@@ -48,10 +58,10 @@ export default function WijhaWindow({ file, alt }: Props) {
       onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}>
       <div className="wijha-actions">
         <strong>{title}</strong>
-        <button type="button" onClick={() => setZoom(!zoom)} aria-label={zoom ? 'Fit to width' : 'Actual size'}>
-          {zoom ? <ZoomOut/> : <ZoomIn/>}{zoom ? 'Fit' : '100%'}
+        <button type="button" onClick={() => setZoom(!zoom)} aria-label={zoom ? (ar ? 'ملاءمة العرض' : 'Fit to width') : (ar ? 'الحجم الفعلي' : 'Actual size')}>
+          {zoom ? <ZoomOut/> : <ZoomIn/>}{zoom ? (ar ? 'ملاءمة' : 'Fit') : '100%'}
         </button>
-        <button type="button" aria-label="Close preview" onClick={() => dialog.current?.close()}><X/></button>
+        <button type="button" aria-label={ar ? 'إغلاق المعاينة' : 'Close preview'} onClick={() => dialog.current?.close()}><X/></button>
       </div>
       <div className="wijha-pan" tabIndex={0} dir="rtl" data-zoom={zoom}>
         <Screen name={name} alt={description}/>

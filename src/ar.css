@@ -1,0 +1,146 @@
+/* Arabic pages: right to left, Thmanyah Sans for Arabic letters (its faces are in ar-fonts.css, which only the Arabic stylesheet carries); Latin names and numbers keep the English faces. The language switch styles below serve both languages. */
+
+/* rtl:begin:ignore */
+:root[dir="rtl"] { --headline:"Thmanyah Sans", Rockstar, Impact, sans-serif; }
+[dir="rtl"] .studio, [dir="rtl"] .studio-contact, [dir="rtl"] .studio .hs, [dir="rtl"] .drawer { --display:"Thmanyah Sans", "DM Sans", sans-serif; --text:var(--display); }
+[dir="rtl"] body { font-family:"Thmanyah Sans", "DM Sans", system-ui, sans-serif; }
+/* Arabic letters join, so no letter spacing anywhere except the Latin wordmark and the English quotes */
+[dir="rtl"] :not(.wordmark, .wordmark *, .closing-name, [lang="en"], [lang="en"] *) { letter-spacing:0 !important; word-spacing:normal !important; }
+/* Thmanyah's weights: headings Bold (the English 800 would fall to Black) */
+[dir="rtl"] :is(.hs-title, .gz-name h1, .gz-proto .big, .ab-numbers dd, .gz-n strong) { font-weight:700; }
+/* Arabic letters drop below the line: looser lines for the big headings, same size as English */
+[dir="rtl"] .studio .hs h2.hs-title { line-height:1.12; }
+/* one line, so the English line keeps its place over the pile */
+[dir="rtl"] .studio .pw > h2.hs-title { line-height:.84; }
+[dir="rtl"] .ab .ab-title, [dir="rtl"] .ab .ab-ask { line-height:1.08; }
+[dir="rtl"] .gz-name h1 { line-height:1.12; }
+[dir="rtl"] .gz-proto .big { line-height:1.15; }
+[dir="rtl"] .studio-contact .ct h2.hs-title { line-height:1.1; }
+/* reading comfort, after Thmanyah: looser body lines */
+[dir="rtl"] .gz-name .line { line-height:1.6; }
+[dir="rtl"] .gz-say { line-height:1.4; }
+[dir="rtl"] .ab-lead { line-height:1.5; }
+[dir="rtl"] .ab-shift { line-height:1.4; }
+[dir="rtl"] .pw-line { line-height:1.55; }
+[dir="rtl"] .hw .hw-body p { line-height:1.6; }
+[dir="rtl"] .hw-list li > button { line-height:1.12; padding-block:calc(9*var(--u)); }
+[dir="rtl"] .gz-n span, [dir="rtl"] .ab .ab-numbers dt { line-height:1.5; }
+[dir="rtl"] .gz-stage .role { text-indent:0; }
+
+/* mirrored drawings: the telephone and its cord, the side line, the contact line, the concept sketch in the hero */
+[dir="rtl"] .ab canvas, [dir="rtl"] .scroll-thread, [dir="rtl"] .ct-line, [dir="rtl"] .gz-pt { scale:-1 1; }
+[dir="rtl"] .gz-pt text { direction:ltr; transform-box:fill-box; transform-origin:center; scale:-1 1; font-family:"Thmanyah Sans", "DM Sans", sans-serif; }
+[dir="rtl"] .gz-pt .note text { font-size:12.5px; }
+/* rtl:end:ignore */
+
+/* the language switch: one plain word in the other language, in the hero's top row (apart from the Resume strip), in the floating bar and in the menu */
+.gz-top .gz-lang { margin-inline-start:auto; margin-inline-end:clamp(16px,2.4vw,36px); min-height:44px; padding:0 4px; background:none; border:0; color:#d9dbd6; font-size:15.5px; font-weight:500; cursor:pointer; }
+.gz-top .gz-lang:hover { color:var(--accent); }
+.gz-top .gz-lang:focus-visible, .gz-lang-foot:focus-visible, .dock .dock-lang:focus-visible, .drawer .drawer-lang:focus-visible { outline:2px solid #f6fafb; outline-offset:4px; border-radius:2px; }
+:is(.gz-lang, .dock-lang, .drawer-lang, .gz-lang-foot)[lang="ar"] { font-family:"Thmanyah Sans", "DM Sans", sans-serif; }
+:is(.gz-lang, .dock-lang, .drawer-lang, .gz-lang-foot)[lang="en"] { font-family:"DM Sans", sans-serif; }
+.drawer .drawer-lang { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-align:start; }
+/* the floating bar: the word is first in the markup (the phone layout counts the links from both ends) and shown last */
+.dock .dock-lang { display:grid; order:9; color:#c9ccc7; background:none; }
+.dock .dock-lang:hover { color:var(--accent); background:#ffffff10; }
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  .dock .dock-lang + a { display:grid; }
+  .dock .dock-lang { order:0; padding:9px 12px; }
+}
+/* phones: the top row keeps the live layout (Resume and menu); the word sits in the hero's bottom row, beside LinkedIn and Behance */
+.gz-foot .gz-lang-foot { display:none; pointer-events:auto; padding:12px 0; background:none; border:0; color:inherit; font:inherit; cursor:pointer; }
+@media(max-width:760px),(max-width:1024px) and (orientation:portrait) {
+  .gz-top .gz-lang { display:none; }
+  .gz-foot .gz-lang-foot { display:inline-block; position:relative; color:var(--accent); min-height:44px; }
+  [dir="rtl"] .gz-bar > a span { white-space:nowrap; }
+  /* rtl:begin:ignore */
+  /* one Arabic word can't wrap like LET'S TALK., so it steps down just enough to stay inside the page margin */
+  [dir="rtl"] .studio-contact .ct h2.hs-title { font-size:min(calc(116*var(--u)), 27vw); }
+  [dir="rtl"] .studio-contact .ct nav { gap:22px; }
+  /* rtl:end:ignore */
+}
+/* rtl:begin:ignore */
+/* the recommendations in Arabic: the note that they are translated */
+.co .co-note { text-align:center; margin-top:calc(18*var(--u)); font-size:14px; color:#9a9e9b; }
+[dir="rtl"] .co-quotes blockquote { line-height:1.6; }
+[dir="rtl"] .co-quotes figure { letter-spacing:0; }
+@media(max-width:760px),(max-width:1024px) and (orientation:portrait) { [dir="rtl"] .co .co-note { text-align:right; margin-top:4px; } [dir="rtl"] .co-quotes b { line-height:1.45; } }
+/* rtl:end:ignore */
+/* rtl:begin:ignore */
+/* phone: blocks that stretch between both edges (the mirrored rules keep only one) */
+@media(max-width:760px),(max-width:1024px) and (orientation:portrait) {
+  [dir="rtl"] .hw-list, [dir="rtl"] .ab-intro, [dir="rtl"] .ab-shift, [dir="rtl"] .ab-method { left:var(--side); right:var(--side); }
+}
+/* rtl:end:ignore */
+/* rtl:begin:ignore */
+/* phones: the shade behind the bottom row starts from the right edge in English, so right to left it starts from the left edge */
+@media(max-width:760px),(max-width:1024px) and (orientation:portrait) {
+  [dir="rtl"] .gz-foot::before { background:radial-gradient(farthest-side at 0% 100%,#0b0c0df2 35%,#0b0c0d00); }
+}
+/* rtl:end:ignore */
+.gz-bar .gz-cv-short { display:none; }
+/* phones: the word goes back to the top row, apart from the Resume strip; Resume is shortened in Arabic so the row fits at 360px */
+@media(max-width:760px),(max-width:1024px) and (orientation:portrait) {
+  .gz-top .gz-lang { display:block; font-size:14.5px; margin-inline-end:8px; padding:0 4px; min-height:44px; }
+  .gz-foot .gz-lang-foot { display:none; }
+  [dir="rtl"] .gz-bar .gz-cv-long { display:none; }
+  [dir="rtl"] .gz-bar .gz-cv-short { display:inline; }
+}
+
+/* the language word in a case study's bar */
+.nav-pill .nav-lang { appearance: none; background: none; border: 0; color: inherit; font: inherit; font-size: var(--fs-sm); font-weight: 500; padding: 8px 14px; border-radius: 999px; min-height: 40px; cursor: pointer; transition: background-color 200ms var(--ease), color 200ms var(--ease); }
+.nav-pill .nav-lang:hover { background: var(--ink); color: var(--bg); }
+.nav-pill .nav-lang:focus-visible { outline: 2px solid var(--accent, #c8ff3d); outline-offset: 2px; }
+@media (max-width: 760px) { .nav-pill .nav-lang { font-size: 14px; padding: 0 8px; min-height: 44px; } }
+
+/* rtl:begin:ignore */
+/* case studies in Arabic: the same faces and sizes as the home page */
+[dir="rtl"] .case-page, [dir="rtl"] .nav-wrap, [dir="rtl"] .related-work { --display:"Thmanyah Sans", "DM Sans", sans-serif; --text:var(--display); }
+[dir="rtl"] .case-page h2:not([lang="en"]) { line-height:1.18; }
+[dir="rtl"] .case-page :is(p, li, dd):not([lang="en"]) { line-height:1.65; }
+[dir="rtl"] .dr-page { font-family:"Thmanyah Sans", "Source Serif 4", Georgia, serif; }
+@media (min-width: 1201px) { [dir="rtl"] .dr-map::before { inset:0 calc(var(--gutter) * -1) 0 50%; } }
+/* arrows between steps point the way the steps read */
+[dir="rtl"] :is(.stc-life li + li, .mk-chain li + li)::before, [dir="rtl"] :is(.bf-phases > li:not(:last-child), .bf-phases ol li:first-child)::after { content:"←"; content:"←" / ""; }
+/* rtl:end:ignore */
+
+/* phones: the case bar holds the language word too, so everything in it is a little tighter */
+@media (max-width: 480px) {
+  .nav-wrap:has(.nav-lang) .nav-pill { gap: 2px; }
+  .nav-wrap .nav-pill:has(.nav-lang) > a { padding-inline: 7px; min-width: 0; }
+  .nav-wrap .nav-pill:has(.nav-lang) > a:first-child svg { display: none; }
+  .nav-pill:has(.nav-lang) .nav-lang { padding: 0 6px; }
+  .nav-pill:has(.nav-lang) .chapter-picker { gap: 5px; padding-inline: 9px; }
+  .nav-pill:has(.nav-lang) .chapter-picker .chapter-name { width: 19vw; }
+  .nav-pill:has(.nav-lang) .chapter-picker .chapter-count { width: 3.4ch; }
+}
+
+/* rtl:begin:ignore */
+/* desk research, stacked: the side lane sits in the right margin, with the same gap as the English */
+@media (max-width: 1200px) {
+  [dir="rtl"] .dr-page { padding: 28px var(--dr-pad) 34px 18px; }
+  [dir="rtl"] .dr-answers { padding: 26px var(--dr-pad) 0 20px; }
+  [dir="rtl"] .dr mark { margin-right: -0.28em; margin-left: -0.1em; }
+}
+@media (min-width: 700px) and (max-width: 1200px) { [dir="rtl"] .dr-page { padding-block: 36px 42px; } }
+/* rtl:end:ignore */
+/* rtl:begin:ignore */
+/* Fan-ID: the phone line is measured from the left edge, so it is drawn mirrored */
+[dir="rtl"] .fr-route { scale: -1 1; }
+/* rtl:end:ignore */
+/* rtl:begin:ignore */
+/* Film Saudi: the flow and structure drawings are mirrored so they read from the right, and their words are turned back */
+[dir="rtl"] .fd-svg { scale: -1 1; }
+[dir="rtl"] .fd-svg text { transform-box: fill-box; transform-origin: center; scale: -1 1; }
+
+/* Wijha flow: runs right to left; words stay readable */
+[dir="rtl"] svg.fd { scale: -1 1; }
+[dir="rtl"] svg.fd text { transform-box: fill-box; transform-origin: center; scale: -1 1; }
+/* rtl:end:ignore */
+
+/* hero story on phones: rows balance themselves, and a set break still holds */
+@media(max-width:760px),(max-width:1024px) and (orientation:portrait) {
+  [dir="rtl"] .gz-say > span { text-wrap:balance; }
+}
+
+@media (max-width:380px) { .gz-top .gz-lang { margin-inline-end:6px; } }

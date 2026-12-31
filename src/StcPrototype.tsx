@@ -1,6 +1,8 @@
 import { ArrowLeft, ArrowRight, Monitor, RotateCcw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useMobile } from './MobileCase';
+import { useLang } from './lang';
+import { protoAr } from './StcPrototypeAr';
 
 /* Click-through prototype of the delivered STC Inspector screens. Image based: hotspots link the screens that were delivered, nothing else is invented. */
 
@@ -135,6 +137,12 @@ const admin: Tab = {
 };
 
 const tabs = [inspector, admin];
+/* The same tabs with Arabic words; ids, screens and hotspots stay the same. */
+const tabsAr: Tab[] = tabs.map((t) => ({
+  ...t, name: protoAr.tabs[t.id],
+  screens: t.screens.map((sc) => ({ ...sc, alt: protoAr.alts[sc.id] ?? sc.alt, spots: sc.spots.map((sp) => ({ ...sp, label: protoAr.spots[sp.label] ?? sp.label })) })),
+  paths: t.paths.map((p) => ({ ...p, name: protoAr.paths[p.id], steps: p.steps.map((st, i) => ({ ...st, ...protoAr.steps[p.id][i] })) })),
+}));
 const fullStory = (text: string, role: string) => {
   if (text.startsWith('Task:')) return text;
   const lower = text.charAt(0).toLowerCase() + text.slice(1);
@@ -172,7 +180,7 @@ function Stage({ tab, screenId, nextScreen, onGo }: { tab: Tab; screenId: string
   );
   return tab.kind === 'phone'
     ? <div className="stc-phone">{img}</div>
-    : <div className="stc-scroll" role="region" tabIndex={0} aria-label={`${tab.name} screen, scrolls sideways on small screens`}><div className="stc-browser"><div className="stc-browser-bar" aria-hidden="true"><i /><i /><i /><span>inspection-hub</span></div>{img}</div></div>;
+    : <div className="stc-scroll" role="region" tabIndex={0} aria-label={tab.name.startsWith('لوحة') ? `شاشة ${tab.name}، تتحرّك جانبيًا على الشاشات الصغيرة` : `${tab.name} screen, scrolls sideways on small screens`}><div className="stc-browser"><div className="stc-browser-bar" aria-hidden="true"><i /><i /><i /><span>inspection-hub</span></div>{img}</div></div>;
 }
 
 export type ProtoTarget = { tab: Tab['id']; path: string; screen: string };
@@ -180,17 +188,21 @@ export type ProtoTarget = { tab: Tab['id']; path: string; screen: string };
 /* Pattern 4, phones only: the click-through prototype becomes the path's screens in a swipeable row,
    each with its step, and a note that the full click-through is on a larger screen. */
 function ProtoSwipe({ tab, path, active }: { tab: Tab; path: Path; active: number }) {
+  const ar = useLang() === 'ar';
   const row = useRef<HTMLOListElement>(null);
   const shot = (id: string) => tab.screens.find((sc) => sc.id === id) ?? tab.screens.find((sc) => alias(id, sc.id))!;
   useEffect(() => {
     const el = row.current;
     const slide = el?.children[active] as HTMLElement | undefined;
-    if (el && slide) el.scrollTo({ left: slide.offsetLeft - el.offsetLeft, behavior: 'auto' });
+    if (!el || !slide) return;
+    // measured from the start edge, so it works right to left too
+    const r = slide.getBoundingClientRect(), b = el.getBoundingClientRect();
+    el.scrollBy({ left: getComputedStyle(el).direction === 'rtl' ? r.right - b.right : r.left - b.left, behavior: 'auto' });
   }, [active, path.id, tab.id]);
   return (
     <div className={`stc-swipe-wrap is-${tab.kind}`}>
-      <p className="stc-swipe-note"><Monitor size={16} strokeWidth={1.8} aria-hidden="true" /> Swipe through the {path.steps.length} screens of this path. The full click-through prototype is on desktop.</p>
-      <ol ref={row} className="stc-swipe-row" tabIndex={0} aria-label={`${tab.name}: ${path.name}, ${path.steps.length} screens, scrolls sideways`}>
+      <p className="stc-swipe-note"><Monitor size={16} strokeWidth={1.8} aria-hidden="true" /> {ar ? `يعرض السحب جانبيًا شاشات هذا المسار (${path.steps.length}). والنموذج التفاعلي الكامل متاح على الحاسوب.` : `Swipe through the ${path.steps.length} screens of this path. The full click-through prototype is on desktop.`}</p>
+      <ol ref={row} className="stc-swipe-row" tabIndex={0} aria-label={ar ? `${tab.name}: ${path.name}، ${path.steps.length} شاشات، تتحرّك جانبيًا` : `${tab.name}: ${path.name}, ${path.steps.length} screens, scrolls sideways`}>
         {path.steps.map((st, i) => {
           const sc = shot(st.screen);
           return (
@@ -212,7 +224,9 @@ export function Prototype({ target }: { target: ProtoTarget | null }) {
   const [tabId, setTabId] = useState<Tab['id']>('inspector');
   const [pathIds, setPathIds] = useState<Record<string, string>>({ inspector: 'accept', admin: 'create' });
   const [screens, setScreens] = useState<Record<string, string>>({ inspector: 'login', admin: 'dashboard' });
-  const tab = tabs.find((t) => t.id === tabId)!;
+  const ar = useLang() === 'ar';
+  const T = ar ? tabsAr : tabs;
+  const tab = T.find((t) => t.id === tabId)!;
   const path = tab.paths.find((p) => p.id === pathIds[tabId])!;
   const screenId = screens[tabId];
 
@@ -224,7 +238,7 @@ export function Prototype({ target }: { target: ProtoTarget | null }) {
   // a decision tag outside the prototype can ask for a screen (a new object per click, so the same tag works twice)
   useEffect(() => {
     if (!target) return;
-    const t = tabs.find((x) => x.id === target.tab);
+    const t = T.find((x) => x.id === target.tab);
     const pth = t?.paths.find((x) => x.id === target.path);
     if (!t || !pth) return;
     const i = Math.max(0, pth.steps.findIndex((st) => alias(st.screen, target.screen)));
@@ -254,10 +268,10 @@ export function Prototype({ target }: { target: ProtoTarget | null }) {
 
   const top = (
       <div className="stc-proto-top">
-        <div className="stc-seg" role="group" aria-label="Prototype">
-          {tabs.map((t) => <button key={t.id} type="button" aria-pressed={tabId === t.id} onClick={() => setTabId(t.id)} data-magnetic>{t.name}</button>)}
+        <div className="stc-seg" role="group" aria-label={ar ? 'النموذج التفاعلي' : 'Prototype'}>
+          {T.map((t) => <button key={t.id} type="button" aria-pressed={tabId === t.id} onClick={() => setTabId(t.id)} data-magnetic>{t.name}</button>)}
         </div>
-        <div className="stc-seg is-paths" role="group" aria-label="Guided paths">
+        <div className="stc-seg is-paths" role="group" aria-label={ar ? 'مسارات موجّهة' : 'Guided paths'}>
           {tab.paths.map((p) => <button key={p.id} type="button" aria-pressed={path.id === p.id} onClick={() => pickPath(p.id)} data-magnetic>{p.name}</button>)}
         </div>
       </div>
@@ -270,33 +284,33 @@ export function Prototype({ target }: { target: ProtoTarget | null }) {
       {top}
 
       <div className={`stc-proto-body is-${tab.kind}`}>
-        <div className="stc-stage" role="group" tabIndex={-1} aria-label={`Interactive prototype, ${tab.name}`}>
+        <div className="stc-stage" role="group" tabIndex={-1} aria-label={ar ? `نموذج تفاعلي، ${tab.name}` : `Interactive prototype, ${tab.name}`}>
           <Stage tab={tab} screenId={screenId} nextScreen={onPath ? nextStep?.screen : step.screen} onGo={goTo} />
-          {tab.kind === 'web' && <p className="stc-swipe">Swipe sideways to see the whole screen.</p>}
+          {tab.kind === 'web' && <p className="stc-swipe">{ar ? 'تتحرّك الشاشة جانبيًا لعرضها كاملة.' : 'Swipe sideways to see the whole screen.'}</p>}
           {tab.id === 'admin' && isTicket && (
-            <div className="stc-seg is-score" role="group" aria-label="Compliance score">
-              <button type="button" aria-pressed={screenId === 'ticket-noncompliant'} onClick={() => goTo('ticket-noncompliant')}>Score 32%</button>
-              <button type="button" aria-pressed={screenId === 'ticket-compliant'} onClick={() => goTo('ticket-compliant')}>Score 75%</button>
+            <div className="stc-seg is-score" role="group" aria-label={ar ? 'نسبة الالتزام' : 'Compliance score'}>
+              <button type="button" aria-pressed={screenId === 'ticket-noncompliant'} onClick={() => goTo('ticket-noncompliant')}>{ar ? 'النتيجة 32%' : 'Score 32%'}</button>
+              <button type="button" aria-pressed={screenId === 'ticket-compliant'} onClick={() => goTo('ticket-compliant')}>{ar ? 'النتيجة 75%' : 'Score 75%'}</button>
             </div>
           )}
         </div>
 
-        <div className="stc-panel" role="group" aria-label="Path step" aria-live="polite">
+        <div className="stc-panel" role="group" aria-label={ar ? 'خطوة المسار' : 'Path step'} aria-live="polite">
           <p className="stc-count"><b>{String(stepIdx + 1).padStart(2, '0')}</b> / {String(path.steps.length).padStart(2, '0')}</p>
           <div className="stc-bar" aria-hidden="true"><i style={{ width: `${((stepIdx + 1) / path.steps.length) * 100}%` }} /></div>
           <h3>{step.title}</h3>
           <dl className="stc-facts">
-            <div><dt>What this screen does</dt><dd>{shown.does}</dd></div>
-            {shown.decision && <div><dt>Design decision</dt><dd>{shown.decision}</dd></div>}
-            {shown.story && <div><dt>{shown.story.startsWith('Task:') ? 'From the user tasks' : 'From the user stories'}</dt><dd className="stc-story">{fullStory(shown.story, tab.id === 'admin' ? 'an Admin' : 'an Inspector')}</dd></div>}
+            <div><dt>{ar ? 'وظيفة هذه الشاشة' : 'What this screen does'}</dt><dd>{shown.does}</dd></div>
+            {shown.decision && <div><dt>{ar ? 'قرار التصميم' : 'Design decision'}</dt><dd>{shown.decision}</dd></div>}
+            {shown.story && <div><dt>{ar ? (shown.story.startsWith('مهمة:') ? 'من مهام المستخدم' : 'من قصص المستخدمين') : shown.story.startsWith('Task:') ? 'From the user tasks' : 'From the user stories'}</dt><dd className="stc-story">{ar ? shown.story : fullStory(shown.story, tab.id === 'admin' ? 'an Admin' : 'an Inspector')}</dd></div>}
           </dl>
-          {!onPath && <p className="stc-offpath">You are exploring outside this path. Use Next to return to it.</p>}
+          {!onPath && <p className="stc-offpath">{ar ? 'هذه الشاشة خارج المسار، وزر «التالي» يعود إليه.' : 'You are exploring outside this path. Use Next to return to it.'}</p>}
           <div className="stc-controls">
-            <button type="button" className="btn btn-line" onClick={() => goStep(Math.max(0, stepIdx - 1))} disabled={stepIdx === 0 && onPath} data-magnetic><ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" /> Back</button>
-            <button type="button" className="btn btn-solid" onClick={() => goStep(onPath ? Math.min(path.steps.length - 1, stepIdx + 1) : stepIdx)} disabled={onPath && stepIdx === path.steps.length - 1} data-magnetic>Next <ArrowRight size={16} strokeWidth={1.6} aria-hidden="true" /></button>
-            <button type="button" className="stc-restart" onClick={() => goStep(0)} aria-label="Restart this path" data-magnetic><RotateCcw size={16} strokeWidth={1.6} aria-hidden="true" /></button>
+            <button type="button" className="btn btn-line" onClick={() => goStep(Math.max(0, stepIdx - 1))} disabled={stepIdx === 0 && onPath} data-magnetic>{ar ? <><ArrowRight size={16} strokeWidth={1.6} aria-hidden="true" /> السابق</> : <><ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" /> Back</>}</button>
+            <button type="button" className="btn btn-solid" onClick={() => goStep(onPath ? Math.min(path.steps.length - 1, stepIdx + 1) : stepIdx)} disabled={onPath && stepIdx === path.steps.length - 1} data-magnetic>{ar ? <>التالي <ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" /></> : <>Next <ArrowRight size={16} strokeWidth={1.6} aria-hidden="true" /></>}</button>
+            <button type="button" className="stc-restart" onClick={() => goStep(0)} aria-label={ar ? 'إعادة هذا المسار من البداية' : 'Restart this path'} data-magnetic><RotateCcw size={16} strokeWidth={1.6} aria-hidden="true" /></button>
           </div>
-          <p className="stc-hint">Click the pulsing area on the screen, or use Next. Screens are linked only where the delivered design links them.</p>
+          <p className="stc-hint">{ar ? 'التنقّل بالضغط على المنطقة النابضة في الشاشة، أو بزر «التالي». ولا ترتبط الشاشات إلا حيث يربطها التصميم المسلَّم.' : 'Click the pulsing area on the screen, or use Next. Screens are linked only where the delivered design links them.'}</p>
         </div>
       </div>
     </div>

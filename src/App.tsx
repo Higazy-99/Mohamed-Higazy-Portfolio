@@ -4,8 +4,10 @@ import ScrollThread from './ScrollThread';
 import { WIJHA_PATH, FANID_PATH, FILM_PATH, STC_PATH, BOOKFAIR_PATH } from './selection';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-import { ChevronDown, ArrowLeft, ArrowUpRight, Menu, ArrowUp, X } from 'lucide-react';
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { ChevronDown, ArrowLeft, ArrowRight, ArrowUpRight, ArrowUpLeft, Menu, ArrowUp, X } from 'lucide-react';
+import { CV, LangContext, SwitchContext, basePath, langOf, linkPath, pageHref, useLang, useSwitch, useT, type Lang } from './lang';
+import { ArabicCase, preloadArabicCase, preloadArabicCases } from './arCases';
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { useMotionAllowed } from './components/mellow/dither-spotlight';
 import CaseStudy from './CaseStudy';
@@ -30,6 +32,7 @@ import AboutPhone from './home/AboutPhone';
 import HowIWork from './home/HowIWork';
 import Company from './home/Company';
 import ContactOpening from './home/ContactOpening';
+import './ar.css';
 
 const EMAIL = 'eng.mohamedhigazy@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/mohamedhigazy91/';
@@ -352,25 +355,29 @@ function Clocks() {
     const timer = window.setInterval(() => setNow(new Date()), 30000);
     return () => window.clearInterval(timer);
   }, []);
+  const t = useT();
   const time = (timeZone: string) => (now ? new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone }).format(now) : '--:--');
   return (
     <p className="clocks">
-      <span>Cairo <time>{time('Africa/Cairo')}</time></span>
+      <span>{t('Cairo', 'القاهرة')} <time>{time('Africa/Cairo')}</time></span>
     </p>
   );
 }
 
 
 
+/* The page on screen, without its language (see lang.tsx): / or /work/<slug>. Links keep the reader's language. */
 function useRoute(initialPath?: string) {
-  const clean = () => (typeof window === 'undefined' ? '/' : window.location.pathname).replace(/\/$/, '') || '/';
+  const where = () => (typeof window === 'undefined' ? '/' : window.location.pathname);
   // the server renders the route it is given; the browser reads the address bar (the same value, so hydration matches)
-  const [path, setPath] = useState(() => (initialPath !== undefined ? initialPath.replace(/\/$/, '') || '/' : clean()));
+  const [path, setPath] = useState(() => basePath(initialPath !== undefined ? initialPath : where()));
   const homeScroll = useRef(0);
   const current = useRef(path);
   useEffect(() => {
     const sync = () => {
-      const next = clean();
+      // Back or Forward across a language switch: that page loads whole, with its own styles and language
+      if (langOf(where()) !== (document.documentElement.lang === 'ar' ? 'ar' : 'en')) { window.location.reload(); return; }
+      const next = basePath(where());
       // a #hash link (about / work / contact) also fires popstate: the path is the same, so leave the scroll to the browser
       const changed = next !== current.current;
       current.current = next;
@@ -383,12 +390,13 @@ function useRoute(initialPath?: string) {
     return () => window.removeEventListener('popstate', sync);
   }, []);
   const navigate = (to: string) => {
-    if (to === window.location.pathname) return;
-    if (window.location.pathname === '/') homeScroll.current = window.scrollY;
-    window.history.pushState({}, '', to);
-    current.current = to.replace(/\/$/, '') || '/';
-    flushSync(() => setPath(current.current));
-    window.scrollTo({ top: to === '/' ? homeScroll.current : 0, behavior: 'instant' });
+    const target = basePath(to);
+    if (target === current.current) return;
+    if (current.current === '/') homeScroll.current = window.scrollY;
+    window.history.pushState({}, '', pageHref(target, document.documentElement.lang === 'ar' ? 'ar' : 'en'));
+    current.current = target;
+    flushSync(() => setPath(target));
+    window.scrollTo({ top: target === '/' ? homeScroll.current : 0, behavior: 'instant' });
     // keyboard and screen-reader users land on the new page, not on <body>
     window.requestAnimationFrame(() => document.getElementById('main')?.focus({ preventScroll: true }));
   };
@@ -396,17 +404,26 @@ function useRoute(initialPath?: string) {
 }
 
 /* One list for the header, the floating bar and the drawer, in the order the sections appear on the page. */
-const homeSections = [
+const homeSectionsEn = [
   { id: 'work', label: 'Work' },
   { id: 'about', label: 'About' },
   { id: 'process', label: 'How I work' },
   { id: 'testimonials', label: 'Testimonials' },
   { id: 'contact', label: 'Contact' },
 ];
+const homeSectionsAr = [
+  { id: 'work', label: 'أعمالي' },
+  { id: 'about', label: 'عنّي' },
+  { id: 'process', label: 'منهجية العمل' },
+  { id: 'testimonials', label: 'قالوا عنّي' },
+  { id: 'contact', label: 'التواصل' },
+];
+const useSections = () => (useLang() === 'ar' ? homeSectionsAr : homeSectionsEn);
 
 function FloatingNav({ openMenu }: { openMenu: () => void }) {
   const [section, setSection] = useState('');
   const dock = useRef<HTMLElement>(null);
+  const homeSections = useSections(), t = useT(), flip = useSwitch(), ar = useLang() === 'ar';
   /* the same hide-on-scroll-down as the case pages, so the bar never sits over the text */
   useNavAutoHide(dock, true);
   useStepAsideAtFooter(dock);
@@ -428,10 +445,11 @@ function FloatingNav({ openMenu }: { openMenu: () => void }) {
       window.removeEventListener('resize', update);
     };
   }, []);
-  return <nav ref={dock} aria-label="Quick navigation" className="dock" inert={!section}>
-    <a href="#top" aria-label="Back to top"><HMark/></a>
+  return <nav ref={dock} aria-label={t('Quick navigation', 'تنقّل سريع')} className="dock" inert={!section}>
+    <button type="button" className="dock-lang" onClick={flip} lang={ar ? 'en' : 'ar'} >{ar ? 'English' : 'العربية'}</button>
+    <a href="#top" aria-label={t('Back to top', 'إلى الأعلى')}><HMark/></a>
     {homeSections.map(({ id, label }) => <a key={id} href={'#'+id} aria-current={section === id ? 'location' : undefined}>{label}</a>)}
-    <button onClick={openMenu} aria-label="Open navigation"><Menu size={20}/></button>
+    <button onClick={openMenu} aria-label={t('Open navigation', 'فتح القائمة')}><Menu size={20}/></button>
   </nav>;
 }
 
@@ -439,13 +457,14 @@ function FloatingNav({ openMenu }: { openMenu: () => void }) {
 /* Client logos as a slow, single-colour band under the hero. The second copy only makes the loop seamless and is hidden from assistive tech.
    It pauses on hover and on keyboard focus, and stands still for reduced motion. */
 function LogoMarquee() {
+  const t = useT();
   const row = (copy: boolean) => <ul className="logo-marquee-row" aria-hidden={copy || undefined}>{clients.map(client =>
     <li key={client.name} style={{'--logo-h': Math.min(48, Math.round(Math.sqrt(3200 * client.h / client.w)))} as React.CSSProperties}>
       <img loading="lazy" src={client.src} alt={copy ? '' : client.name} width={client.w} height={client.h}/>
     </li>)}</ul>;
   return <section className="logo-marquee" aria-labelledby="logo-marquee-title">
     <div className="logo-marquee-head">
-      <h2 id="logo-marquee-title">Clients I’ve designed for</h2>
+      <h2 id="logo-marquee-title">{t('Clients I’ve designed for', 'جهات صمّمتُ لها')}</h2>
     </div>
     <div className="logo-marquee-viewport"><div className="logo-marquee-track">{row(false)}{row(true)}</div></div>
   </section>;
@@ -453,10 +472,11 @@ function LogoMarquee() {
 
 function Home({ navigate }: { navigate: (path: string) => void }) {
   const menu = useRef<HTMLDialogElement>(null);
+  const homeSections = useSections(), t = useT(), flip = useSwitch(), ar = useLang() === 'ar';
   const openCase = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const to = event.currentTarget.pathname;
+    const to = linkPath(event.currentTarget);
     const art = event.currentTarget.closest('[data-project]')?.querySelector<HTMLElement>('[data-art]');
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       navigate(to);
@@ -466,7 +486,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
     document.startViewTransition(() => navigate(to));
   };
   const links = <>
-    <a href="#top">Home</a>{homeSections.map(({ id, label }) => <a key={id} href={'#'+id}>{label}</a>)}
+    <a href="#top">{t('Home', 'الرئيسية')}</a>{homeSections.map(({ id, label }) => <a key={id} href={'#'+id}>{label}</a>)}
   </>;
   return (
     <main id="main" tabIndex={-1} className="studio">
@@ -474,9 +494,9 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
       <ScrollThread/>
       <FloatingNav openMenu={() => menu.current?.showModal()}/>
       <GazeHero openMenu={() => menu.current?.showModal()} linkedin={LINKEDIN} behance={BEHANCE}/>
-      <dialog className="drawer gz-drawer" ref={menu} aria-label="Navigation" onClick={() => menu.current?.close()}>
-        <button aria-label="Close menu"><X /></button>
-        <nav>{links}<a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a></nav>
+      <dialog className="drawer gz-drawer" ref={menu} aria-label={t('Navigation', 'القائمة')} onClick={() => menu.current?.close()}>
+        <button aria-label={t('Close menu', 'إغلاق القائمة')}><X /></button>
+        <nav>{links}<a href={CV} target="_blank" rel="noreferrer">{t('Resume', 'السيرة الذاتية')} <span aria-hidden="true">{ar ? '↖' : '↗'}</span></a><button type="button" className="drawer-lang" onClick={flip} lang={ar ? 'en' : 'ar'}>{ar ? 'English' : 'العربية'}</button></nav>
       </dialog>
       <LogoMarquee/>
       <WorkPile openCase={openCase} behance={BEHANCE}/>
@@ -488,6 +508,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
 }
 
 function HomeFooter({ home }: { home: boolean }) {
+  const t = useT(), ar = useLang() === 'ar';
   return (
     <footer id="contact" className="studio-contact">
       {home ? <ContactOpening email={EMAIL} linkedin={LINKEDIN} behance={BEHANCE}/> : <>
@@ -502,11 +523,11 @@ function HomeFooter({ home }: { home: boolean }) {
           <a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <ArrowUpRight/></a>
         </nav>
       </>}
-      <div className="closing-name" aria-hidden="true">Higazy.</div>
+      <div className="closing-name" aria-hidden="true" dir="ltr" lang="en">Higazy.</div>
       <div className="signature">
-        <a className="wordmark" href="#top" aria-label="Higazy home"><HMark/>IGAZY<span>.</span></a>
+        <a className="wordmark" href="#top" dir="ltr" aria-label={t('Higazy home', 'حجازي، الصفحة الرئيسية')}><HMark/>IGAZY<span>.</span></a>
         <Clocks/>
-        <a href="#top">Back to top <ArrowUp/></a>
+        <a href="#top">{t('Back to top', 'إلى الأعلى')} <ArrowUp/></a>
       </div>
     </footer>
   );
@@ -537,22 +558,111 @@ function CaseMenu() {
     return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
   }, []);
   const index = links.findIndex(item => item.id === chapter);
+  const t = useT();
+  const intro = t('Introduction', 'المقدمة');
   return <span className="chapter-picker" ref={picker}>
-    <span className="chapter-name" aria-hidden="true">{index >= 0 ? links[index].label : 'Introduction'}</span>
+    <span className="chapter-name" aria-hidden="true">{index >= 0 ? links[index].label : intro}</span>
     <span className="chapter-count" aria-hidden="true">{index >= 0 ? `${index + 1}/${links.length}` : ''}</span>
     <ChevronDown size={16} aria-hidden="true"/>
     <i className="chapter-read" aria-hidden="true"/>
-    <select aria-label="Jump to chapter" value={chapter} onChange={event => {
+    <select aria-label={t('Jump to chapter', 'الانتقال إلى قسم')} value={chapter} onChange={event => {
     const id = event.target.value;
     document.getElementById(id || 'main')?.scrollIntoView({behavior:'instant'});
   }}>
-    <option value="">Introduction</option>
+    <option value="">{intro}</option>
     {links.map(({id,label}) => <option key={id} value={id}>{label}</option>)}
   </select></span>;
 }
 
+/* The place on the page is kept across the switch. It is measured as how far through the current section the top of the screen is. */
+const PLACES = ['top', 'work', 'about', 'process', 'testimonials', 'contact'];
+function placeNow() {
+  let at = { id: 'top', f: 0 };
+  // a case study keeps its place by its chapters
+  const ids = document.querySelector('.case-page') ? ['top', ...Array.from(document.querySelectorAll<HTMLAnchorElement>('.cs-toc a')).map(a => a.hash.slice(1)), 'process', 'contact'] : PLACES;
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const top = el.getBoundingClientRect().top + scrollY;
+    if (scrollY >= top - 2) at = { id, f: (scrollY - top) / Math.max(1, el.offsetHeight) };
+  }
+  return at;
+}
+function placeBack({ id, f }: { id: string; f: number }) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + scrollY;
+  scrollTo({ top: top + f * el.offsetHeight, behavior: 'instant' });
+}
+
+/* Each language has its own stylesheet; the build names both in every page (scripts/prerender.mjs). The dev server has one, so nothing is swapped there. */
+const sheetOf = (lang: Lang) => document.querySelector<HTMLMetaElement>(`meta[name="styles-${lang}"]`)?.content;
+const mainSheets = () => Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')).filter(link => /\/assets\/[^/]+\.css$/.test(new URL(link.href).pathname));
+function stylesFor(lang: Lang) {
+  const href = sheetOf(lang);
+  if (!href || mainSheets().some(link => link.getAttribute('href') === href)) return Promise.resolve();
+  return new Promise<void>(done => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    link.onload = link.onerror = () => done();
+    document.head.appendChild(link);
+  });
+}
+function dropStylesOtherThan(lang: Lang) {
+  const href = sheetOf(lang);
+  if (href) mainSheets().filter(link => link.getAttribute('href') !== href).forEach(link => link.remove());
+}
+/** The Arabic faces, before the page turns over, so the words don't jump as they arrive. Never waits long. */
+const arabicFaces = () => Promise.race([
+  Promise.all(['400', '500', '700'].map(weight => document.fonts.load(`${weight} 20px "Thmanyah Sans"`, 'عربي'))).catch(() => {}),
+  new Promise(done => setTimeout(done, 1500)),
+]);
+
 function App({ initialPath }: { initialPath?: string } = {}) {
   const [path, navigate] = useRoute(initialPath);
+  const [lang, setLang] = useState<Lang>(() => langOf(initialPath !== undefined ? initialPath : typeof window === 'undefined' ? '/' : window.location.pathname));
+  const switching = useRef(false);
+  /* The switch: the same page in the other language, at the same place. English and Arabic pages have their own styles
+     (the Arabic ones mirror the layout and bring the Arabic faces), so those load first, then the page turns over in place. */
+  const flip = async () => {
+    if (switching.current) return;
+    switching.current = true;
+    const next: Lang = lang === 'ar' ? 'en' : 'ar';
+    try {
+      await Promise.all([stylesFor(next), next === 'ar' ? preloadArabicCase(path) : null]);
+      if (next === 'ar') await arabicFaces();
+    } catch { /* the page still turns over; the styles arrive when they can */ }
+    const at = placeNow();
+    document.documentElement.lang = next;
+    document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
+    history.replaceState(history.state, '', pageHref(path, next) + location.hash);
+    flushSync(() => setLang(next));
+    dropStylesOtherThan(next);
+    switching.current = false;
+    // a case study's pictures above the reader would load late and push the page: load them now, then settle the place again as they arrive
+    const pics = Array.from(document.querySelectorAll<HTMLImageElement>('.case-page img'));
+    pics.forEach(img => { img.loading = 'eager'; });
+    placeBack(at);
+    // once more after the sections have measured themselves
+    requestAnimationFrame(() => placeBack(at));
+    if (pics.length) {
+      let left = 8;
+      const settle = () => { placeBack(at); if (--left > 0 && pics.some(img => !img.complete)) setTimeout(settle, 120); };
+      setTimeout(settle, 120);
+      Promise.all(pics.map(img => img.decode().catch(() => {}))).then(() => placeBack(at));
+    }
+  };
+  useLayoutEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }, [lang]);
+  /* on an Arabic page, the other Arabic case studies load once the page has settled, so moving between them is instant */
+  useEffect(() => {
+    if (lang !== 'ar') return;
+    const id = setTimeout(() => { void preloadArabicCases(); }, 2500);
+    return () => clearTimeout(id);
+  }, [lang]);
   const isWijha = path === WIJHA_PATH;
   const isFanId = path === FANID_PATH;
   const isFilm = path === FILM_PATH;
@@ -566,8 +676,8 @@ function App({ initialPath }: { initialPath?: string } = {}) {
     });
   };
   useEffect(() => {
-    applyRouteHead(path);
-  }, [path]);
+    applyRouteHead(pageHref(path, lang));
+  }, [path, lang]);
   useReveal([path]);
   // false on the server and on the first render; true only for a fine pointer without reduced motion
   const pointerEffects = useMotionAllowed() === true;
@@ -579,32 +689,32 @@ function App({ initialPath }: { initialPath?: string } = {}) {
   useEffect(() => { markVisit(); }, [path]);
 
   return (
-    <>
-      <a className="skip-link" href="#main">Skip to content</a>
+    <LangContext.Provider value={lang}><SwitchContext.Provider value={flip}>
+      <a className="skip-link" href="#main">{lang === 'ar' ? 'انتقال إلى المحتوى' : 'Skip to content'}</a>
       {isCase && <>
         {pointerEffects && <Cursor />}
         <ScrollProgress />
         <header className="nav-wrap" ref={navRef}>
-          <nav className="nav-pill" aria-label="Main navigation">
-            <a href="/#work" onClick={event => { event.preventDefault(); goWork(); }} data-magnetic><ArrowLeft size={16}/> Work</a>
-            <CaseMenu key={path}/>
-            <a href="#contact" data-magnetic>Contact</a>
+          <nav className="nav-pill" aria-label={lang === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'}>
+            <a href="#work" onClick={event => { event.preventDefault(); goWork(); }} data-magnetic>{lang === 'ar' ? <><ArrowRight size={16}/> الأعمال</> : <><ArrowLeft size={16}/> Work</>}</a>
+            <CaseMenu key={path + lang}/>
+            <button type="button" className="nav-lang" lang={lang === 'ar' ? 'en' : 'ar'} onClick={flip} data-magnetic>{lang === 'ar' ? 'English' : 'العربية'}</button>
+            <a href="#contact" data-magnetic>{lang === 'ar' ? 'التواصل' : 'Contact'}</a>
           </nav>
         </header>
       </>}
       {isCase ? (
-        <main id="main" tabIndex={-1} className="case-page" key={path}>
+        <main id="main" tabIndex={-1} className="case-page" key={path + lang}>
           <div id="top"/>
-          {isFanId ? <FanIdCase onBack={goWork} /> : isFilm ? <FilmSaudiCase onBack={goWork} /> : isStc ? <StcInspectorCase onBack={goWork} /> : isBookFair ? <BookFairCase onBack={goWork} /> : <CaseStudy onBack={goWork} />}
+          {lang === 'ar' ? <ArabicCase path={path} onBack={goWork} /> : isFanId ? <FanIdCase onBack={goWork} /> : isFilm ? <FilmSaudiCase onBack={goWork} /> : isStc ? <StcInspectorCase onBack={goWork} /> : isBookFair ? <BookFairCase onBack={goWork} /> : <CaseStudy onBack={goWork} />}
           <RelatedCaseStudies currentPath={path} onNavigate={navigate} />
         </main>
       ) : (
-        <Home navigate={navigate} />
+        <Home key={lang} navigate={navigate} />
       )}
-      <HomeFooter key={`footer-${path}`} home={!isCase}/>
-      <Analytics />
-      <SpeedInsights />
-    </>
+      <HomeFooter key={`footer-${path}-${lang}`} home={!isCase}/>
+      <Analytics /><SpeedInsights />
+    </SwitchContext.Provider></LangContext.Provider>
   );
 }
 

@@ -1,6 +1,41 @@
 import { Expand } from 'lucide-react';
 import WijhaWindow, { type ScreenName } from './WijhaWindow';
 import { useLayoutEffect, useRef, useState } from 'react';
+import { useLang } from './lang';
+
+/* The Arabic walkthroughs. The screens stay as delivered; only the words around them change. */
+const toursAr: Partial<Record<string, string[][]>> = {
+  'stc-inspector': [
+    ['m-home', 'تحديد المهمة', 'يبدأ المفتّش بالزيارات المكلّف بها، على هاتفه.', 'الشاشة الرئيسية لتطبيق المفتّش: عدّادات التذاكر الجديدة والمكتملة والمعلّقة، ثم قائمة التذاكر الجديدة مع أولوية كل تذكرة.'],
+    ['m-inspection', 'فحص الموقع', 'يقابل كل بند في نموذج التفتيش متطلبًا من متطلبات قطاع الضيافة.', 'نموذج التفتيش لفندق Golden Sands: مؤشر تقدّم عند 13%، وتبويبات للفئات، وخانات اختيار وحقول، وزرّا الإبلاغ عن مخالفة والانتقال إلى التالي.'],
+    ['m-violation-sent', 'تأكيد الإرسال', 'تؤكد رسالة واضحة للمفتّش أن المخالفة وصلت إلى الفريق.', 'رسالة تأكيد: أُرسلت المخالفة VM-0014 إلى المسؤول، مع زر الإغلاق.'],
+    ['a-dashboard', 'متابعة النشاط', 'يتابع المسؤول عمليات التفتيش من لوحة المتابعة على الحاسوب.', 'لوحة متابعة المسؤول: أربع بطاقات للمؤشرات، ورسم بياني لاتجاه الالتزام، وخريطة للمناطق، وجدول بأحدث عمليات التفتيش.'],
+  ],
+  'film-saudi': [
+    ['hero', 'نقطة البداية', 'يبدأ التقييم من الصفحة الرئيسية المؤرشفة، حيث تتنافس الترويسة والواجهة الرئيسية على الانتباه.', 'الصفحة الرئيسية لـ Film Saudi: صف صغير فوق التنقّل الرئيسي، وعنوان صغير فوق صورة كبيرة.'],
+    ['incentive', 'استكشاف الحوافز', 'يحتاج صانع الأفلام إلى معرفة البرنامج المناسب لإنتاجه قبل التقديم.', 'صفحة برنامج الحوافز بعنوان أحمر وكتلة نص كبيرة وصورة.'],
+    ['locations', 'استكشاف موقع للتصوير', 'تتبّعتُ المسار من قائمة المواقع حتى صفحة موقع واحد.', 'قائمة المواقع: شريط تصفية جانبي، وبطاقتان للمواقع في كل صف.'],
+    ['daw', 'الانتقال إلى منصة أخرى', 'قد تقطع منصة خارجية الرحلة، فأوصيتُ بطريق دائم للعودة.', 'منصة ضوء، بشكل مختلف عن Film Saudi ودون رابط للعودة.'],
+  ],
+  'fan-id': [
+    ['phone-home', 'التخطيط ليوم المباراة', 'يجمع المفهوم خدمات البطولة قبل أن يصل المشجّع إلى الملعب.', 'الشاشة الرئيسية لتطبيق المشجّع: شريط التواريخ، وبطاقة مباراة بموعد الانطلاق وزر الحجز الآن، ثم أحدث الأخبار.'],
+    ['phone-booking', 'حجز مباراة', 'ينتقل المشجّع من الجدول إلى حجز التذكرة.', 'شاشة الحجز: حقل بحث، وعوامل تصفية للرياضات، وقائمة مباريات كأس آسيا بحسب التاريخ.'],
+    ['phone-seats', 'اختيار المقعد', 'تمنح خريطة الملعب المشجّع مرجعًا مكانيًا عند اختيار المقعد.', 'اختيار المقعد: خريطة للملعب بالمقاعد المتاحة، ثم ثلاثة خيارات للمنصّات بأسعارها.'],
+    ['phone-pass', 'إظهار التصريح', 'هوية Fan-ID الرقمية هي الخطوة الأخيرة عند البوابة.', 'تصريح Fan-ID الرقمي باسم المشجّع، ورمز QR، ورقم التصريح، وشارة Super fan.'],
+  ],
+  'wijha': [
+    ['operations-view', 'رؤية حجم العمل', 'تجمع شاشة العمليات الموارد المتاحة وأحدث التكليفات في مكان واحد.', 'نظرة عامة على عمليات Wijha: بطاقات ملخّصة، ورسوم للتكليفات، وأحدث القرارات، والموارد المتاحة.'],
+    ['layer-configuration', 'تحديد القواعد', 'تضبط الفرق كيف تؤثّر الأهلية والملاءمة والتكلفة والتوازن في الترشيح.', 'إعدادات القواعد في Wijha: قواعد الأهلية، وأوزان الترتيب، ونمط التوزيع، وطبقات القرار.'],
+    ['work-assignment', 'تكليف المهمة', 'يراجع المشرف المرشّح المقترح قبل أن يسلّم المهمة.', 'تكليف المهام في Wijha: المرشّحون مرتّبين، وملف المرشّح الأول، والمرشّحون المستبعدون.'],
+    ['assignment-decision', 'تتبّع القرار', 'يتيح سجل القرار الرجوع إلى أسباب أي تكليف لاحقًا.', 'قرار التكليف في Wijha: الترشيح، والبدائل، وملخّص القرار، وسجل القرار، وحقل سبب إلزامي.'],
+  ],
+  'book-fair': [
+    ['entry-point', 'دخول المعرض', 'يبدأ الزائر عند المدخل بمسح رمز QR.', 'زائر يرفع هاتفه أمام جهاز مكتوب عليه «امسح هنا» بشاشة لمس، بجوار رفوف الكتب.'],
+    ['phone-crowd-map', 'طريق أهدأ', 'مستويات الازدحام تساعد الزائر على اختيار محطته التالية.', 'خريطة المعرض على الهاتف: أجنحة الدول بأعلامها، ومسار محدّد إلى المحطة التالية.'],
+    ['phone-signing-request', 'حضور توقيع', 'يحجز القارئ موعدًا لتوقيع كتاب من هاتفه.', 'ملف مؤلف بالعربية فيه صورة، وتقييم 4.5، ونبذة قصيرة، وزر لطلب توقيع.'],
+    ['dashboard', 'متابعة المعرض', 'يرى المنظّمون الصورة الكاملة للمعرض من لوحة التحكم.', 'لوحة المنظّمين: أربعة أرقام ملخّصة فوق مخطط أرض المعرض، مع خريطة حرارية للمناطق المزدحمة.'],
+  ],
+};
 
 const tours = {
   'stc-inspector': [
@@ -36,7 +71,8 @@ const tours = {
 };
 
 export default function CaseJourney({ project }: { project: keyof typeof tours }) {
-  const steps = tours[project];
+  const ar = useLang() === 'ar';
+  const steps = (ar && toursAr[project]) || tours[project];
   const viewer = useRef<HTMLDialogElement>(null);
   const track = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
@@ -85,17 +121,17 @@ export default function CaseJourney({ project }: { project: keyof typeof tours }
     window.scrollTo({ top: scrollY + root.getBoundingClientRect().top + distance * (index + .5) / steps.length, behavior: 'smooth' });
   }
 
-  return <section ref={track} className="journey" data-project={project} id="walkthrough" aria-label="Product walkthrough">
+  return <section ref={track} className="journey" data-project={project} id="walkthrough" aria-label={ar ? 'جولة في المنتج' : 'Product walkthrough'}>
     <div className="journey-inner">
       <div className="journey-index">
-        <span>{project === 'film-saudi' ? 'Audit walkthrough' : 'Product walkthrough'}</span>
+        <span>{ar ? (project === 'film-saudi' ? 'جولة في التقييم' : 'جولة في المنتج') : project === 'film-saudi' ? 'Audit walkthrough' : 'Product walkthrough'}</span>
         <div>{steps.map(([, title], i) => <button key={title} onClick={() => jump(i)} aria-label={title} aria-pressed={active === i}>0{i+1}<span>{title}</span></button>)}</div>
       </div>
       <div className="journey-scenes">
         {steps.map(([file, title, text, alt], i) => <figure key={file} data-screen={file} data-active={active === i}>
           <figcaption><span className="eyebrow">0{i + 1} / 0{steps.length}</span><h3>{title}</h3><p>{text}</p></figcaption>
           <div>{project === 'wijha' ? <WijhaWindow file={file as ScreenName} alt={alt}/> :
-            <button className="screen-preview" aria-label={`Enlarge ${title}`} onClick={event => {
+            <button className="screen-preview" aria-label={ar ? `تكبير: ${title}` : `Enlarge ${title}`} onClick={event => {
               const dialog = viewer.current!;
               const target = dialog.querySelector('img')!;
               target.src = event.currentTarget.querySelector('img')!.src;
@@ -109,10 +145,10 @@ export default function CaseJourney({ project }: { project: keyof typeof tours }
         </figure>)}
       </div>
     </div>
-    <dialog className="screen-detail" ref={viewer} aria-label="Full screen design" onClick={e => {
+    <dialog className="screen-detail" ref={viewer}  aria-label={ar ? 'التصميم بالحجم الكامل' : 'Full screen design'} onClick={e => {
       if (e.target === e.currentTarget) viewer.current?.close();
     }}>
-      <button onClick={() => viewer.current?.close()}>Close ×</button>
+      <button onClick={() => viewer.current?.close()}>{ar ? 'إغلاق ×' : 'Close ×'}</button>
       <img alt=""/>
     </dialog>
   </section>;

@@ -1,0 +1,50 @@
+/* In good company (Company.tsx): one voice in focus, the others behind it. */
+.studio .hs.co { display:block; padding:max(116px,calc(120*var(--u))) 0 calc(120*var(--u)); overflow:hidden; background:none; border:0; scroll-margin-top:calc(-1*var(--mobile-nav-offset)); }
+.co h2 { text-align:center; }
+.co-quotes { position:relative; height:calc(480*var(--u)); margin-top:calc(14*var(--u)); }
+.co-quotes figure { position:absolute; left:50%; top:50%; z-index:1; width:calc(960*var(--u)); text-align:center; transform:translate(-50%,-50%) scale(.93); opacity:0; filter:blur(12px); transition:transform .8s cubic-bezier(.3,.7,.15,1),opacity .6s,filter .7s; }
+.co-quotes figure.is-on { z-index:2; transform:translate(-50%,-50%); opacity:1; filter:blur(0); }
+.co-quotes blockquote { font-size:max(17px,calc(var(--f)*var(--u))); line-height:1.36; letter-spacing:-.022em; color:#b3b7b4; }
+.co-quotes b { font-weight:500; color:#f6fafb; }
+.co-quotes figcaption, .co .co-more { display:none; }
+.co-names { --gap:calc(20*var(--u)); --corner:calc(14*var(--u)); display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--gap); padding:0 var(--side); }
+.co-names button { grid-row:1; display:flex; flex-direction:column; align-items:center; text-align:center; min-height:64px; padding:calc(22*var(--u)) calc(14*var(--u)) calc(24*var(--u)); border-radius:var(--corner); color:#8d9192; transition:color .3s,box-shadow .2s; }
+.co-names button:nth-child(1) { grid-column:1; }
+.co-names button:nth-child(2) { grid-column:2; }
+.co-names button:nth-child(3) { grid-column:3; }
+.co-names button:nth-child(4) { grid-column:4; }
+.co-names strong { font-weight:500; font-size:max(16px,calc(21*var(--u))); letter-spacing:-.01em; }
+.co-names span { font-size:max(14px,calc(15*var(--u))); margin-top:4px; }
+.co-names button:hover { color:#d3d6d1; }
+.co-names [aria-pressed=true] { color:#f6fafb; }
+.co-names [aria-pressed=true] span { color:#c3c7c1; }
+@media(hover:hover) and (pointer:fine) { .co-names button[aria-pressed=false]:hover { box-shadow:inset 0 0 0 1.5px #43484b; } }
+.co .co-names button:focus-visible { outline:2px solid #f6fafb; outline-offset:5px; }
+/* the pressed name sits in a lime frame that glides from one to the next */
+.co-names i { grid-area:1/1/2/2; pointer-events:none; border:1.5px solid var(--accent); border-radius:var(--corner); transform:translateX(calc(var(--at,0)*(100% + var(--gap)))); transition:transform .5s cubic-bezier(.3,.7,.15,1); }
+.co > .hs-go { display:flex; width:max-content; margin:calc(24*var(--u)) auto 0; }
+@media(max-width:760px),(max-width:1024px) and (orientation:portrait) {
+  .studio .hs.co { padding:56px 6vw 40px; }
+  .studio .co h2.hs-title { font-size:max(44px,calc(56*var(--u))); text-align:left; }
+  .co-quotes { height:auto; margin-top:30px; }
+  .co-quotes figure, .co-quotes figure.is-on { position:static; width:auto; transform:none; opacity:1; text-align:left; margin:0 -18px; padding:26px 18px 38px; filter:blur(var(--haze,0)); border-radius:14px; outline:1.5px solid #d6ff3c00; outline-offset:-6px; transition:outline-color .3s; }
+  .co-quotes figure.is-open { outline-color:var(--accent); }
+  .co-quotes blockquote { font-size:18px; line-height:1.5; letter-spacing:-.012em; }
+  .co-quotes b { display:block; font-size:max(25px,calc(28*var(--u))); line-height:1.2; letter-spacing:-.03em; }
+  .js .co-quotes figure:not(.is-open) .co-rest { display:none; }
+  .co-quotes .is-open b { display:inline; font-size:inherit; line-height:inherit; letter-spacing:inherit; }
+  .js .co .co-more { display:inline-flex; align-items:center; min-height:44px; margin-top:8px; font-size:16px; color:var(--accent); }
+  .co-quotes figcaption { display:block; margin-top:30px; }
+  .co-quotes figcaption strong { display:block; font-weight:500; font-size:18px; }
+  .co-quotes figcaption span { display:block; margin-top:3px; font-size:15px; color:#b4b7b2; }
+  .co-names { display:none; }
+  .co > .hs-go { margin:10px 0 0; }
+}
+/* without scripts every voice is in focus, with its name */
+@media(min-width:761px) and (orientation:landscape),(min-width:1025px) {
+  :root:not(.js) .co-quotes { height:auto; }
+  :root:not(.js) .co-quotes figure { position:static; margin:0 auto 60px; transform:none; opacity:1; filter:none; }
+  :root:not(.js) .co-quotes figcaption { display:block; margin-top:16px; color:#b4b7b2; }
+  :root:not(.js) .co-quotes figcaption :is(strong,span) { display:block; }
+  :root:not(.js) .co-names { display:none; }
+}

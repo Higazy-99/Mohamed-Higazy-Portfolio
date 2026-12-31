@@ -4,8 +4,8 @@ import ScrollThread from './ScrollThread';
 import { WIJHA_PATH, FANID_PATH, FILM_PATH, STC_PATH, BOOKFAIR_PATH } from './selection';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-import { ChevronDown, ArrowLeft, ArrowRight, ArrowUpRight, Menu, ArrowUp, X } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type RefObject } from 'react';
+import { ChevronDown, ArrowLeft, ArrowUpRight, Menu, ArrowUp, X } from 'lucide-react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { useMotionAllowed } from './components/mellow/dither-spotlight';
 import CaseStudy from './CaseStudy';
@@ -28,6 +28,7 @@ import GazeHero from './GazeHero';
 import WorkPile from './home/WorkPile';
 import AboutPhone from './home/AboutPhone';
 import HowIWork from './home/HowIWork';
+import Company from './home/Company';
 
 const EMAIL = 'eng.mohamedhigazy@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/mohamedhigazy91/';
@@ -49,34 +50,6 @@ const clients = [
   { name: 'Film Commission', src: '/logos/film-commission.webp', w: 328, h: 66 },
   { name: 'Jameel Finance', src: '/logos/jameel-finance.webp', w: 156, h: 128 },
   { name: 'Hawi', src: '/logos/hawi.webp', w: 339, h: 88 },
-];
-
-
-const testimonials = [
-  {
-    quote: "Throughout our collaboration, we worked together across the end-to-end UX process—from analyzing complex problems and identifying usability issues to exploring solutions and translating insights into thoughtful user experiences. Mohamed consistently demonstrated strong UX knowledge, analytical thinking, and the ability to approach challenges from both user and business perspectives.",
-    name: "Rawan Adel",
-    role: "Senior Product Designer, TETCO",
-    relation: "Worked together for nearly three years on POCs, UX audits and design systems",
-  },
-  {
-    quote: "Working with Mohamed from 2023 to 2026 on high-end UX/UI projects for the Saudi Government was an absolute privilege. As a UX & CX expert, he has a rare talent for translating complex user needs into seamless experiences, helping us deliver over 25 Proof of Concepts and drive major product enhancements. But beyond his impressive professional skills, Mohamed’s greatest asset is his character. He leads with empathy, listens actively, and brings a collaborative, positive energy to every room. He doesn't just design for users; he cares for his team just as deeply. Any organization would be lucky to have his talent and his heart.",
-    name: "Salaheddine Ogontayo",
-    role: "Senior Product Design Engineer",
-    relation: "Worked together on the same team",
-  },
-  {
-    quote: "As an associate UX instructor, Mohamed's passion for teaching and mentoring shines through in every class he leads. He has a unique talent for breaking down complex concepts into understandable parts, making the learning process engaging and enjoyable for our students.",
-    name: "Muhammed M. Elsayed",
-    role: "Senior UX Designer",
-    relation: "Managed Mohamed as an associate UX instructor",
-  },
-  {
-    quote: "His strong CX background and ability to see the user journey end-to-end always brought valuable perspective to our work. I also admire his genuine curiosity around AI and the way he continuously explores how it can improve both our design process and the overall user experience.",
-    name: "Raneem Alnamlah",
-    role: "Product Designer",
-    relation: "Worked together at TAM",
-  },
 ];
 
 /* ---------- Custom magnetic cursor (fine pointers only) ---------- */
@@ -335,92 +308,6 @@ function ScrollProgress() {
 }
 
 /* ---------- Small components ---------- */
-function TestiQuote({ text, who, limit = 400 }: { text: string; who: string; limit?: number }) {
-  const [open, setOpen] = useState(false);
-  const quoteId = useId();
-  const long = text.length > limit;
-  return (
-    <>
-      <blockquote id={quoteId} className={long && !open ? 'is-clamped' : undefined}><p>{text}</p></blockquote>
-      {long && (
-        <button type="button" className="testi-more" aria-expanded={open} aria-controls={quoteId} onClick={() => setOpen((value) => !value)}>
-          {open ? 'Show less' : 'Read more'}<span className="sr-only"> of {who}’s recommendation</span>
-        </button>
-      )}
-    </>
-  );
-}
-
-/* Phones (and portrait tablets) stack the four recommendations instead of sliding them, matching the layout query in studio.css. */
-const STACKED_TESTIMONIALS = '(max-width: 760px), (max-width: 1024px) and (orientation: portrait)';
-function useStackedTestimonials() {
-  const [stacked, setStacked] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia(STACKED_TESTIMONIALS);
-    const sync = () => setStacked(query.matches);
-    sync();
-    query.addEventListener('change', sync);
-    return () => query.removeEventListener('change', sync);
-  }, []);
-  return stacked;
-}
-
-function Testimonials() {
-  const [active, setActive] = useState(0);
-  const stacked = useStackedTestimonials();
-  const track = useRef<HTMLDivElement>(null);
-  const drag = useRef<number | null>(null);
-  const move = (direction: number) => {
-    const rail = track.current!;
-    const target = rail.children[(active + direction + testimonials.length) % testimonials.length] as HTMLElement;
-    rail.scrollTo({left: target.offsetLeft});
-  };
-  return (
-    <>
-      <div data-reveal>
-        <h2 id="testimonials-title"><Lettering text="In good company"/></h2>
-        <div className="pager">
-          <button aria-label="Previous testimonial" onClick={() => move(-1)}><ArrowLeft/></button>
-          <button aria-label="Next testimonial" onClick={() => move(1)}><ArrowRight/></button>
-        </div>
-        <p className="recommendations-context">A few words from the people I’ve designed, built and taught alongside.</p>
-        <div className="recommendations-progress" role="status" aria-live="polite" aria-atomic="true">
-          <span className="sr-only">Recommendation {active+1} of {testimonials.length}</span>
-          <span aria-hidden="true">0{active+1}</span><i aria-hidden="true"><b style={{width: (active+1)*100/testimonials.length+'%'}}/></i><span aria-hidden="true">0{testimonials.length}</span>
-        </div>
-        <a href={LINKEDIN}>View on LinkedIn <ArrowUpRight size={16}/></a>
-      </div>
-      <div className="quotes" data-stacked={stacked || undefined} onKeyDown={e => {
-          if (!stacked && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
-            e.preventDefault();
-            move(e.key === 'ArrowLeft' ? -1 : 1);
-          }
-        }} ref={track} tabIndex={stacked ? undefined : 0} aria-label="Professional recommendations" role="group" aria-roledescription={stacked ? undefined : 'carousel'}
-        onScroll={e => {
-          const rail = e.currentTarget;
-          if (stacked) return;
-          setActive(Math.round(rail.scrollLeft / (rail.children[1] as HTMLElement).offsetLeft));
-        }}
-        onPointerDown={e => {
-          if (stacked || e.pointerType !== 'mouse' || e.button || (e.target as HTMLElement).closest('button')) return;
-          drag.current = e.clientX;
-          e.currentTarget.setPointerCapture(e.pointerId);
-        }}
-        onPointerUp={e => {
-          if (drag.current !== null && Math.abs(drag.current - e.clientX) > 40) move(Math.sign(drag.current - e.clientX));
-          drag.current = null;
-        }}
-        onPointerCancel={() => drag.current = null}>
-        {testimonials.map((item,i) => <figure key={item.name} data-current={stacked || active===i} inert={!stacked && active!==i} aria-roledescription={stacked ? undefined : 'slide'} aria-label={stacked ? undefined : `${i+1} of ${testimonials.length}`}>
-          <div className="voice-head"><span aria-hidden="true">“</span><small>0{i+1} / 0{testimonials.length}</small></div>
-          <TestiQuote text={item.quote} who={item.name} limit={stacked ? 220 : 400}/>
-          <figcaption><strong>{item.name}</strong>{item.role}<p className="recommendation-relation">{item.relation}</p></figcaption>
-        </figure>)}
-      </div>
-    </>
-  );
-}
-
 function Clocks() {
   // empty until the page is in the browser, so the server HTML and the first browser render are identical
   const [now, setNow] = useState<Date | null>(null);
@@ -559,9 +446,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
       <WorkPile openCase={openCase} behance={BEHANCE}/>
       <AboutPhone/>
       <HowIWork openCase={openCase}/>
-      <section id="testimonials" aria-labelledby="testimonials-title">
-        <Testimonials/>
-      </section>
+      <Company linkedin={LINKEDIN}/>
     </main>
   );
 }

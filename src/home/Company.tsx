@@ -26,7 +26,7 @@ const voices: { name: string; role: string; relation: string; size: number; befo
     after: ", making the learning process engaging and enjoyable for our students.",
   },
   {
-    name: 'Raneem Alnamlah', role: 'Product Designer', relation: 'Worked together at TAM', size: 38,
+    name: 'Raneem Alnamlah', role: 'Product Designer', relation: 'Worked together at the same company', size: 38,
     key: "His strong CX background and ability to see the user journey end-to-end always brought valuable perspective to our work.",
     after: " I also admire his genuine curiosity around AI and the way he continuously explores how it can improve both our design process and the overall user experience.",
   },

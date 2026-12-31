@@ -7,7 +7,7 @@
 .ab .ab-title { white-space:nowrap; font-size:calc(294*var(--u)); line-height:.82; color:#0b0c0d; top:calc(120*var(--u) + var(--oy)); left:calc(var(--side) - 8*var(--u)); }
 .ab-lead { font-size:max(21px,calc(36*var(--u))); line-height:1.22; letter-spacing:-.03em; font-weight:500; text-wrap:pretty; }
 .ab-intro { top:calc(610*var(--u) + var(--oy)); width:calc(590*var(--u)); }
-.ab-tabby { top:calc(300*var(--u) + var(--oy)); width:calc(640*var(--u)); font-size:max(24px,calc(52*var(--u))); line-height:1.14; }
+.ab-shift { top:calc(300*var(--u) + var(--oy)); width:calc(640*var(--u)); font-size:max(24px,calc(52*var(--u))); line-height:1.14; }
 .ab .ab-ask { top:calc(200*var(--u) + var(--oy)); font-size:calc(140*var(--u)); line-height:.82; }
 .ab-ask span { display:block; white-space:nowrap; }
 .ab-method { top:calc(130*var(--u) + var(--oy)); width:calc(590*var(--u)); font-size:max(21px,calc(40*var(--u))); text-wrap:balance; }
@@ -27,7 +27,7 @@
   .ab-title span { display:block; }
   .ab-lead { font-size:max(18px,calc(22*var(--u))); }
   .ab-intro { top:calc(560*var(--u) + var(--oy)); width:auto; right:var(--side); }
-  .ab-tabby { top:calc(96*var(--u) + var(--oy)); width:auto; right:var(--side); font-size:max(23px,calc(28*var(--u))); }
+  .ab-shift { top:calc(96*var(--u) + var(--oy)); width:auto; right:var(--side); font-size:max(23px,calc(28*var(--u))); }
   .ab .ab-ask { top:calc(86*var(--u) + var(--oy)); font-size:calc(59*var(--u)); }
   .ab .ab-ask.is-second { top:calc(500*var(--u) + var(--oy)); }
   .ab-method { top:calc(92*var(--u) + var(--oy)); width:auto; right:var(--side); font-size:max(21px,calc(26*var(--u))); }

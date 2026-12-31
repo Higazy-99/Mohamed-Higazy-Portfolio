@@ -12,7 +12,7 @@ const address = (i: number) => `/frames/handset/${String(i).padStart(2, '0')}.we
 const isReady = (image?: HTMLImageElement) => !!image && image.complete && image.naturalWidth > 0;
 
 /** When each block of words is on the screen, as [from, to] of the scroll. */
-const words: Record<string, Point> = { title: [-1, .15], intro: [-1, .14], tabby: [.2, .36], ask1: [.42, .57], ask2: [.65, .785], method: [.86, 2], numbers: [.9, 2] };
+const words: Record<string, Point> = { title: [-1, .15], intro: [-1, .14], shift: [.2, .36], ask1: [.42, .57], ask2: [.65, .785], method: [.86, 2], numbers: [.9, 2] };
 
 /** Which two scenes the scroll is between, and how far. */
 function between(p: number): [number, number, number] {

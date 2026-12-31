@@ -4,8 +4,8 @@ import './home-section.css';
 import './about-phone.css';
 
 const intro = 'I’m Mohamed, a UX Designer based in Giza. I’ve spent over three years designing complex digital products for government and enterprise teams, from early research to products that went live.';
-const tabby = 'At Tabby, I helped customers resolve payment issues across three countries. That experience shaped the questions I asked at TAM.';
-const method = 'I use research, service blueprints and interactive prototypes to work through those questions with product and engineering teams.';
+const shift = 'In customer experience, I solved problems after they happened. In UX, I design so they don’t.';
+const method = 'I do that through research, service blueprints and interactive prototypes, working with product and engineering teams.';
 const numbers = [['Proofs of concept designed', '25+'], ['Products launched', '5'], ['Live products audited', '10+']];
 const Numbers = () => <>{numbers.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</>;
 
@@ -26,7 +26,7 @@ export default function AboutPhone() {
       <div className="sr-only">
         <h2 id="about-title">About me</h2>
         <p>{intro}</p>
-        <p>{tabby} Where does the next step become unclear? Who takes over when something goes wrong?</p>
+        <p>{shift} Where does the next step become unclear? Who takes over when something goes wrong?</p>
         <p>{method}</p>
         <dl aria-label="Work in numbers"><Numbers/></dl>
       </div>
@@ -34,7 +34,7 @@ export default function AboutPhone() {
         <p className="ab-title hs-title" data-words="title" aria-hidden="true"><span>About</span> <span>me</span></p>
         <canvas ref={canvas} aria-hidden="true"/>
         <p className="ab-lead ab-intro" data-words="intro" aria-hidden="true">{intro}</p>
-        <p className="ab-lead ab-tabby" data-words="tabby" aria-hidden="true">{tabby}</p>
+        <p className="ab-lead ab-shift" data-words="shift" aria-hidden="true">{shift}</p>
         <p className="ab-ask hs-title" data-words="ask1" aria-hidden="true"><span>Where does</span><span>the next</span><span>step become</span><span>unclear?</span></p>
         <p className="ab-ask is-second hs-title" data-words="ask2" aria-hidden="true"><span>Who takes</span><span>over when</span><span>something</span><span>goes wrong?</span></p>
         <p className="ab-lead ab-method" data-words="method" aria-hidden="true">{method}</p>

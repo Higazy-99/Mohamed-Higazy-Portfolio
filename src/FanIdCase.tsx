@@ -2,6 +2,7 @@ import CaseCover from './CaseCover';
 import { SeeAll } from './SeeAll';
 import { CaseSummary, useFoldList } from './MobileCase';
 import CaseJourney from './CaseJourney';
+import FanIdRoute from './FanIdRoute';
 import { ArrowLeft, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Zoomable } from './CaseStudy';
@@ -34,7 +35,7 @@ const stats = [
   { value: '14', label: 'Benchmarking criteria' },
   { value: '8', label: 'Journey stages' },
   { value: '5', label: 'UX principles' },
-  { value: '7', label: 'Proof-of-concept screens' },
+  { value: '12', label: 'Proof-of-concept screens' },
 ];
 
 const persona = {
@@ -226,7 +227,7 @@ const answers = [
   { asks: 'Help fans plan their trip before they arrive', source: 'Pain point · Visa and flight delays', answer: 'Flights and hotels are booked inside the same app, with shortcuts from the home screen.', screens: '1, 5' },
   { asks: 'A clear, verifiable identity', source: 'Criterion 03 · Verification', answer: 'The digital ID shows the photo, visa and passport numbers, a QR code and a barcode, with a check mark on the photo. The pass opens full screen with a large QR code for the gate.', screens: '6, 7' },
   { asks: 'Simple forms with few inputs', source: 'Criterion 02 · Onboarding', answer: 'The flight form has labeled fields and one primary action, Find flights.', screens: '5' },
-  { asks: 'Mobile-first design', source: 'Criterion 04 · Mobile-first', answer: 'All seven screens are designed for the phone.', screens: '1 to 7' },
+  { asks: 'Mobile-first design', source: 'Criterion 04 · Mobile-first', answer: 'Every screen is designed for the phone.', screens: '1 to 7' },
 ];
 
 const pocScreens: { id: string; title: string; src: string; w: number; h: number; alt: string; note: string; links: string[] }[] = [
@@ -273,7 +274,7 @@ function JourneyGrid() {
       </button>
     </div>
     <div className="fid-journey-frame" data-end={atEnd ? 'true' : undefined}>
-    <div className="fid-journey-scroll" tabIndex={0} role="region" aria-labelledby="fid-journey" aria-describedby="fid-journey-hint" onScroll={(e) => { const el = e.currentTarget; setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 8); }}>
+    <div className="fid-journey-scroll" tabIndex={0} role="region" aria-label="The full fan journey table" aria-describedby="fid-journey-hint" onScroll={(e) => { const el = e.currentTarget; setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 8); }}>
       <div className="fid-journey" id="fid-journey-grid">
         <div className="fid-label fid-corner">Stage</div>
         {stages.map((stage, index) => (
@@ -490,6 +491,7 @@ const fold = [
   { id: 'fp-criteria', label: 'Fourteen benchmarking criteria', meta: 'What each covers, best practice, why it matters · filter by group' },
   { id: 'fp-guide', label: 'AFC and DGA guidelines', meta: '6 guidelines that shaped the work' },
   { id: 'fp-persona', label: 'Persona: the traveling fan', meta: 'Goals, needs and frustrations, each linked to a stage or criterion' },
+  { id: 'fp-journey', label: 'The full fan journey table', meta: 'Eight stages with actions, touchpoints, pain points, emotion curve and benchmark insight' },
   { id: 'fp-principles', label: 'Five UX principles', meta: 'Which are in the PoC and which are still to design · trends considered' },
   { id: 'fp-poc', label: 'Walkthrough, seven screens and how they answer the research', meta: 'Guided walkthrough · 7 PoC screens · research-to-screen table' },
 ];
@@ -568,14 +570,14 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
       <section className="cs-section mk-role" id="role" aria-labelledby="fid-role">
         <header className="mk-head" data-reveal>
           <span className="eyebrow">02 · My role</span>
-          <h2 id="fid-role">From four tournaments <em>to seven screens</em></h2>
+          <h2 id="fid-role">From four tournaments <em>to twelve screens</em></h2>
           <div className="mk-head-aside">
             <p>{facts[4].text}</p>
             <More to="fp-criteria">See the 14 criteria</More>
           </div>
         </header>
         <ol className="mk-chain" data-reveal aria-label="From research to screens">
-          {[['14', 'Benchmarking criteria', 'from the platform requirements'], ['8', 'Journey stages', 'pre-arrival to loyalty'], ['5', 'UX principles', 'for high security and scale'], ['7', 'PoC screens', 'UI by the Product Designer']].map(([n, l, sub]) => (
+          {[['14', 'Benchmarking criteria', 'from the platform requirements'], ['8', 'Journey stages', 'pre-arrival to loyalty'], ['5', 'UX principles', 'for high security and scale'], ['12', 'PoC screens', 'UI by the Product Designer']].map(([n, l, sub]) => (
             <li key={l}><b>{n}</b><span>{l}</span><small>{sub}</small></li>
           ))}
         </ol>
@@ -648,17 +650,13 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
       <section className="cs-section" id="journey-key" aria-labelledby="fid-journey">
         <header className="mk-head" data-reveal>
           <span className="eyebrow">04 · Fan journey</span>
-          <h2 id="fid-journey">Eight stages, <em>digital and physical</em></h2>
+          <h2 id="fid-journey">Long before kickoff, <em>long after the whistle</em></h2>
           <div className="mk-head-aside">
-            <p>Each stage combines digital touchpoints with physical ones, the fan's emotions and pain points. Every stage carries an insight from the benchmarked tournaments. The stories and feelings are hypotheses drawn from the benchmark.</p>
+            <p>Follow the fan through eight stages. Each screen has its own note underneath, and the rest of the stages stay in words. The feelings are hypotheses drawn from the benchmark.</p>
             <More to="fp-persona">See the persona behind it</More>
           </div>
         </header>
-        <div className="fid-journey-wrap" data-reveal>
-          <JourneyGrid />
-          <JourneyCards />
-        </div>
-        <p className="cs-note">The emotion curve is a visual reading of the Feelings row.</p>
+        <FanIdRoute stages={stages} onTable={() => reveal('fp-journey')} />
       </section>
 
       <section id="outcome" className="cs-section cs-close">
@@ -666,7 +664,7 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
         <div className="cs-panel" data-reveal>
           <span className="eyebrow">Where it stands</span>
           <p>Delivered as a proof of concept, built on my UX research foundation, the 14-criteria benchmarking matrix, the eight-stage fan journey map and the UX principles. It has not been tested with users yet.</p>
-          <p className="fid-gap">Not yet shown in these seven screens: Arabic and right-to-left layouts, accessibility checks and consent flows.</p>
+          <p className="fid-gap">Not yet shown in these twelve screens: Arabic and right-to-left layouts, accessibility checks and consent flows.</p>
         </div>
         <div className="cs-panel" data-reveal>
           <span className="eyebrow">What I'd take forward</span>
@@ -760,6 +758,13 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
                   </div>
                 </div>
                 <p className="cs-note">Every goal, need and frustration links back to a journey stage or a benchmarking criterion.</p>
+              </>)}
+              {f.id === 'fp-journey' && (<>
+                <div className="fid-journey-wrap">
+                  <JourneyGrid />
+                  <JourneyCards />
+                </div>
+                <p className="cs-note">The emotion curve is a visual reading of the Feelings row. The stories and feelings are hypotheses drawn from the benchmark.</p>
               </>)}
               {f.id === 'fp-principles' && (
                 <section className="cs-band" aria-labelledby="fid-principles">

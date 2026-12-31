@@ -142,7 +142,7 @@ export default function GazeHero({ openMenu, linkedin, behance }: { openMenu: ()
       {STORY.map((line, i) => <p key={i} className="gz-scene gz-say" data-s={'b'+(i + 1)}><span><Words text={line}/></span></p>)}
       <p className="gz-scene gz-count role" data-s="count" aria-hidden="true"><span data-w="">My work in numbers</span></p>
       <p className="gz-scene gz-n n1" data-s="n1" aria-hidden="true"><strong data-w="">25+</strong><span data-w="">Proofs of concept</span></p>
-      <p className="gz-scene gz-n n2" data-s="n2" aria-hidden="true"><strong data-w="">5</strong><span data-w="">Advanced to live products</span></p>
+      <p className="gz-scene gz-n n2" data-s="n2" aria-hidden="true"><strong data-w="">12+</strong><span data-w="">Clients served</span></p>
       <p className="gz-scene gz-n n3" data-s="n3" aria-hidden="true"><strong data-w="">10+</strong><span data-w="">UX audits</span></p>
       <div className="gz-scene gz-proto" data-s="proto" aria-hidden="true">
         <p className="role" data-w="">Digital products and services</p>
@@ -150,7 +150,7 @@ export default function GazeHero({ openMenu, linkedin, behance }: { openMenu: ()
         <div className="gz-desk" data-w=""><Concept/></div>
       </div>
 
-      <p className="gz-read">My work in numbers: 25+ proofs of concept, 5 advanced to live products, 10+ UX audits. Digital products and services: from concept to live product.</p>
+      <p className="gz-read">My work in numbers: 25+ proofs of concept, 12+ clients served, 10+ UX audits. Digital products and services: from concept to live product.</p>
       <div className="gz-man"><div>
         <img src="/gaze/rest.webp" width={1181} height={911} alt="Portrait of Mohamed Higazy" fetchPriority="high" draggable={false}/>
       </div></div>
@@ -161,7 +161,7 @@ export default function GazeHero({ openMenu, linkedin, behance }: { openMenu: ()
     </section>
     <div className="gz-still">
       <p className="tale">{STORY.join(' ')}</p>
-      <dl><div><dt>Proofs of concept</dt><dd>25+</dd></div><div><dt>Advanced to live products</dt><dd>5</dd></div><div><dt>UX audits</dt><dd>10+</dd></div></dl>
+      <dl><div><dt>Proofs of concept</dt><dd>25+</dd></div><div><dt>Clients served</dt><dd>12+</dd></div><div><dt>UX audits</dt><dd>10+</dd></div></dl>
       <div><p>From concept to live product.</p><Concept/></div>
     </div>
   </div>;

@@ -1,5 +1,5 @@
 /* Selected work: a pile of five cards, laid by the scroll (WorkPile.tsx). Sizes in --u, see home-section.css. */
-.hs.pw { overflow:visible; padding-bottom:calc(64*var(--u)); --edge:max(calc(var(--side)*.5),calc(50% - 640*var(--u))); scroll-margin-top:0; }
+.hs.pw { overflow:visible; padding-bottom:calc(64*var(--u)); --edge:max(calc(var(--side)*.5),calc(50% - 640*var(--u))); scroll-margin-top:16px; }
 .studio .pw > h2.hs-title { font-size:calc(112*var(--u)); line-height:.84; margin:0 var(--edge) calc(-46*var(--u)); }
 .pw-run { height:460svh; }
 .pw-room { position:sticky; top:0; height:100svh; overflow:clip; --oy:max(0px,calc((100svh - 900*var(--u))/2)); }

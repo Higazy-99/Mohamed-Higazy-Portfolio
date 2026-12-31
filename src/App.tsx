@@ -192,11 +192,6 @@ function useSpotlight(enabled: boolean) {
   }, [enabled]);
 }
 
-/**
- * Phones (<= 720px): the nav slides away while scrolling down and comes back on any scroll up.
- * It is always shown near the top of the page and while keyboard focus is inside it.
- * Only transform / opacity change (see home-a11y.css), so nothing in the page moves.
- */
 /* Once the footer reaches the top of the screen, a floating bar would sit over its links (LinkedIn, Behance), so it steps aside until the reader scrolls back up. */
 function useStepAsideAtFooter(ref: RefObject<HTMLElement | null>, enabled = true) {
   useEffect(() => {
@@ -223,35 +218,62 @@ function useStepAsideAtFooter(ref: RefObject<HTMLElement | null>, enabled = true
   }, [ref, enabled]);
 }
 
+/* The floating bar hides while the visitor scrolls down and stays out of the way when they stop to read.
+   A clear scroll up, the mouse near the top edge, keyboard focus or an open chapter list bring it back. */
 function useNavAutoHide(ref: RefObject<HTMLElement | null>, enabled: boolean) {
   useEffect(() => {
     const nav = ref.current;
     if (!enabled || !nav) return;
-    const small = window.matchMedia('(max-width: 720px)');
     const TOP = 80; // always visible above this scroll position
     const SLOP = 6; // ignore jitter smaller than this
-    let last = window.scrollY;
+    const EDGE = 48; // how near the top of the window the mouse has to come
+    // going back a few lines to reread is not a call for the menu
+    const clearUp = () => Math.min(200, Math.max(140, window.innerHeight * 0.18));
+    let hidden = false;
+    let turn = window.scrollY; // highest point since the bar came out, lowest point since it hid
     let raf = 0;
+    let leave = 0;
+    let scrolledAt = 0;
     let keyboardInside = false;
+    let picking = false; // the chapter list is open
+    let peeking = false; // out only because the mouse is near the top
 
-    const show = () => nav.removeAttribute('data-hidden');
-    const hide = () => nav.setAttribute('data-hidden', 'true');
+    const show = () => { hidden = false; turn = window.scrollY; nav.removeAttribute('data-hidden'); };
+    const hide = () => { hidden = true; peeking = false; turn = window.scrollY; nav.setAttribute('data-hidden', 'true'); };
+    const stayOut = () => window.scrollY < TOP || keyboardInside || picking;
 
     const update = () => {
       raf = 0;
       const y = window.scrollY;
-      if (!small.matches || y < TOP || keyboardInside) {
-        show();
-        last = y;
-        return;
+      if (stayOut()) {
+        if (hidden) show();
+        turn = y;
+        if (y < TOP) peeking = false;
+      } else if (hidden) {
+        turn = Math.max(turn, y);
+        if (turn - y >= clearUp()) show();
+      } else {
+        turn = Math.min(turn, y);
+        if (y - turn > SLOP) hide();
       }
-      if (Math.abs(y - last) < SLOP) return;
-      if (y > last) hide();
-      else show();
-      last = y;
     };
     const onScroll = () => {
+      scrolledAt = performance.now();
       if (!raf) raf = requestAnimationFrame(update);
+    };
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return;
+      if (event.clientY <= EDGE) {
+        window.clearTimeout(leave);
+        leave = 0;
+        // not while the page is still moving, or the bar would flicker after a press on one of its links
+        if (hidden && performance.now() - scrolledAt > 150) { show(); peeking = true; }
+      } else if (peeking && !leave && event.clientY > nav.offsetTop + nav.offsetHeight + 24) {
+        leave = window.setTimeout(() => {
+          leave = 0;
+          if (peeking && !stayOut()) hide();
+        }, 300);
+      }
     };
     const onFocusIn = (event: FocusEvent) => {
       const target = event.target as HTMLElement | null;
@@ -267,19 +289,32 @@ function useNavAutoHide(ref: RefObject<HTMLElement | null>, enabled: boolean) {
     };
     const onFocusOut = () => {
       keyboardInside = false;
+      picking = false;
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if ((event.target as HTMLElement | null)?.closest('select')) picking = true;
+    };
+    const onPicked = () => {
+      picking = false;
+      keyboardInside = false;
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    small.addEventListener('change', onScroll);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
     nav.addEventListener('focusin', onFocusIn);
     nav.addEventListener('focusout', onFocusOut);
+    nav.addEventListener('pointerdown', onPointerDown);
+    nav.addEventListener('change', onPicked);
     return () => {
       cancelAnimationFrame(raf);
-      show();
+      window.clearTimeout(leave);
+      nav.removeAttribute('data-hidden');
       window.removeEventListener('scroll', onScroll);
-      small.removeEventListener('change', onScroll);
+      window.removeEventListener('pointermove', onPointerMove);
       nav.removeEventListener('focusin', onFocusIn);
       nav.removeEventListener('focusout', onFocusOut);
+      nav.removeEventListener('pointerdown', onPointerDown);
+      nav.removeEventListener('change', onPicked);
     };
   }, [ref, enabled]);
 }
@@ -372,7 +407,7 @@ const homeSections = [
 function FloatingNav({ openMenu }: { openMenu: () => void }) {
   const [section, setSection] = useState('');
   const dock = useRef<HTMLElement>(null);
-  /* the same hide-on-scroll-down as the case pages, so the bar never sits over the text on a phone */
+  /* the same hide-on-scroll-down as the case pages, so the bar never sits over the text */
   useNavAutoHide(dock, true);
   useStepAsideAtFooter(dock);
   useEffect(() => {

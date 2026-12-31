@@ -22,18 +22,17 @@
 html { scroll-padding-top: var(--mobile-nav-offset); }
 :where([id]) { scroll-margin-top: var(--anchor-gap); }
 
-@media (max-width: 720px) {
-  .nav-wrap { top: var(--nav-top); transition: transform 280ms var(--ease), opacity 200ms var(--ease); }
-  /* set by useNavAutoHide in App.tsx; transform and opacity only, so the page never jumps */
-  .nav-wrap[data-hidden='true'] { transform: translate3d(0, calc(-100% - var(--nav-top) - 8px), 0); opacity: 0; }
-  .nav-wrap[data-hidden='true'] .nav-pill { pointer-events: none; }
-  /* a keyboard user who lands in the nav always sees it, even if the script has not caught up */
-  .nav-wrap[data-hidden='true']:has(:focus-visible) { transform: none; opacity: 1; }
-  .nav-wrap[data-hidden='true']:has(:focus-visible) .nav-pill { pointer-events: auto; }
-  /* the home page's floating bar hides the same way */
-  .dock[data-hidden='true'] { translate: 0 calc(-100% - 24px); opacity: 0; pointer-events: none; }
-  .dock[data-hidden='true']:has(:focus-visible) { translate: none; opacity: 1; pointer-events: auto; }
-}
+@media (max-width: 720px) { .nav-wrap { top: var(--nav-top); } }
+/* set by useNavAutoHide in App.tsx; transform and opacity only, so the page never jumps */
+.nav-wrap { transition: transform 280ms var(--ease), opacity 200ms var(--ease); }
+.nav-wrap[data-hidden='true'] { transform: translate3d(0, calc(-100% - var(--nav-top) - 8px), 0); opacity: 0; }
+.nav-wrap[data-hidden='true'] .nav-pill { pointer-events: none; }
+/* a keyboard user who lands in the nav always sees it, even if the script has not caught up */
+.nav-wrap[data-hidden='true']:has(:focus-visible) { transform: none; opacity: 1; }
+.nav-wrap[data-hidden='true']:has(:focus-visible) .nav-pill { pointer-events: auto; }
+/* the home page's floating bar hides the same way */
+.dock[data-hidden='true'] { translate: 0 calc(-100% - 24px); opacity: 0; pointer-events: none; }
+.dock[data-hidden='true']:has(:focus-visible) { translate: none; opacity: 1; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) {
   .nav-wrap { transition: none; }
 }

@@ -116,7 +116,7 @@ export default function StcDeskResearch({ children }: { children?: ReactNode }) 
               <span className="dr-ln">and resource constraints.</span>
             </p>
           </div>
-          <Answers phase="Left for a later phase" items={hotelAnswers} />
+          <Answers phase="Hotel tools, left for a later phase" items={hotelAnswers} />
         </div>
         <div className="dr-side is-inspector">
           <div className="dr-page">

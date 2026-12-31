@@ -93,7 +93,7 @@ const toc = [
 const story = [
   { label: 'The situation', text: 'To use a film incentive in Saudi Arabia, a filmmaker moves across three platforms: Film Saudi, Daw and Abde\'a.' },
   { label: 'What I found', text: '10 usability issues in four areas. Four are High: they can stop a user from finishing a task.' },
-  { label: 'What I propose', text: 'A five-stage improved journey, six flows with five of them redrawn, a nine-tab structure, and a fix order that starts with the four High findings.' },
+  { label: 'What I propose', text: 'A five-stage improved journey, six flows with four redrawn and one new, a nine-tab structure, and a fix order that starts with the four High findings.' },
 ];
 
 const goals = [
@@ -511,9 +511,9 @@ const keyIds = [1, 7, 9];
 const fold = [
   { id: 'fp-context', label: 'The case in three steps and the audit facts', meta: 'Situation, findings, proposal · when and how the audit ran' },
   { id: 'fp-method', label: 'Method: scope, tasks and severity', meta: '4 areas · 4 task scenarios · 2 severity levels' },
-  { id: 'fp-asis', label: 'Walkthrough, journey and flows today', meta: 'Audit walkthrough · as-is journey map · 6 current paths' },
+  { id: 'fp-asis', label: 'Walkthrough, journey and flows today', meta: 'Audit walkthrough · as-is journey map · 5 current paths, 1 missing' },
   { id: 'fp-findings', label: 'All ten findings', meta: '4 High · 6 Medium, by area and journey stage, with screens' },
-  { id: 'fp-tobe', label: 'How it should work', meta: 'Improved journey with a fifth stage · 6 redrawn paths' },
+  { id: 'fp-tobe', label: 'How it should work', meta: 'Improved journey with a fifth stage · 6 paths, 4 redrawn and 1 new' },
   { id: 'fp-ia', label: 'Proposed structure', meta: '9 main tabs, with a clear exit to Abde\'a' },
   { id: 'fp-themes', label: 'Themes and recommendations', meta: '4 patterns behind the findings · validation steps' },
 ];
@@ -755,7 +755,7 @@ export default function FilmSaudiCase({ onBack }: { onBack: () => void }) {
                   <figure className="fs-figure">
                     <ScrollFigure label="Current user flow, scrolls horizontally"><FlowDiagram mode="asis" /></ScrollFigure>
                     <FlowList mode="asis" />
-                    <figcaption>Six paths run in parallel from the home page. In the program path, users without an account first create one, upload files and verify their data, then log in.</figcaption>
+                    <figcaption>Five paths run in parallel from the home page. In the program path, users without an account first create one, upload files and verify their data, then log in.</figcaption>
                   </figure>
                 </div>
               </>)}

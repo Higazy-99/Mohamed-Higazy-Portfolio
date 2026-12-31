@@ -46,6 +46,13 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/work",
+      "destination": "/#work",
+      "permanent": false
+    }
+  ],
   "trailingSlash": false,
   "cleanUrls": true,
   "installCommand": "npm ci",

@@ -91,5 +91,5 @@
   .fr-end .fr-stage { margin-top: 36px; }
   .fr-foot { margin: 44px var(--gutter) 0; }
 }
-@media (min-width: 480px) and (max-width: 900px) { #main .fr { width: 460px; margin-inline: auto; } }
+@media (min-width: 520px) and (max-width: 900px) { #main .fr { width: 460px; margin-inline: auto; } }
 @media (prefers-reduced-motion: reduce) { .fr-dot { transition: none; } }

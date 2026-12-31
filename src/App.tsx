@@ -1,14 +1,12 @@
 import { Lettering } from './Signal';
 import Opening, { markVisit } from './Opening';
-import CoverArt from './CoverArt';
 import ScrollThread from './ScrollThread';
-import { highlights, WIJHA_PATH, FANID_PATH, FILM_PATH, STC_PATH, BOOKFAIR_PATH } from './selection';
+import { WIJHA_PATH, FANID_PATH, FILM_PATH, STC_PATH, BOOKFAIR_PATH } from './selection';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-import { ChevronDown, ArrowLeft, ArrowRight, ArrowUpRight, Download, Menu, Plus, ArrowUp, X } from 'lucide-react';
-import { useEffect, useLayoutEffect, useId, useRef, useState, type RefObject } from 'react';
+import { ChevronDown, ArrowLeft, ArrowUpRight, Menu, ArrowUp, X } from 'lucide-react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
-import projects from './projects.json';
 import { useMotionAllowed } from './components/mellow/dither-spotlight';
 import CaseStudy from './CaseStudy';
 import { HMark } from './HMark';
@@ -25,8 +23,13 @@ import './studio.css';
 import './journey.css';
 import './editorial.css';
 import './logo-marquee.css';
-import { PracticeShape } from './StudioMotion';
+import './studio-motion.css';
 import GazeHero from './GazeHero';
+import WorkPile from './home/WorkPile';
+import AboutPhone from './home/AboutPhone';
+import HowIWork from './home/HowIWork';
+import Company from './home/Company';
+import ContactOpening from './home/ContactOpening';
 
 const EMAIL = 'eng.mohamedhigazy@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/mohamedhigazy91/';
@@ -39,7 +42,6 @@ const clients = [
   { name: 'Ministry of Culture', src: '/logos/ministry-of-culture.webp', w: 197, h: 124 },
   { name: 'stc', src: '/logos/stc.svg', w: 1000, h: 500 },
   { name: 'Expo 2030 Riyadh', src: '/logos/expo-2030.webp', w: 80, h: 148 },
-  { name: 'TAM', src: '/logos/tam.webp', w: 230, h: 80 },
   { name: 'Diriyah Company', src: '/logos/diriyah.webp', w: 144, h: 144 },
   { name: 'Golf Saudi', src: '/logos/golf-saudi.webp', w: 163, h: 120 },
   { name: 'Misk Foundation', src: '/logos/misk.webp', w: 230, h: 116 },
@@ -49,35 +51,6 @@ const clients = [
   { name: 'Film Commission', src: '/logos/film-commission.webp', w: 328, h: 66 },
   { name: 'Jameel Finance', src: '/logos/jameel-finance.webp', w: 156, h: 128 },
   { name: 'Hawi', src: '/logos/hawi.webp', w: 339, h: 88 },
-  { name: 'innovaDigits', src: '/logos/innovadigits.webp', w: 414, h: 68 },
-];
-
-
-const testimonials = [
-  {
-    quote: "Throughout our collaboration, we worked together across the end-to-end UX process—from analyzing complex problems and identifying usability issues to exploring solutions and translating insights into thoughtful user experiences. Mohamed consistently demonstrated strong UX knowledge, analytical thinking, and the ability to approach challenges from both user and business perspectives.",
-    name: "Rawan Adel",
-    role: "Senior Product Designer, TETCO",
-    relation: "Worked together for nearly three years on POCs, UX audits and design systems",
-  },
-  {
-    quote: "Working with Mohamed from 2023 to 2026 on high-end UX/UI projects for the Saudi Government was an absolute privilege. As a UX & CX expert, he has a rare talent for translating complex user needs into seamless experiences, helping us deliver over 25 Proof of Concepts and drive major product enhancements. But beyond his impressive professional skills, Mohamed’s greatest asset is his character. He leads with empathy, listens actively, and brings a collaborative, positive energy to every room. He doesn't just design for users; he cares for his team just as deeply. Any organization would be lucky to have his talent and his heart.",
-    name: "Salaheddine Ogontayo",
-    role: "Senior Product Design Engineer",
-    relation: "Worked together on the same team",
-  },
-  {
-    quote: "As an associate UX instructor, Mohamed's passion for teaching and mentoring shines through in every class he leads. He has a unique talent for breaking down complex concepts into understandable parts, making the learning process engaging and enjoyable for our students.",
-    name: "Muhammed M. Elsayed",
-    role: "Senior UX Designer",
-    relation: "Managed Mohamed as an associate UX instructor",
-  },
-  {
-    quote: "His strong CX background and ability to see the user journey end-to-end always brought valuable perspective to our work. I also admire his genuine curiosity around AI and the way he continuously explores how it can improve both our design process and the overall user experience.",
-    name: "Raneem Alnamlah",
-    role: "Product Designer",
-    relation: "Worked together at TAM",
-  },
 ];
 
 /* ---------- Custom magnetic cursor (fine pointers only) ---------- */
@@ -336,92 +309,6 @@ function ScrollProgress() {
 }
 
 /* ---------- Small components ---------- */
-function TestiQuote({ text, who, limit = 400 }: { text: string; who: string; limit?: number }) {
-  const [open, setOpen] = useState(false);
-  const quoteId = useId();
-  const long = text.length > limit;
-  return (
-    <>
-      <blockquote id={quoteId} className={long && !open ? 'is-clamped' : undefined}><p>{text}</p></blockquote>
-      {long && (
-        <button type="button" className="testi-more" aria-expanded={open} aria-controls={quoteId} onClick={() => setOpen((value) => !value)}>
-          {open ? 'Show less' : 'Read more'}<span className="sr-only"> of {who}’s recommendation</span>
-        </button>
-      )}
-    </>
-  );
-}
-
-/* Phones (and portrait tablets) stack the four recommendations instead of sliding them, matching the layout query in studio.css. */
-const STACKED_TESTIMONIALS = '(max-width: 760px), (max-width: 1024px) and (orientation: portrait)';
-function useStackedTestimonials() {
-  const [stacked, setStacked] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia(STACKED_TESTIMONIALS);
-    const sync = () => setStacked(query.matches);
-    sync();
-    query.addEventListener('change', sync);
-    return () => query.removeEventListener('change', sync);
-  }, []);
-  return stacked;
-}
-
-function Testimonials() {
-  const [active, setActive] = useState(0);
-  const stacked = useStackedTestimonials();
-  const track = useRef<HTMLDivElement>(null);
-  const drag = useRef<number | null>(null);
-  const move = (direction: number) => {
-    const rail = track.current!;
-    const target = rail.children[(active + direction + testimonials.length) % testimonials.length] as HTMLElement;
-    rail.scrollTo({left: target.offsetLeft});
-  };
-  return (
-    <>
-      <div data-reveal>
-        <h2 id="testimonials-title"><Lettering text="In good company"/></h2>
-        <div className="pager">
-          <button aria-label="Previous testimonial" onClick={() => move(-1)}><ArrowLeft/></button>
-          <button aria-label="Next testimonial" onClick={() => move(1)}><ArrowRight/></button>
-        </div>
-        <p className="recommendations-context">A few words from the people I’ve designed, built and taught alongside.</p>
-        <div className="recommendations-progress" role="status" aria-live="polite" aria-atomic="true">
-          <span className="sr-only">Recommendation {active+1} of {testimonials.length}</span>
-          <span aria-hidden="true">0{active+1}</span><i aria-hidden="true"><b style={{width: (active+1)*100/testimonials.length+'%'}}/></i><span aria-hidden="true">0{testimonials.length}</span>
-        </div>
-        <a href={LINKEDIN}>View on LinkedIn <ArrowUpRight size={16}/></a>
-      </div>
-      <div className="quotes" data-stacked={stacked || undefined} onKeyDown={e => {
-          if (!stacked && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
-            e.preventDefault();
-            move(e.key === 'ArrowLeft' ? -1 : 1);
-          }
-        }} ref={track} tabIndex={stacked ? undefined : 0} aria-label="Professional recommendations" role="group" aria-roledescription={stacked ? undefined : 'carousel'}
-        onScroll={e => {
-          const rail = e.currentTarget;
-          if (stacked) return;
-          setActive(Math.round(rail.scrollLeft / (rail.children[1] as HTMLElement).offsetLeft));
-        }}
-        onPointerDown={e => {
-          if (stacked || e.pointerType !== 'mouse' || e.button || (e.target as HTMLElement).closest('button')) return;
-          drag.current = e.clientX;
-          e.currentTarget.setPointerCapture(e.pointerId);
-        }}
-        onPointerUp={e => {
-          if (drag.current !== null && Math.abs(drag.current - e.clientX) > 40) move(Math.sign(drag.current - e.clientX));
-          drag.current = null;
-        }}
-        onPointerCancel={() => drag.current = null}>
-        {testimonials.map((item,i) => <figure key={item.name} data-current={stacked || active===i} inert={!stacked && active!==i} aria-roledescription={stacked ? undefined : 'slide'} aria-label={stacked ? undefined : `${i+1} of ${testimonials.length}`}>
-          <div className="voice-head"><span aria-hidden="true">“</span><small>0{i+1} / 0{testimonials.length}</small></div>
-          <TestiQuote text={item.quote} who={item.name} limit={stacked ? 220 : 400}/>
-          <figcaption><strong>{item.name}</strong>{item.role}<p className="recommendation-relation">{item.relation}</p></figcaption>
-        </figure>)}
-      </div>
-    </>
-  );
-}
-
 function Clocks() {
   // empty until the page is in the browser, so the server HTML and the first browser render are identical
   const [now, setNow] = useState<Date | null>(null);
@@ -471,104 +358,6 @@ function useRoute(initialPath?: string) {
     window.requestAnimationFrame(() => document.getElementById('main')?.focus({ preventScroll: true }));
   };
   return [path, navigate] as const;
-}
-
-const stories: Record<string, string> = {
-  [STC_PATH]: 'I mapped how a field inspector and an admin share one ticket, from assignment to the final report.',
-  [FANID_PATH]: 'I compared four tournaments to design a fan journey from registration to the stadium gate.',
-  [FILM_PATH]: 'I traced where filmmakers get stuck across three platforms and prioritized ten usability findings.',
-  [WIJHA_PATH]: 'I explored how supervisors could review an AI recommendation before assigning work.',
-  [BOOKFAIR_PATH]: 'I connected visitor wayfinding and signing queues with the organizer’s view of crowd levels.',
-};
-
-const practice = [
-  {name: 'Research & benchmarking', path: FANID_PATH, text: 'I compare how existing products handle a task. For Fan-ID, I looked at how tickets, identity checks and transport worked together across four tournaments.'},
-  {name: 'Journey mapping & service design', path: BOOKFAIR_PATH, text: 'I map what a visitor needs alongside the work behind the scenes. At the book fair, that meant connecting a visitor’s route with live crowd information for organizers.'},
-  {name: 'Workflow design', path: STC_PATH, text: 'I turn business requirements into user stories and workflows. For STC, I wrote 44 user stories for two roles, inspector and admin, and mapped how one ticket moves between them across 15 screens.'},
-  {name: 'UX audits', path: FILM_PATH, text: 'I trace a task across the service, rate blockers by severity and propose fixes. For Film Saudi, four high-severity issues shaped the first round of recommendations.'},
-  {name: 'Concept design', path: WIJHA_PATH, text: 'I shape early product and service ideas into concepts and PoC screens a client can react to. For Wijha, a dispatch engine idea became four PoC screens.'},
-  {name: 'AI-assisted prototyping', path: '', text: 'I turn proofs of concept into interactive prototypes with AI-assisted coding. I can try a flow, change how it responds to input and review the next version before handoff.'},
-];
-
-type OpenCase = (event: React.MouseEvent<HTMLAnchorElement>) => void;
-
-function WorkGallery({ openCase }: { openCase: OpenCase }) {
-  const track = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const [pinned, setPinned] = useState(false);
-  const count = highlights.length;
-  useEffect(() => { if (pinned) window.dispatchEvent(new Event('portfolio-step')); }, [active,pinned]);
-  useLayoutEffect(() => {
-    /* Phones (720px wide or less) get the five projects stacked, with their status, instead of a pinned scroll. */
-    const query = matchMedia('(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference), (min-width: 721px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)');
-    const sync = () => setPinned(query.matches);
-    sync();
-    query.addEventListener('change', sync);
-    return () => query.removeEventListener('change', sync);
-  }, []);
-  useLayoutEffect(() => {
-    const node = track.current;
-    if (!pinned || !node) return;
-    const cards = node.querySelectorAll<HTMLElement>('.slide');
-    const update = () => {
-      const distance = node.offsetHeight - node.firstElementChild!.clientHeight;
-      const progress = -node.getBoundingClientRect().top / Math.max(1, distance);
-      const position = Math.max(0, Math.min(1, progress)) * count;
-      setActive(Math.min(count - 1, Math.floor(position)));
-      node.style.setProperty('--fraction', String(position / count));
-      cards.forEach((card, i) => {
-        const offset = i + .5 - Math.max(.5, Math.min(count - .5, position));
-        card.style.setProperty('--presence', String(Math.max(0, Math.min(1, (.7 - Math.abs(offset)) / .4))));
-        card.style.setProperty('--reveal', String(Math.max(0, Math.min(1, (offset - .3) / .4))));
-        card.style.setProperty('--fade', String(Math.min(1, Math.abs(offset))));
-      });
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
-  }, [pinned, count]);
-
-  function jump(i: number) {
-    const node = track.current!;
-    const start = window.scrollY + node.getBoundingClientRect().top;
-    window.scrollTo({top: start + (node.offsetHeight - node.firstElementChild!.clientHeight) * (i + .5) / count, behavior: 'smooth'});
-  }
-
-  return (
-    <div ref={track} className={pinned ? 'work-track pinned' : 'work-track'} style={pinned ? {height: (100 + count * 70) + 'svh'} : undefined}>
-      <div className="gallery-frame">
-        <div className="gallery-heading">
-          <h2>Selected work</h2>
-          <span>{pinned && <b>0{active+1} / </b>}0{count}{!pinned && ' projects'}</span>
-        </div>
-        <div className="slides">
-          {highlights.map(({ project, title, detail, path }, i) =>
-            <a className="slide" key={path} href={path} onClick={openCase} inert={pinned && active !== i}>
-              <div className="artwork" style={{backgroundImage: `url(${project.cover})`}} data-project={path.split("/").pop()}>
-                <CoverArt src={project.cover}/>
-              </div>
-              <div className="story">
-                <small>{detail}</small>
-                <h3>{title}</h3>
-                <p>{stories[path]}</p>
-                <span>{project.preview?.facts.find(([label]) => label === 'Status')?.[1]}</span>
-                <strong>View case study <ArrowUpRight size={19}/></strong>
-              </div>
-            </a>)}
-        </div>
-        {pinned && <div className="chapters">
-          {highlights.map(({ title }, i) =>
-            <button key={title} aria-pressed={i === active} aria-label={title} onClick={() => jump(i)}>0{i+1}<span> &nbsp; {title}</span></button>)}
-        </div>}
-      </div>
-      {/* Snap points, one per project, at the scroll position where that project is fully in view (the same spot jump() uses). */}
-      {pinned && highlights.map(({ path }, i) => <span key={path} className="snap-mark" aria-hidden="true" style={{top: `calc((100% - 100svh) * ${(i + .5) / count})`}}/>)}
-    </div>
-  );
 }
 
 /* One list for the header, the floating bar and the drawer, in the order the sections appear on the page. */
@@ -621,20 +410,19 @@ function LogoMarquee() {
     </li>)}</ul>;
   return <section className="logo-marquee" aria-labelledby="logo-marquee-title">
     <div className="logo-marquee-head">
-      <h2 id="logo-marquee-title">Teams I’ve worked with</h2>
+      <h2 id="logo-marquee-title">Clients I’ve designed for</h2>
     </div>
     <div className="logo-marquee-viewport"><div className="logo-marquee-track">{row(false)}{row(true)}</div></div>
   </section>;
 }
 
 function Home({ navigate }: { navigate: (path: string) => void }) {
-  const [method, setMethod] = useState(0);
   const menu = useRef<HTMLDialogElement>(null);
   const openCase = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const to = event.currentTarget.pathname;
-    const art = event.currentTarget.querySelector<HTMLElement>('.artwork, picture');
+    const art = event.currentTarget.closest('[data-project]')?.querySelector<HTMLElement>('[data-art]');
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       navigate(to);
       return;
@@ -656,67 +444,29 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
         <nav>{links}<a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a></nav>
       </dialog>
       <LogoMarquee/>
-      <section id="work" className="collection">
-        <WorkGallery openCase={openCase}/>
-        <details className="archive"><summary>More work on Behance <Plus/></summary>
-          {projects.filter(project => project.url.startsWith('https')).map(project =>
-            <a key={project.id} href={project.url} target="_blank" rel="noreferrer">
-              {project.title}<img loading="lazy" src={`/archive/${project.id}.webp`} alt=""/><ArrowUpRight/>
-            </a>)}
-        </details>
-      </section>
-      <section id="about" className="bio">
-        <div data-reveal>
-          <h2><Lettering text="About me"/></h2>
-          <img className="bio-photo" src="/frames/center.webp" loading="lazy" alt=""/>
-          <a href="/cv.pdf?v=3" download>Download resume <Download size={16}/></a>
-        </div>
-        <div data-reveal>
-          <p className="reading">{"I’m Mohamed, a UX Designer based in Giza. I’ve spent over three years designing complex services for government and enterprise teams, from early research to products that went live.".split(' ').map((word, i, words) =>
-            <span key={i} style={{ animationRange: `entry 0% cover ${24 + 34 * i / words.length}%` }}>{word} </span>)}</p>
-          <p>At Tabby, I helped customers resolve payment issues across three countries. That experience shaped the questions I asked at TAM. Where does the next step become unclear? Who takes over when something goes wrong?</p>
-          <p>I use research, service blueprints and interactive prototypes to work through those questions with product and engineering teams.</p>
-          <dl className="track-record" aria-label="Work in numbers">
-            <div><dt>Proofs of concept designed</dt><dd>25+</dd></div>
-            <div><dt>Advanced to live products</dt><dd>5</dd></div>
-            <div><dt>Live products audited</dt><dd>10+</dd></div>
-          </dl>
-        </div>
-      </section>
-      <section id="process" className="practice">
-        <div className="method-visual">
-          <h2 data-reveal><Lettering text="How I work"/></h2>
-          <PracticeShape index={method}/>
-        </div>
-        <div data-reveal>
-          {practice.map(({ name, text, path }, i) =>
-            <details name="practice" key={name} open={i === method} onToggle={event => { if (event.currentTarget.open) setMethod(i); }}>
-              <summary>{name} <Plus/></summary>
-              <p>{text}</p>
-              {path && <a href={path} onClick={openCase}>Explore {highlights.find(item => item.path === path)?.title} <ArrowUpRight size={17}/></a>}
-            </details>)}
-        </div>
-      </section>
-      <section id="testimonials" aria-labelledby="testimonials-title">
-        <Testimonials/>
-      </section>
+      <WorkPile openCase={openCase} behance={BEHANCE}/>
+      <AboutPhone/>
+      <HowIWork openCase={openCase}/>
+      <Company linkedin={LINKEDIN}/>
     </main>
   );
 }
 
-function HomeFooter() {
+function HomeFooter({ home }: { home: boolean }) {
   return (
     <footer id="contact" className="studio-contact">
-      <div>
-        <h2 data-reveal><Lettering text="Let’s talk."/></h2>
-        <p className="availability">Open to UX roles in Egypt and Saudi Arabia, remote or hybrid.</p>
-        <a href={`mailto:${EMAIL}`}>{EMAIL} <ArrowUpRight/></a>
-      </div>
-      <nav aria-label="Contact links">
-        <a href={LINKEDIN}>LinkedIn <ArrowUpRight/></a>
-        <a href={BEHANCE}>Behance <ArrowUpRight/></a>
-        <a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <ArrowUpRight/></a>
-      </nav>
+      {home ? <ContactOpening email={EMAIL} linkedin={LINKEDIN} behance={BEHANCE}/> : <>
+        <div>
+          <h2 data-reveal><Lettering text="Let’s talk."/></h2>
+          <p className="availability">Open to UX roles in Egypt and Saudi Arabia, remote or hybrid.</p>
+          <a href={`mailto:${EMAIL}`}>{EMAIL} <ArrowUpRight/></a>
+        </div>
+        <nav aria-label="Contact links">
+          <a href={LINKEDIN}>LinkedIn <ArrowUpRight/></a>
+          <a href={BEHANCE}>Behance <ArrowUpRight/></a>
+          <a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <ArrowUpRight/></a>
+        </nav>
+      </>}
       <div className="closing-name" aria-hidden="true">Higazy.</div>
       <div className="signature">
         <a className="wordmark" href="#top" aria-label="Higazy home"><HMark/>IGAZY<span>.</span></a>
@@ -816,7 +566,7 @@ function App({ initialPath }: { initialPath?: string } = {}) {
       ) : (
         <Home navigate={navigate} />
       )}
-      <HomeFooter key={`footer-${path}`}/>
+      <HomeFooter key={`footer-${path}`} home={!isCase}/>
       <Analytics />
       <SpeedInsights />
     </>

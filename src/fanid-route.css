@@ -1,0 +1,95 @@
+/* Fan-ID, section 04: the fan journey on one line. Everything is scoped to .fr, used only by FanIdRoute.tsx */
+#main .fr { position: relative; }
+#main .fr h3, #main .fr h4, #main .fr p, #main .fr figure { margin: 0; }
+#main .fr h3, #main .fr h4 { font-family: var(--display); font-weight: 500; }
+#main .fr h3 { letter-spacing: -.04em; }
+#main .fr h4 { line-height: 1.15; letter-spacing: -.03em; }
+#main .fr p { font-size: 15px; color: var(--muted); }
+#main .fr .fr-foot p { font-size: var(--fs-xs); }
+#main .fr .fr-foot .mk-more { margin: 0; }
+.fr-n { font-size: 15px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.fr-dot { position: absolute; box-sizing: border-box; border-style: solid; border-color: var(--accent); border-radius: 50%; background: var(--bg); }
+.fr-shot { position: relative; overflow: hidden; background: #fff; }
+.fr-shot img { display: block; width: 100%; max-width: none; }
+.fr-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+
+@media (min-width: 901px) {
+  #main .fr { --lw: 5px; --dot: 21px; --y: 44px; --bend: 46px; --gapx: clamp(26px, 4.6vw, 84px); --gy: clamp(56px, 5vw, 84px); --gy2: clamp(44px, 4vw, 70px); --out: calc(var(--gutter) * .55); margin-top: clamp(44px, 5vw, 76px); }
+  .fr-route, .fr-turn { display: none; }
+  .fr-row, .fr-mid, .fr-end { position: relative; display: grid; grid-template-columns: minmax(0, .86fr) repeat(4, minmax(0, 1fr)); column-gap: var(--gapx); }
+  .fr-mid, .fr-end { margin-top: var(--gy); }
+  .fr-row.is-second { margin-top: var(--gy2); }
+
+  .fr-stage { position: relative; z-index: 1; padding-top: 22px; }
+  .fr-row .fr-stage { padding-top: calc(var(--y) + 26px); }
+  .fr-n { display: block; }
+  #main .fr h3 { margin-top: 6px; font-size: clamp(22px, 2vw, 32px); line-height: 1.06; }
+  #main .fr .fr-stage p { margin-top: 10px; line-height: 1.45; }
+  .fr-dot { top: calc(var(--dot) / -2 + var(--lw) / 2); left: 0; width: var(--dot); height: var(--dot); border-width: var(--lw); }
+  .fr-row .fr-dot { top: calc(var(--y) - var(--dot) / 2 + var(--lw) / 2); }
+
+  .fr-unit { position: relative; z-index: 1; }
+  .fr-shot { aspect-ratio: 375 / 812; border-radius: 12.5% / 5.8%; }
+  .fr-shot img { height: 100%; object-fit: cover; object-position: top; }
+  .fr-shot.is-seats img { scale: 1.02; }
+  .fr-shot.is-seats::after { content: ''; position: absolute; inset: auto 0 0; height: 3.1%; background: #fff; }
+  #main .fr h4 { margin-top: 14px; font-size: clamp(18px, 1.45vw, 23px); }
+  #main .fr figcaption p { margin-top: 5px; line-height: 1.45; }
+
+  /* 02 to 05 follow the line, which comes back from the right */
+  .fr-mid .fr-stage { grid-row: 1; }
+  .fr-mid .fr-stage:nth-of-type(2) { grid-column: 5; }
+  .fr-mid .fr-stage:nth-of-type(3) { grid-column: 4; }
+  .fr-mid .fr-stage:nth-of-type(4) { grid-column: 3; }
+  .fr-mid .fr-stage:nth-of-type(5) { grid-column: 2; }
+
+  .fr-line, .fr-down { position: absolute; border: 0 solid var(--accent); pointer-events: none; }
+  .fr-row.is-first > .fr-line { top: var(--y); right: calc(var(--out) * -1); bottom: calc(var(--gy) * -1 - var(--lw)); left: 10px; border-width: var(--lw) var(--lw) var(--lw) 0; border-radius: 0 var(--bend) var(--bend) 0; }
+  .fr-mid > .fr-line { top: 0; bottom: calc(var(--gy2) * -1 - var(--y) - var(--lw)); left: calc(var(--out) * -1); width: 60%; border-width: var(--lw) 0 var(--lw) var(--lw); border-radius: var(--bend) 0 0 var(--bend); }
+  .fr-row.is-second > .fr-line { top: var(--y); right: 40px; left: 0; border-top-width: var(--lw); }
+  .fr-down { top: var(--y); right: calc(var(--out) * -1); bottom: calc(var(--gy) * -1 - var(--lw)); width: calc((100% - var(--gapx) * 4) / 4.86 + var(--out) - 10px); border-width: var(--lw) var(--lw) var(--lw) 0; border-radius: 0 var(--bend) var(--bend) 0; }
+  .fr-arrow { position: absolute; top: calc(50% - 6px); right: calc(var(--lw) / -2 - 9px); width: 18px; height: 18px; margin-top: -9px; box-sizing: border-box; border: 0 solid var(--accent); border-width: 0 var(--lw) var(--lw) 0; rotate: 45deg; }
+  .fr-mid .fr-arrow { right: auto; left: calc(var(--lw) / -2 - 9px); }
+
+  .fr-end .fr-stage { grid-area: 1 / 5; }
+  .fr-foot { grid-area: 1 / 1 / 2 / 5; align-self: end; }
+}
+
+@media (max-width: 900px) {
+  /* Full width, so the line can run 14px inside the edge of the window. Screens are one size on every phone. */
+  #main .fr { --shot: 250px; margin: 40px calc(var(--gutter) * -1) 0; }
+  .fr-line, .fr-down { display: none; }
+  .fr-route { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .fr-route path { fill: none; stroke-width: 4; }
+  .fr-route-back { stroke: #3b4413; }
+  .fr-route-line { stroke: var(--accent); }
+
+  .fr-stage { position: relative; padding: 0 24px 0 44px; }
+  .fr-dot { z-index: 3; top: 4px; left: 4.5px; width: 19px; height: 19px; border-width: 4px; transition: border-color .3s; }
+  .fr-dot.is-ahead { border-color: #59661e; }
+  .fr-n { float: left; margin: 9px 9px 0 0; line-height: 1; }
+  #main .fr h3 { font-size: 26px; line-height: 1.1; }
+  #main .fr .fr-stage p { margin-top: 5px; line-height: 1.4; }
+
+  .fr-unit { width: var(--shot); }
+  #main .fr .fr-unit { margin: 36px auto 0; }
+  #main .fr .fr-stage + .fr-unit { margin-top: 26px; }
+  .fr-shot { height: calc((var(--to) - var(--from)) / 375 * var(--shot)); border-radius: 32px 32px 0 0; }
+  .fr-shot.is-hang { border-radius: 0 0 32px 32px; }
+  .fr-shot img { height: auto; margin-top: calc(var(--from) / -375 * var(--shot)); }
+  #main .fr figcaption { margin-top: 16px; }
+  #main .fr h4 { font-size: 20px; }
+  #main .fr figcaption p { margin-top: 5px; line-height: 1.4; }
+
+  .fr-mid { display: grid; gap: 22px; margin-top: 44px; }
+  .fr-mid .fr-dot { top: 2px; }
+  .fr-mid .fr-n { margin-top: 6px; }
+  #main .fr .fr-mid h3 { font-size: 22px; }
+  .fr-row.is-second { margin-top: 34px; }
+  .fr-unit + .fr-stage { margin-top: 44px; }
+  .fr-turn { height: 52px; }
+  .fr-end .fr-stage { margin-top: 36px; }
+  .fr-foot { margin: 44px var(--gutter) 0; }
+}
+@media (min-width: 480px) and (max-width: 900px) { #main .fr { width: 460px; margin-inline: auto; } }
+@media (prefers-reduced-motion: reduce) { .fr-dot { transition: none; } }

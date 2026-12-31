@@ -6,6 +6,7 @@ import { ArrowDown, ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
 import { FlowDiagram, FlowList, adminFlow, adminSteps, inspectorFlow, inspectorSteps } from './StcFlows';
 import { Prototype, type ProtoTarget } from './StcPrototype';
+import StcDeskResearch from './StcDeskResearch';
 import './stc.css';
 import './case-layers.css';
 
@@ -411,21 +412,9 @@ export default function StcInspectorCase({ onBack }: { onBack: () => void }) {
             <figure className="mk-web"><img src="/case/stc-inspector/a-dashboard.webp" alt="Admin dashboard with inspection numbers and recent tickets." loading="lazy" /></figure>
           </div>
         </div>
-        <div className="mk-foot" data-reveal>
-          <p>The project teams raised six pain points. The MVP took on four of them and focused on two of the three users; the hotel side was left for a later phase.</p>
-          <More to="fp-context">See the pain points and scope</More>
-        </div>
-        <div className="stc-pains-top" data-reveal>
-          <ul className="stc-pains">
-            {pains.filter((p) => p.inMvp).map((p) => (
-              <li key={p.pain}>
-                <h4>{p.pain}</h4>
-                <small>In the MVP</small>
-                <p>{p.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <StcDeskResearch>
+          <More to="fp-context">See what the MVP did with them</More>
+        </StcDeskResearch>
       </section>
 
       <section className="cs-section mk-role" id="role" aria-labelledby="stc-role">
@@ -548,7 +537,7 @@ export default function StcInspectorCase({ onBack }: { onBack: () => void }) {
                       </li>
                     ))}
                   </ul>
-                  <p className="stc-scope-sum">The concept covered three users. The MVP focused on the two who run an inspection; the hotel side was left for a later phase.</p>
+                  <p className="stc-scope-sum">The concept covered three users. The MVP focused on the two who run an inspection.</p>
                   <ul className="stc-roles">
                     {roles.map((r) => (
                       <li key={r.id}>

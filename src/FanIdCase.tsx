@@ -2,6 +2,7 @@ import CaseCover from './CaseCover';
 import { SeeAll } from './SeeAll';
 import { CaseSummary, useFoldList } from './MobileCase';
 import CaseJourney from './CaseJourney';
+import FanIdRoute from './FanIdRoute';
 import { ArrowLeft, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Zoomable } from './CaseStudy';
@@ -34,7 +35,7 @@ const stats = [
   { value: '14', label: 'Benchmarking criteria' },
   { value: '8', label: 'Journey stages' },
   { value: '5', label: 'UX principles' },
-  { value: '7', label: 'Proof-of-concept screens' },
+  { value: '12', label: 'Proof-of-concept screens' },
 ];
 
 const persona = {
@@ -226,15 +227,15 @@ const answers = [
   { asks: 'Help fans plan their trip before they arrive', source: 'Pain point · Visa and flight delays', answer: 'Flights and hotels are booked inside the same app, with shortcuts from the home screen.', screens: '1, 5' },
   { asks: 'A clear, verifiable identity', source: 'Criterion 03 · Verification', answer: 'The digital ID shows the photo, visa and passport numbers, a QR code and a barcode, with a check mark on the photo. The pass opens full screen with a large QR code for the gate.', screens: '6, 7' },
   { asks: 'Simple forms with few inputs', source: 'Criterion 02 · Onboarding', answer: 'The flight form has labeled fields and one primary action, Find flights.', screens: '5' },
-  { asks: 'Mobile-first design', source: 'Criterion 04 · Mobile-first', answer: 'All seven screens are designed for the phone.', screens: '1 to 7' },
+  { asks: 'Mobile-first design', source: 'Criterion 04 · Mobile-first', answer: 'Every screen is designed for the phone.', screens: '1 to 7' },
 ];
 
 const pocScreens: { id: string; title: string; src: string; w: number; h: number; alt: string; note: string; links: string[] }[] = [
   { id: 'poc-1', title: 'Home', src: 'poc-1-home.webp', w: 615, h: 2000, alt: 'Home screen: the featured match with a Book now button, latest news, and shortcuts to book a flight or hotels', note: 'The featured match sits at the top with a Book now action. Below it: news, and shortcuts to flights and hotels.', links: ['06 · Information architecture', '07 · Real-time information'] },
-  { id: 'poc-2', title: 'Booking', src: 'poc-2-booking.webp', w: 738, h: 2000, alt: 'Booking screen: AFC Asian Cup matches listed by date, with sport filters and a bottom navigation bar', note: 'Matches are listed by date, with sport filters above and five tabs in a persistent bottom bar.', links: ['04 · Mobile-first design', '06 · Navigation: persistent bottom bar'] },
-  { id: 'poc-3', title: 'Match details', src: 'poc-3-match.webp', w: 708, h: 2000, alt: 'Match details: teams, date, venue, what is included, and a Navigate now button', note: 'Teams, date and venue at a glance, then what the ticket includes and a Navigate now action.', links: ['Principle 03 · Show less, reveal on demand'] },
+  { id: 'poc-2', title: 'Booking', src: 'poc-2-booking.webp?v=2', w: 738, h: 2000, alt: 'Booking screen: AFC Asian Cup matches listed by date, with sport filters and a bottom navigation bar', note: 'Matches are listed by date, with sport filters above and five tabs in a persistent bottom bar.', links: ['04 · Mobile-first design', '06 · Navigation: persistent bottom bar'] },
+  { id: 'poc-3', title: 'Match details', src: 'poc-3-match.webp?v=2', w: 708, h: 2000, alt: 'Match details: teams, date, venue, what is included, and a Navigate now button', note: 'Teams, date and venue at a glance, then what the ticket includes and a Navigate now action.', links: ['Principle 03 · Show less, reveal on demand'] },
   { id: 'poc-4', title: 'Seat selection', src: 'poc-4-seats.webp', w: 863, h: 2000, alt: 'Seat selection: a stadium map with color-coded seats and Standard, Popular and Premium options with prices', note: 'A stadium map with a price on the chosen zone, three tiers with what each includes, and a timer to complete the booking.', links: ['Principle 03 · Show less, reveal on demand', '07 · Real-time information'] },
-  { id: 'poc-5', title: 'Flights & hotels', src: 'poc-5-flights.webp', w: 924, h: 2000, alt: 'Book a flight form with round trip and one way options, airports, dates, passengers and a Find flights button', note: 'Travel is booked in the same app: one form for route, dates, passengers and cabin class, and one clear action.', links: ['Journey stage 01 · Pre-arrival'] },
+  { id: 'poc-5', title: 'Flights & hotels', src: 'poc-5-flights.webp?v=2', w: 924, h: 2000, alt: 'Book a flight form with round trip and one way options, airports, dates, passengers and a Find flights button', note: 'Travel is booked in the same app: one form for route, dates, passengers and cabin class, and one clear action.', links: ['Journey stage 01 · Pre-arrival'] },
   { id: 'poc-6', title: 'Profile and Fan-ID', src: 'poc-6-profile.webp', w: 752, h: 2000, alt: 'Profile screen with the fan digital ID card showing a photo, visa and passport numbers, a QR code and a barcode', note: 'The digital ID holds the photo, visa and passport numbers, a QR code and a barcode, next to wallet and orders.', links: ['03 · Verification and ID validation', 'Journey stage 06 · Fan-ID check at the stadium'] },
   { id: 'poc-7', title: 'Fan-ID pass', src: 'poc-7-fan-id-pass.webp', w: 924, h: 1977, alt: 'The Fan-ID pass opened full screen over the profile, with the fan\'s name, a QR code, the Fan-ID number, a Super fan badge and a My Fan experience button.', note: 'Tapping the ID on the profile opens it full screen: the fan\'s name, a large QR code and the Fan-ID number, ready to scan at the gate. The fan tier sits below as a small badge, and My Fan experience leads to perks and rewards.', links: ['Criterion 03 · Verification and ID validation', 'Principle 02 · Ready at the gate in one tap', 'Stage 06 · Fan-ID check at the stadium', 'Stage 08 · Loyalty'] },
 ];
@@ -273,7 +274,7 @@ function JourneyGrid() {
       </button>
     </div>
     <div className="fid-journey-frame" data-end={atEnd ? 'true' : undefined}>
-    <div className="fid-journey-scroll" tabIndex={0} role="region" aria-labelledby="fid-journey" aria-describedby="fid-journey-hint" onScroll={(e) => { const el = e.currentTarget; setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 8); }}>
+    <div className="fid-journey-scroll" tabIndex={0} role="region" aria-label="The full fan journey table" aria-describedby="fid-journey-hint" onScroll={(e) => { const el = e.currentTarget; setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 8); }}>
       <div className="fid-journey" id="fid-journey-grid">
         <div className="fid-label fid-corner">Stage</div>
         {stages.map((stage, index) => (
@@ -490,6 +491,7 @@ const fold = [
   { id: 'fp-criteria', label: 'Fourteen benchmarking criteria', meta: 'What each covers, best practice, why it matters · filter by group' },
   { id: 'fp-guide', label: 'AFC and DGA guidelines', meta: '6 guidelines that shaped the work' },
   { id: 'fp-persona', label: 'Persona: the traveling fan', meta: 'Goals, needs and frustrations, each linked to a stage or criterion' },
+  { id: 'fp-journey', label: 'The full fan journey table', meta: 'Eight stages with actions, touchpoints, pain points, emotion curve and benchmark insight' },
   { id: 'fp-principles', label: 'Five UX principles', meta: 'Which are in the PoC and which are still to design · trends considered' },
   { id: 'fp-poc', label: 'Walkthrough, seven screens and how they answer the research', meta: 'Guided walkthrough · 7 PoC screens · research-to-screen table' },
 ];
@@ -568,14 +570,14 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
       <section className="cs-section mk-role" id="role" aria-labelledby="fid-role">
         <header className="mk-head" data-reveal>
           <span className="eyebrow">02 · My role</span>
-          <h2 id="fid-role">From four tournaments <em>to seven screens</em></h2>
+          <h2 id="fid-role">From four tournaments <em>to twelve screens</em></h2>
           <div className="mk-head-aside">
             <p>{facts[4].text}</p>
             <More to="fp-criteria">See the 14 criteria</More>
           </div>
         </header>
         <ol className="mk-chain" data-reveal aria-label="From research to screens">
-          {[['14', 'Benchmarking criteria', 'from the platform requirements'], ['8', 'Journey stages', 'pre-arrival to loyalty'], ['5', 'UX principles', 'for high security and scale'], ['7', 'PoC screens', 'UI by the Product Designer']].map(([n, l, sub]) => (
+          {[['14', 'Benchmarking criteria', 'from the platform requirements'], ['8', 'Journey stages', 'pre-arrival to loyalty'], ['5', 'UX principles', 'for high security and scale'], ['12', 'PoC screens', 'UI by the Product Designer']].map(([n, l, sub]) => (
             <li key={l}><b>{n}</b><span>{l}</span><small>{sub}</small></li>
           ))}
         </ol>
@@ -648,17 +650,13 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
       <section className="cs-section" id="journey-key" aria-labelledby="fid-journey">
         <header className="mk-head" data-reveal>
           <span className="eyebrow">04 · Fan journey</span>
-          <h2 id="fid-journey">Eight stages, <em>digital and physical</em></h2>
+          <h2 id="fid-journey">Long before kickoff, <em>long after the whistle</em></h2>
           <div className="mk-head-aside">
-            <p>Each stage combines digital touchpoints with physical ones, the fan's emotions and pain points. Every stage carries an insight from the benchmarked tournaments. The stories and feelings are hypotheses drawn from the benchmark.</p>
+            <p>Follow the fan through eight stages. Each screen has its own note underneath, and the rest of the stages stay in words. The feelings are hypotheses drawn from the benchmark.</p>
             <More to="fp-persona">See the persona behind it</More>
           </div>
         </header>
-        <div className="fid-journey-wrap" data-reveal>
-          <JourneyGrid />
-          <JourneyCards />
-        </div>
-        <p className="cs-note">The emotion curve is a visual reading of the Feelings row.</p>
+        <FanIdRoute stages={stages} onTable={() => reveal('fp-journey')} />
       </section>
 
       <section id="outcome" className="cs-section cs-close">
@@ -666,7 +664,7 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
         <div className="cs-panel" data-reveal>
           <span className="eyebrow">Where it stands</span>
           <p>Delivered as a proof of concept, built on my UX research foundation, the 14-criteria benchmarking matrix, the eight-stage fan journey map and the UX principles. It has not been tested with users yet.</p>
-          <p className="fid-gap">Not yet shown in these seven screens: Arabic and right-to-left layouts, accessibility checks and consent flows.</p>
+          <p className="fid-gap">Not yet shown in these twelve screens: Arabic and right-to-left layouts, accessibility checks and consent flows.</p>
         </div>
         <div className="cs-panel" data-reveal>
           <span className="eyebrow">What I'd take forward</span>
@@ -760,6 +758,13 @@ export default function FanIdCase({ onBack }: { onBack: () => void }) {
                   </div>
                 </div>
                 <p className="cs-note">Every goal, need and frustration links back to a journey stage or a benchmarking criterion.</p>
+              </>)}
+              {f.id === 'fp-journey' && (<>
+                <div className="fid-journey-wrap">
+                  <JourneyGrid />
+                  <JourneyCards />
+                </div>
+                <p className="cs-note">The emotion curve is a visual reading of the Feelings row. The stories and feelings are hypotheses drawn from the benchmark.</p>
               </>)}
               {f.id === 'fp-principles' && (
                 <section className="cs-band" aria-labelledby="fid-principles">

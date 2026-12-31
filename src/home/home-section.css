@@ -1,0 +1,12 @@
+/* The room every home page section after the hero shares: dark ground, one unit for sizes.
+   --u is one unit of a 1440 x 900 board (390 x 800 on phones), as in the hero. */
+.hs { --u:min(calc(100vw/1440),calc(100svh/900)); --side:clamp(24px,9vw,170px); position:relative; font-family:var(--display); color:#f6fafb; overflow-x:clip; }
+.hs :is(h2,h3,p,dl,dd,dt,blockquote,figure) { margin:0; padding:0; }
+.hs :is(a,button) { color:inherit; font:inherit; background:none; border:0; padding:0; cursor:pointer; }
+.hs :is(a,button):focus-visible { outline:2px solid var(--accent); outline-offset:6px; }
+.hs-title { font-family:var(--headline); font-weight:800; font-synthesis:none; text-transform:uppercase; letter-spacing:0; }
+.studio .hs h2.hs-title { font-size:max(38px,calc(96*var(--u))); line-height:.9; color:#f6fafb; }
+.hs .hs-go { display:inline-flex; align-items:center; gap:10px; min-height:44px; font-size:max(16px,calc(18*var(--u))); font-weight:500; color:var(--accent); }
+.hs .hs-go svg { flex:none; transition:transform .22s cubic-bezier(.23,1,.32,1); }
+@media(hover:hover) and (pointer:fine) { .hs .hs-go:hover svg { transform:translate(4px,-4px); } }
+@media(max-width:760px),(max-width:1024px) and (orientation:portrait) { .hs { --u:min(calc(100vw/390),calc(100svh/800)); --side:6vw; } }

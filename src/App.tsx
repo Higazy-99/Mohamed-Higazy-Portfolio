@@ -4,7 +4,7 @@ import ScrollThread from './ScrollThread';
 import { highlights, WIJHA_PATH, FANID_PATH, FILM_PATH, STC_PATH, BOOKFAIR_PATH } from './selection';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-import { ChevronDown, ArrowLeft, ArrowRight, ArrowUpRight, Download, Menu, Plus, ArrowUp, X } from 'lucide-react';
+import { ChevronDown, ArrowLeft, ArrowRight, ArrowUpRight, Menu, Plus, ArrowUp, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { useMotionAllowed } from './components/mellow/dither-spotlight';
@@ -26,6 +26,7 @@ import './logo-marquee.css';
 import { PracticeShape } from './StudioMotion';
 import GazeHero from './GazeHero';
 import WorkPile from './home/WorkPile';
+import AboutPhone from './home/AboutPhone';
 
 const EMAIL = 'eng.mohamedhigazy@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/mohamedhigazy91/';
@@ -567,24 +568,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
       </dialog>
       <LogoMarquee/>
       <WorkPile openCase={openCase} behance={BEHANCE}/>
-      <section id="about" className="bio">
-        <div data-reveal>
-          <h2><Lettering text="About me"/></h2>
-          <img className="bio-photo" src="/frames/center.webp" loading="lazy" alt=""/>
-          <a href="/cv.pdf?v=3" download>Download resume <Download size={16}/></a>
-        </div>
-        <div data-reveal>
-          <p className="reading">{"I’m Mohamed, a UX Designer based in Giza. I’ve spent over three years designing complex services for government and enterprise teams, from early research to products that went live.".split(' ').map((word, i, words) =>
-            <span key={i} style={{ animationRange: `entry 0% cover ${24 + 34 * i / words.length}%` }}>{word} </span>)}</p>
-          <p>At Tabby, I helped customers resolve payment issues across three countries. That experience shaped the questions I asked at TAM. Where does the next step become unclear? Who takes over when something goes wrong?</p>
-          <p>I use research, service blueprints and interactive prototypes to work through those questions with product and engineering teams.</p>
-          <dl className="track-record" aria-label="Work in numbers">
-            <div><dt>Proofs of concept designed</dt><dd>25+</dd></div>
-            <div><dt>Advanced to live products</dt><dd>5</dd></div>
-            <div><dt>Live products audited</dt><dd>10+</dd></div>
-          </dl>
-        </div>
-      </section>
+      <AboutPhone/>
       <section id="process" className="practice">
         <div className="method-visual">
           <h2 data-reveal><Lettering text="How I work"/></h2>

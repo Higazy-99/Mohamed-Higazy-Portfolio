@@ -1,0 +1,48 @@
+/* About me: the telephone (AboutPhone.tsx, phone.ts). The only light section of the page. */
+.hs.ab { --oy:max(0px,calc((100svh - 900*var(--u))/2)); z-index:3; height:470svh; margin-top:-100svh; background:#e4e7e0; color:#0b0c0d; scroll-margin-top:calc(-1*var(--mobile-nav-offset)); }
+.ab-room { position:sticky; top:0; height:max(540px,100svh); overflow:hidden; background:radial-gradient(ellipse 70% 80% at 66% 38%,#f3f5f0,#e4e7e0 62%,#d5d9d0); }
+.ab canvas { position:absolute; inset:0; width:100%; height:100%; }
+.ab [data-words] { position:absolute; left:var(--side); opacity:0; visibility:hidden; will-change:transform,opacity; }
+.ab-lead, .ab-numbers { z-index:2; }
+.ab .ab-title { white-space:nowrap; font-size:calc(294*var(--u)); line-height:.82; color:#0b0c0d; top:calc(120*var(--u) + var(--oy)); left:calc(var(--side) - 8*var(--u)); }
+.ab-lead { font-size:max(21px,calc(36*var(--u))); line-height:1.22; letter-spacing:-.03em; font-weight:500; text-wrap:pretty; }
+.ab-intro { top:calc(610*var(--u) + var(--oy)); width:calc(590*var(--u)); }
+.ab-tabby { top:calc(300*var(--u) + var(--oy)); width:calc(640*var(--u)); font-size:max(24px,calc(52*var(--u))); line-height:1.14; }
+.ab .ab-ask { top:calc(200*var(--u) + var(--oy)); font-size:calc(140*var(--u)); line-height:.82; }
+.ab-ask span { display:block; white-space:nowrap; }
+.ab-method { top:calc(130*var(--u) + var(--oy)); width:calc(590*var(--u)); font-size:max(21px,calc(40*var(--u))); text-wrap:balance; }
+.ab-numbers { top:calc(690*var(--u) + var(--oy)); right:var(--side); display:flex; align-items:flex-start; gap:calc(60*var(--u)); }
+.ab-numbers dl { display:contents; }
+.ab-numbers dl div { display:flex; flex-direction:column-reverse; justify-content:flex-end; width:calc(200*var(--u)); }
+.ab-numbers dd { font:800 calc(124*var(--u))/.86 var(--headline); font-synthesis:none; }
+.ab .ab-numbers dt { font-size:max(14px,calc(18*var(--u))); line-height:1.3; margin-top:8px; color:#33372f; }
+/* always reachable with a keyboard; its parent keeps it out of sight until the last scene */
+.ab .ab-numbers .hs-go { visibility:visible; margin-left:auto; margin-top:calc(44*var(--u)); font-size:max(16px,calc(19*var(--u))); font-weight:600; color:#0b0c0d; border-bottom:2px solid #0b0c0d; }
+.ab .hs-go:focus-visible { outline-color:currentColor; outline-offset:5px; }
+.ab [data-words][style*="hidden"] .hs-go { pointer-events:none; }
+@media(hover:hover) and (pointer:fine) { .hs.ab .hs-go:hover svg { transform:translateY(4px); } }
+@media(max-width:760px),(max-width:1024px) and (orientation:portrait) {
+  .hs.ab { --oy:max(0px,calc((100svh - 800*var(--u))/2)); }
+  .ab .ab-title { white-space:normal; font-size:calc(130*var(--u)); top:calc(92*var(--u) + var(--oy)); left:calc(var(--side) - 3*var(--u)); }
+  .ab-title span { display:block; }
+  .ab-lead { font-size:max(18px,calc(22*var(--u))); }
+  .ab-intro { top:calc(560*var(--u) + var(--oy)); width:auto; right:var(--side); }
+  .ab-tabby { top:calc(96*var(--u) + var(--oy)); width:auto; right:var(--side); font-size:max(23px,calc(28*var(--u))); }
+  .ab .ab-ask { top:calc(86*var(--u) + var(--oy)); font-size:calc(59*var(--u)); }
+  .ab .ab-ask.is-second { top:calc(500*var(--u) + var(--oy)); }
+  .ab-method { top:calc(92*var(--u) + var(--oy)); width:auto; right:var(--side); font-size:max(21px,calc(26*var(--u))); }
+  .ab-numbers { top:calc(556*var(--u) + var(--oy)); flex-wrap:wrap; gap:calc(16*var(--u)) calc(12*var(--u)); }
+  .ab-numbers dl div { width:27%; }
+  .ab-numbers dl div:first-child { width:34%; }
+  .ab-numbers dd { font-size:calc(60*var(--u)); }
+  .ab .ab-numbers .hs-go { margin:0; }
+}
+/* reduced motion, very low windows, or no scripts: the whole story as one plain column */
+:is(.hs.ab.is-flat, :root:not(.js) .hs.ab) { height:auto; }
+:is(.ab.is-flat, :root:not(.js) .ab) .ab-room { position:static; height:auto; overflow:visible; padding:100px var(--side); }
+:is(.ab.is-flat, :root:not(.js) .ab) canvas { position:relative; height:420px; display:block; margin:0 calc(-1*var(--side)); width:calc(100% + 2*var(--side)); }
+:is(.ab.is-flat, :root:not(.js) .ab) [data-words] { position:static; opacity:1; visibility:visible; margin:0 0 40px; width:auto; }
+:is(.ab.is-flat, :root:not(.js) .ab) .ab-title { white-space:normal; }
+:is(.ab.is-flat, :root:not(.js) .ab) :is(.ab-title,.ab-ask) { font-size:clamp(48px,9vw,130px); }
+:root:not(.js) .hs.ab { margin-top:0; }
+:root:not(.js) .ab canvas { display:none; }

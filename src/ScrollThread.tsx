@@ -41,6 +41,9 @@ export default function ScrollThread() {
       path.setAttribute('d', d);
       length = path.getTotalLength();
       path.style.strokeDasharray = String(length);
+      /* only from How I work down: the pile of cards and the About sheet fill the page to its edges */
+      const process = host.querySelector<HTMLElement>('#process');
+      svg.style.clipPath = process ? `inset(${process.offsetTop}px 0 0 0)` : '';
       paint();
     };
     const observer = new ResizeObserver(resize);

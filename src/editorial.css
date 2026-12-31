@@ -157,7 +157,7 @@ html:has(.screen-detail[open]) { overflow: hidden; }
 .scroll-thread { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: hidden; }
 .scroll-thread path { stroke: #d6ff3c; stroke-width: 1.2; opacity: .4; }
 .scroll-thread circle { fill: #d6ff3c; }
-@media(max-width:760px), (prefers-reduced-motion:reduce) { .scroll-thread { display: none; } }
+@media(max-width:760px), (max-width:1024px) and (orientation:portrait), (prefers-reduced-motion:reduce) { .scroll-thread { display: none; } }
 
 .studio :is(.collection,.bio,.practice,#testimonials) h2 {
   font: 800 clamp(40px,5.1vw,98px)/1 var(--headline);

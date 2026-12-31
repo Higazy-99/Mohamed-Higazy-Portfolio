@@ -62,14 +62,27 @@
   .hw-dots button[aria-current]::before { background:var(--accent); width:26px; }
 }
 
-/* reduced motion, very low windows, or no scripts: all six open, one under another */
-:is(.hw.is-still, :root:not(.js) .hw) { height:auto; }
-:is(.hw.is-still, :root:not(.js) .hw) .hw-room { position:static; height:auto; padding:100px var(--side) 40px; }
-:is(.hw.is-still, :root:not(.js) .hw) .hw-room > * { position:static; }
-:is(.hw.is-still, :root:not(.js) .hw) :is(.hw-drawings,.hw-dots) { display:none; }
-:is(.hw.is-still, :root:not(.js) .hw) .hw-list { width:auto; margin-top:20px; }
-:is(.hw.is-still, :root:not(.js) .hw) .hw-list li { position:static; opacity:1; visibility:visible; transform:none; padding:22px 0; }
-:is(.hw.is-still, :root:not(.js) .hw) .hw-list li > button { color:#f6fafb; font-size:max(24px,calc(44*var(--u))); white-space:normal; cursor:default; }
-:is(.hw.is-still, :root:not(.js) .hw) .hw-body { grid-template-rows:1fr; opacity:1; visibility:visible; }
-:is(.hw.is-still, :root:not(.js) .hw) .hw-own { display:block; width:170px; height:170px; color:var(--accent); margin:12px 0 18px; overflow:visible; }
-:is(.hw.is-still, :root:not(.js) .hw) [data-line] { stroke-dasharray:none; stroke-dashoffset:0; stroke-width:1.5; }
+/* reduced motion or a very low window: all six open, one under another */
+.hw.is-still { height:auto; }
+.hw.is-still .hw-room { position:static; height:auto; padding:100px var(--side) 40px; }
+.hw.is-still .hw-room > * { position:static; }
+.hw.is-still :is(.hw-drawings,.hw-dots) { display:none; }
+.hw.is-still .hw-list { width:auto; margin-top:20px; }
+.hw.is-still .hw-list li { position:static; opacity:1; visibility:visible; transform:none; padding:22px 0; }
+.hw.is-still .hw-list li > button { color:#f6fafb; font-size:max(24px,calc(44*var(--u))); white-space:normal; cursor:default; }
+.hw.is-still .hw-body { grid-template-rows:1fr; opacity:1; visibility:visible; }
+.hw.is-still .hw-own { display:block; width:170px; height:170px; color:var(--accent); margin:12px 0 18px; overflow:visible; }
+.hw.is-still [data-line] { stroke-dasharray:none; stroke-dashoffset:0; stroke-width:1.5; }
+/* the same without scripts */
+@media(scripting:none) {
+  .hs.hw { height:auto; }
+  .hs.hw .hw-room { position:static; height:auto; padding:100px var(--side) 40px; }
+  .hs.hw .hw-room > * { position:static; }
+  .hs.hw :is(.hw-drawings,.hw-dots) { display:none; }
+  .hs.hw .hw-list { width:auto; margin-top:20px; }
+  .hs.hw .hw-list li { position:static; opacity:1; visibility:visible; transform:none; padding:22px 0; }
+  .hs.hw .hw-list li > button { color:#f6fafb; font-size:max(24px,calc(44*var(--u))); white-space:normal; cursor:default; }
+  .hs.hw .hw-body { grid-template-rows:1fr; opacity:1; visibility:visible; }
+  .hs.hw .hw-own { display:block; width:170px; height:170px; color:var(--accent); margin:12px 0 18px; overflow:visible; }
+  .hs.hw [data-line] { stroke-dasharray:none; stroke-dashoffset:0; stroke-width:1.5; }
+}

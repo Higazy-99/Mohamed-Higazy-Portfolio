@@ -90,6 +90,7 @@ export function startPhone(stage: HTMLElement, room: HTMLElement, canvas: HTMLCa
 
   /* ---------- drawing ---------- */
   const paint = (p: number, time: number, fine = false) => {
+    if (!width || !height) return;
     const m = slim.matches, scenes = m ? slimScenes : wideScenes, boardW = m ? 390 : 1440, boardH = m ? 800 : 900, flat = isFlat();
     const [i, j, t] = flat ? [0, 0, 0] : between(p);
     const a = scenes[i], b = scenes[j];

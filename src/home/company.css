@@ -31,9 +31,9 @@
   .co-quotes figure.is-open { outline-color:var(--accent); }
   .co-quotes blockquote { font-size:18px; line-height:1.5; letter-spacing:-.012em; }
   .co-quotes b { display:block; font-size:max(25px,calc(28*var(--u))); line-height:1.2; letter-spacing:-.03em; }
-  .js .co-quotes figure:not(.is-open) .co-rest { display:none; }
+  .co-quotes figure:not(.is-open) .co-rest { display:none; }
   .co-quotes .is-open b { display:inline; font-size:inherit; line-height:inherit; letter-spacing:inherit; }
-  .js .co .co-more { display:inline-flex; align-items:center; min-height:44px; margin-top:8px; font-size:16px; color:var(--accent); }
+  .co .co-more { display:inline-flex; align-items:center; min-height:44px; margin-top:8px; font-size:16px; color:var(--accent); }
   .co-quotes figcaption { display:block; margin-top:30px; }
   .co-quotes figcaption strong { display:block; font-weight:500; font-size:18px; }
   .co-quotes figcaption span { display:block; margin-top:3px; font-size:15px; color:#b4b7b2; }
@@ -41,10 +41,11 @@
   .co > .hs-go { margin:10px 0 0; }
 }
 /* without scripts every voice is in focus, with its name */
-@media(min-width:761px) and (orientation:landscape),(min-width:1025px) {
-  :root:not(.js) .co-quotes { height:auto; }
-  :root:not(.js) .co-quotes figure { position:static; margin:0 auto 60px; transform:none; opacity:1; filter:none; }
-  :root:not(.js) .co-quotes figcaption { display:block; margin-top:16px; color:#b4b7b2; }
-  :root:not(.js) .co-quotes figcaption :is(strong,span) { display:block; }
-  :root:not(.js) .co-names { display:none; }
+@media(scripting:none) { .co .co-quotes figure .co-rest { display:inline; } .hs.co .co-quotes .co-more { display:none; } }
+@media(scripting:none) and (min-width:761px) and (orientation:landscape),(scripting:none) and (min-width:1025px) {
+  .co .co-quotes { height:auto; }
+  .co .co-quotes figure { position:static; margin:0 auto 60px; transform:none; opacity:1; filter:none; }
+  .co .co-quotes figcaption { display:block; margin-top:16px; color:#b4b7b2; }
+  .co .co-quotes figcaption :is(strong,span) { display:block; }
+  .co .co-names { display:none; }
 }

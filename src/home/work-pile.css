@@ -90,10 +90,12 @@
   .pw-card[data-project="fan-id"] .pw-line { font-size:max(16px,calc(18.5*var(--u))); line-height:1.3; }
 }
 /* without scripts the cards simply follow one another */
-:root:not(.js) .pw-run, :root:not(.js) .pw-room { height:auto; }
-:root:not(.js) .pw-room, :root:not(.js) .pw-foot, :root:not(.js) .pw-pile { position:static; }
-:root:not(.js) .pw-room { padding:calc(104*var(--u)) var(--edge) 0; }
-:root:not(.js) .pw-pile { height:auto; }
-:root:not(.js) .pw-card { position:relative; inset:auto; height:calc(700*var(--u)); margin-bottom:24px; transform:none; }
-:root:not(.js) .pw-index { display:none; }
-@media(max-width:760px),(max-width:1024px) and (orientation:portrait) { :root:not(.js) .pw-card { height:calc(606*var(--u)); } }
+@media(scripting:none) {
+  .hs .pw-run, .hs .pw-room { height:auto; }
+  .hs .pw-room, .hs .pw-foot, .hs .pw-pile { position:static; }
+  .hs .pw-room { padding:calc(104*var(--u)) var(--edge) 0; }
+  .hs .pw-pile { height:auto; }
+  .hs .pw-card { position:relative; inset:auto; height:calc(700*var(--u)); margin-bottom:24px; transform:none; }
+  .hs .pw-index { display:none; }
+}
+@media(scripting:none) and (max-width:760px),(scripting:none) and (max-width:1024px) and (orientation:portrait) { .hs .pw-card { height:calc(606*var(--u)); } }

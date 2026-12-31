@@ -9,7 +9,7 @@ import './company.css';
 /* The recommendations word for word. Each is cut around the sentence that stands out; `size` lets a longer one sit smaller. */
 const voices: { name: string; role: string; relation: string; size: number; before?: string; key: string; after?: string }[] = [
   {
-    name: 'Rawan Adel', role: 'Senior Product Designer, TETCO', relation: 'Worked together for nearly three years on POCs, UX audits and design systems', size: 34,
+    name: 'Rawan Adel', role: 'Senior Product Designer, TETCO', relation: 'Worked together for nearly three years on PoCs, UX audits and design systems', size: 34,
     before: "Throughout our collaboration, we worked together across the end-to-end UX process—from analyzing complex problems and identifying usability issues to exploring solutions and translating insights into thoughtful user experiences.",
     key: "Mohamed consistently demonstrated strong UX knowledge, analytical thinking, and the ability to approach challenges from both user and business perspectives.",
   },

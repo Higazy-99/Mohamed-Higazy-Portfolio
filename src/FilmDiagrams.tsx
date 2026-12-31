@@ -472,7 +472,7 @@ export const iaToBe: IaData = {
     { tab: 'Notifications', nodes: [{ t: 'List of notifications', kind: 'section' }] },
     { tab: 'Advanced search', nodes: [] },
     { tab: 'FAQ', nodes: [{ t: 'Advanced search', kind: 'section' }, { t: 'Multi-language support', kind: 'section' }, { t: 'Step-by-step user guide', kind: 'section' }] },
-    { tab: 'Licences and permits', nodes: [{ t: 'Abde\'a platform', kind: 'external' }, { t: 'List of permits', kind: 'section' }, { t: 'Submit requests', kind: 'section' }] },
+    { tab: 'Licenses and permits', nodes: [{ t: 'Abde\'a platform', kind: 'external' }, { t: 'List of permits', kind: 'section' }, { t: 'Submit requests', kind: 'section' }] },
     { tab: 'Service providers', nodes: [{ t: 'Group of companies', kind: 'section' }, { t: 'Advanced search', kind: 'section' }] },
     { tab: 'Filming locations', nodes: [{ t: 'Interactive map', kind: 'section' }, { t: 'Advanced search', kind: 'section' }, { t: 'List of filming locations', kind: 'sub' }, { t: 'Photo gallery', kind: 'section' }, { t: 'Location description and data', kind: 'section' }] },
     { tab: 'Incentive program', nodes: [{ t: 'Daw', kind: 'sub' }, { t: 'List of supported films', kind: 'section' }, { t: 'Services already provided', kind: 'section' }, { t: 'Suggested list of service providers', kind: 'section' }, { t: 'Application form', kind: 'section' }, { t: 'Cash rebate', kind: 'sub' }] },

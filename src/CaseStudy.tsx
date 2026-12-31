@@ -92,7 +92,7 @@ const stages = [
   { title: 'Align with product', text: 'Aligned directly with the product team to understand the concept, scope, and intended role of Wijha before shaping the UX direction.' },
   { title: 'Explicit decision logic', text: 'Reviewed stakeholder questions and operational context to clarify the assignment problem and identify what the experience needed to make explicit.' },
   { title: 'AI-assisted exploration', text: 'Used AI-assisted tools to rapidly explore early structures, interaction directions, and alternative ways to represent the dispatch concept.' },
-  { title: 'Shape the initial concept', text: 'Synthesised the explored directions into a preliminary concept, expressed through four PoC screens rather than a final production design.' },
+  { title: 'Shape the initial concept', text: 'Synthesized the explored directions into a preliminary concept, expressed through four PoC screens rather than a final production design.' },
 ];
 
 const decisions: { icon: LucideIcon; title: string; text: string }[] = [

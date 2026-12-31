@@ -39,7 +39,6 @@ const clients = [
   { name: 'Ministry of Culture', src: '/logos/ministry-of-culture.webp', w: 197, h: 124 },
   { name: 'stc', src: '/logos/stc.svg', w: 1000, h: 500 },
   { name: 'Expo 2030 Riyadh', src: '/logos/expo-2030.webp', w: 80, h: 148 },
-  { name: 'TAM', src: '/logos/tam.webp', w: 230, h: 80 },
   { name: 'Diriyah Company', src: '/logos/diriyah.webp', w: 144, h: 144 },
   { name: 'Golf Saudi', src: '/logos/golf-saudi.webp', w: 163, h: 120 },
   { name: 'Misk Foundation', src: '/logos/misk.webp', w: 230, h: 116 },
@@ -49,7 +48,6 @@ const clients = [
   { name: 'Film Commission', src: '/logos/film-commission.webp', w: 328, h: 66 },
   { name: 'Jameel Finance', src: '/logos/jameel-finance.webp', w: 156, h: 128 },
   { name: 'Hawi', src: '/logos/hawi.webp', w: 339, h: 88 },
-  { name: 'innovaDigits', src: '/logos/innovadigits.webp', w: 414, h: 68 },
 ];
 
 
@@ -621,7 +619,7 @@ function LogoMarquee() {
     </li>)}</ul>;
   return <section className="logo-marquee" aria-labelledby="logo-marquee-title">
     <div className="logo-marquee-head">
-      <h2 id="logo-marquee-title">Teams I’ve worked with</h2>
+      <h2 id="logo-marquee-title">Clients I’ve designed for</h2>
     </div>
     <div className="logo-marquee-viewport"><div className="logo-marquee-track">{row(false)}{row(true)}</div></div>
   </section>;

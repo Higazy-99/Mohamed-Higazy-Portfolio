@@ -29,6 +29,7 @@ import WorkPile from './home/WorkPile';
 import AboutPhone from './home/AboutPhone';
 import HowIWork from './home/HowIWork';
 import Company from './home/Company';
+import ContactOpening from './home/ContactOpening';
 
 const EMAIL = 'eng.mohamedhigazy@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/mohamedhigazy91/';
@@ -451,19 +452,21 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
   );
 }
 
-function HomeFooter() {
+function HomeFooter({ home }: { home: boolean }) {
   return (
     <footer id="contact" className="studio-contact">
-      <div>
-        <h2 data-reveal><Lettering text="Let’s talk."/></h2>
-        <p className="availability">Open to UX roles in Egypt and Saudi Arabia, remote or hybrid.</p>
-        <a href={`mailto:${EMAIL}`}>{EMAIL} <ArrowUpRight/></a>
-      </div>
-      <nav aria-label="Contact links">
-        <a href={LINKEDIN}>LinkedIn <ArrowUpRight/></a>
-        <a href={BEHANCE}>Behance <ArrowUpRight/></a>
-        <a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <ArrowUpRight/></a>
-      </nav>
+      {home ? <ContactOpening email={EMAIL} linkedin={LINKEDIN} behance={BEHANCE}/> : <>
+        <div>
+          <h2 data-reveal><Lettering text="Let’s talk."/></h2>
+          <p className="availability">Open to UX roles in Egypt and Saudi Arabia, remote or hybrid.</p>
+          <a href={`mailto:${EMAIL}`}>{EMAIL} <ArrowUpRight/></a>
+        </div>
+        <nav aria-label="Contact links">
+          <a href={LINKEDIN}>LinkedIn <ArrowUpRight/></a>
+          <a href={BEHANCE}>Behance <ArrowUpRight/></a>
+          <a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <ArrowUpRight/></a>
+        </nav>
+      </>}
       <div className="closing-name" aria-hidden="true">Higazy.</div>
       <div className="signature">
         <a className="wordmark" href="#top" aria-label="Higazy home"><HMark/>IGAZY<span>.</span></a>
@@ -563,7 +566,7 @@ function App({ initialPath }: { initialPath?: string } = {}) {
       ) : (
         <Home navigate={navigate} />
       )}
-      <HomeFooter key={`footer-${path}`}/>
+      <HomeFooter key={`footer-${path}`} home={!isCase}/>
       <Analytics />
       <SpeedInsights />
     </>

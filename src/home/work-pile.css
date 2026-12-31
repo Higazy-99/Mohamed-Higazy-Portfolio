@@ -35,7 +35,7 @@
 /* Wijha's cover is wider than the others: its own wall is carried on above it, so it fills the same height */
 .pw-card[data-project="wijha"] .pw-art { position:absolute; right:0; top:0; bottom:0; width:calc(933*var(--u)); overflow:hidden; background:#08080a; isolation:isolate; }
 .pw-card[data-project="wijha"] .pw-art::after { content:""; position:absolute; z-index:-1; right:0; top:0; bottom:0; width:3%; background:#474a52; }
-.pw-card[data-project="wijha"] .pw-art::before { content:""; position:absolute; left:0; right:0; bottom:calc(552*var(--u) - 2px); height:calc(920*var(--u)); background:url(/case/wijha/cover.webp) 0 0/100% 100%; transform:scaleY(-1); }
+.pw-card[data-project="wijha"] .pw-art::before { content:""; position:absolute; left:0; right:0; bottom:calc(552*var(--u) - 2px); height:calc(920*var(--u)); background:url(/case/wijha/cover.webp?v=2) 0 0/100% 100%; transform:scaleY(-1); }
 .pw-card .wijha-art { position:absolute; right:0; bottom:0; width:calc(933*var(--u)); }
 .pw-card[data-project="wijha"] img { width:100%; height:auto; }
 /* Fan-ID: the pass stands between the two halves of the name */

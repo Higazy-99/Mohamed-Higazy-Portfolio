@@ -138,7 +138,7 @@ export default function WorkPile({ openCase, behance }: { openCase: (event: Mous
                   </h3>
                   <div className="pw-art">{path === WIJHA_PATH
                     /* the small patch puts the product's current name on the laptop screen, as CoverArt.tsx does */
-                    ? <span className="wijha-art" data-art>{picture}<span className="wijha-word" aria-hidden="true"/></span>
+                    ? <span className="wijha-art" data-art>{picture}</span>
                     : picture}</div>
                   <div className="pw-info">
                     <p className="pw-line">{line}</p>

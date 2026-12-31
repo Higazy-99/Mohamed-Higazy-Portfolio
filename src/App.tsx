@@ -513,14 +513,15 @@ function HomeFooter({ home }: { home: boolean }) {
     <footer id="contact" className="studio-contact">
       {home ? <ContactOpening email={EMAIL} linkedin={LINKEDIN} behance={BEHANCE}/> : <>
         <div>
-          <h2 data-reveal><Lettering text="Let’s talk."/></h2>
-          <p className="availability">Open to UX roles in Egypt and Saudi Arabia, remote or hybrid.</p>
-          <a href={`mailto:${EMAIL}`}>{EMAIL} <ArrowUpRight/></a>
+          {/* Arabic letters join, so the Arabic heading is not split into letters */}
+          <h2 data-reveal>{ar ? 'للتواصل' : <Lettering text="Let’s talk."/>}</h2>
+          <p className="availability">{t('Open to UX roles in Egypt and Saudi Arabia, remote or hybrid.', 'متاح لوظائف تجربة المستخدم في مصر والسعودية، عن بُعد أو بنظام هجين.')}</p>
+          <a href={`mailto:${EMAIL}`} dir={ar ? 'ltr' : undefined}>{EMAIL} <ArrowUpRight/></a>
         </div>
-        <nav aria-label="Contact links">
-          <a href={LINKEDIN}>LinkedIn <ArrowUpRight/></a>
-          <a href={BEHANCE}>Behance <ArrowUpRight/></a>
-          <a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <ArrowUpRight/></a>
+        <nav aria-label={t('Contact links', 'روابط التواصل')}>
+          <a href={LINKEDIN}>LinkedIn {ar ? <ArrowUpLeft/> : <ArrowUpRight/>}</a>
+          <a href={BEHANCE}>Behance {ar ? <ArrowUpLeft/> : <ArrowUpRight/>}</a>
+          <a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">{t('Resume', 'السيرة الذاتية')} {ar ? <ArrowUpLeft/> : <ArrowUpRight/>}</a>
         </nav>
       </>}
       <div className="closing-name" aria-hidden="true" dir="ltr" lang="en">Higazy.</div>

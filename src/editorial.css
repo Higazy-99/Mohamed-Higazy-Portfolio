@@ -149,8 +149,6 @@ html:has(.screen-detail[open]) { overflow: hidden; }
 .spot picture { grid-template: minmax(0,1fr) / minmax(0,1fr); }
 .related-project-image[data-project="smart-book-fair"] { --focus:50% 22%; }
 .wijha-art { display:block; position:relative; width:100%; aspect-ratio:1656/980; overflow:hidden; }
-.wijha-word { position:absolute; left:71.93%; top:24.1%; width:1.82%; height:1.93%; background:#056c67; transform:skewY(-6deg); }
-.wijha-word::before { content:''; position:absolute; inset:9% 6%; background:url('/case/wijha/cover.webp') 8.65% 41.15% / 684% auto no-repeat; mix-blend-mode:screen; }
 .cs-cover > .wijha-art { view-transition-name:project-cover; height:100%; width:auto; max-width:100%; }
 #main .cs-hero .cs-cover .wijha-art img, .next-cover .wijha-art img, .related-project-image .wijha-art img, .spot .wijha-art img { display:block; position:static; width:100%; height:auto; max-height:none; object-fit:contain; animation:none; transform:none; }
 .spot .wijha-art { width:min(100%,calc((var(--bar) - 18px) * 1.68)); }

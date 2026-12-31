@@ -104,8 +104,8 @@
 [dir="rtl"] :is(.stc-life li + li, .mk-chain li + li)::before, [dir="rtl"] :is(.bf-phases > li:not(:last-child), .bf-phases ol li:first-child)::after { content:"←"; content:"←" / ""; }
 /* rtl:end:ignore */
 
-/* phones: the case bar holds the language word too, so everything in it is a little tighter */
-@media (max-width: 480px) {
+/* phones and small tablets: the case bar holds the language word too, so everything in it is a little tighter, up to the width where it fits with a margin */
+@media (max-width: 560px) {
   .nav-wrap:has(.nav-lang) .nav-pill { gap: 2px; }
   .nav-wrap .nav-pill:has(.nav-lang) > a { padding-inline: 7px; min-width: 0; }
   .nav-wrap .nav-pill:has(.nav-lang) > a:first-child svg { display: none; }
@@ -144,3 +144,28 @@
 }
 
 @media (max-width:380px) { .gz-top .gz-lang { margin-inline-end:6px; } }
+
+/* rtl:begin:ignore */
+/* Fan-ID card: the name is Latin, so it reads FAN then ID from left to right, with the pass between them and the words under ID, as in English (the Arabic words stay aligned right) */
+[dir="rtl"] .pw-card[data-project="fan-id"] h3 { direction:ltr; }
+@media (min-width:761px) and (orientation:landscape),(min-width:1025px) {
+  [dir="rtl"] .pw-card[data-project="fan-id"] h3 { left:calc(45*var(--u)); right:calc(52*var(--u)); }
+  [dir="rtl"] .pw-card[data-project="fan-id"] img { left:calc(440*var(--u)); right:auto; }
+  [dir="rtl"] .pw-card[data-project="fan-id"] .pw-info { left:calc(910*var(--u)); right:auto; }
+}
+/* rtl:end:ignore */
+
+/* rtl:begin:ignore */
+/* marks drawn over screenshots point at places in the picture, and the pictures are not mirrored, so the marks keep their English geometry */
+[dir="rtl"] .mk-pin { margin: -17px 0 0 -17px; }
+[dir="rtl"] .mk-box .mk-pin { left: 0; right: auto; top: 50%; margin: -17px 0 0 -46px; }
+[dir="rtl"] .fsd-co b { left: -26px; right: auto; }
+/* a cropped screenshot shows the same part of the screen as in English */
+[dir="rtl"] .fs-shots .cs-zoom img, [dir="rtl"] .fk-thumb img { object-position: top left; }
+[dir="rtl"] .mk-frame.is-crop { direction: ltr; }
+[dir="rtl"] .mk-frame.is-crop img { margin-left: -170%; margin-right: 0; }
+@media (max-width: 760px) {
+  [dir="rtl"] .mk-pin { margin: -13px 0 0 -13px; }
+  [dir="rtl"] .mk-box .mk-pin { margin: -11px 0 0 -30px; }
+}
+/* rtl:end:ignore */

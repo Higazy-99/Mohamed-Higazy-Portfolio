@@ -10,6 +10,7 @@ const spreads = {
 const coverVersion: Partial<Record<keyof typeof spreads, string>> = {
   'stc-inspector': '?v=2',
   'film-saudi': '?v=2',
+  wijha: '?v=2',
 };
 
 export default function CaseCover({ project }: { project: keyof typeof spreads }) {

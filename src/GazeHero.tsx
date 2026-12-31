@@ -31,7 +31,7 @@ const SCENES: Record<string, [number, number, number, number]> = {
 /* how far each group drifts, in board units, while it passes */
 const PASS: Record<string, [number, number]> = { name: [0, 150], b1: [0, 70], b2: [0, 70], b3: [0, 70], count: [0, -40], n1: [-200, 40], n2: [0, 40], n3: [200, 40], proto: [0, 40] };
 
-const STORY = ['A request gets stuck.', 'The rules are strict, and nobody knows who takes over.', 'I find that moment in government and enterprise services, and design the way through.'];
+const STORY = ['A request gets stuck.', 'The rules are strict, and nobody knows who takes over.', 'I find that moment in digital products for government and enterprise, and design the way through.'];
 
 const Words = ({ text }: { text: string }) => <>{text.split(' ').map((word, i, all) => <span key={i} data-w="">{word}{i < all.length - 1 && ' '}</span>)}</>;
 
@@ -137,7 +137,7 @@ export default function GazeHero({ openMenu, linkedin, behance }: { openMenu: ()
       <div className="gz-scene gz-name" data-s="name">
         <p className="role" data-w="">UX designer</p>
         <h1 id="intro-title"><span data-w="">Mohamed</span> <span data-w="">Higazy<b>.</b></span></h1>
-        <p className="line" data-w="">I used to help customers when services went wrong. <br/>Now I design services so less goes wrong.</p>
+        <p className="line" data-w="">Customer experience showed me what goes wrong. <br/>Now I design digital products so less does.</p>
       </div>
       {STORY.map((line, i) => <p key={i} className="gz-scene gz-say" data-s={'b'+(i + 1)}><span><Words text={line}/></span></p>)}
       <p className="gz-scene gz-count role" data-s="count" aria-hidden="true"><span data-w="">My work in numbers</span></p>
@@ -145,12 +145,12 @@ export default function GazeHero({ openMenu, linkedin, behance }: { openMenu: ()
       <p className="gz-scene gz-n n2" data-s="n2" aria-hidden="true"><strong data-w="">12+</strong><span data-w="">Clients served</span></p>
       <p className="gz-scene gz-n n3" data-s="n3" aria-hidden="true"><strong data-w="">10+</strong><span data-w="">UX audits</span></p>
       <div className="gz-scene gz-proto" data-s="proto" aria-hidden="true">
-        <p className="role" data-w="">Digital products and services</p>
+        <p className="role" data-w="">Apps and digital platforms</p>
         <p className="big"><span><Words text="From concept"/></span>{' '}<span><Words text="to live product."/></span></p>
         <div className="gz-desk" data-w=""><Concept/></div>
       </div>
 
-      <p className="gz-read">My work in numbers: 25+ proofs of concept, 12+ clients served, 10+ UX audits. Digital products and services: from concept to live product.</p>
+      <p className="gz-read">My work in numbers: 25+ proofs of concept, 12+ clients served, 10+ UX audits. Apps and digital platforms: from concept to live product.</p>
       <div className="gz-man"><div>
         <img src="/gaze/rest.webp" width={1181} height={911} alt="Portrait of Mohamed Higazy" fetchPriority="high" draggable={false}/>
       </div></div>

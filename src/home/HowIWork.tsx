@@ -12,7 +12,7 @@ const skills = [
   { name: 'Research & benchmarking', path: FANID_PATH, text: <>How do others already handle it? For <span className="hw-keep">Fan-ID</span>, that meant comparing tickets, identity checks and transport across four tournaments.</> },
   { name: 'Journey mapping & service design', path: BOOKFAIR_PATH, text: 'What the visitor needs, next to the work behind the scenes. At the book fair, a visitor’s route met live crowd information for organizers.' },
   { name: 'Workflow design', path: STC_PATH, text: 'Business requirements become user stories and workflows. For STC: 44 user stories, two roles, and one ticket mapped across 15 screens.' },
-  { name: 'UX audits', path: FILM_PATH, text: 'Follow one task across the service, rate what blocks it, then propose the fix. For Film Saudi, four high-severity issues shaped the first recommendations.' },
+  { name: 'UX audits', path: FILM_PATH, text: 'Follow one task across the product, rate what blocks it, then propose the fix. For Film Saudi, four high-severity issues shaped the first recommendations.' },
   { name: 'Concept design', path: WIJHA_PATH, text: 'An early idea becomes something a client can react to. For Wijha, a dispatch engine idea became four PoC screens.' },
   { name: 'AI-assisted prototyping', path: '', text: 'Proofs of concept become interactive prototypes with AI-assisted coding, so a flow can be tried and changed before handoff.' },
 ];

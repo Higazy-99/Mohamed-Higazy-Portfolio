@@ -3,7 +3,7 @@ import { startPhone } from './phone';
 import './home-section.css';
 import './about-phone.css';
 
-const intro = 'I’m Mohamed, a UX Designer based in Giza. I’ve spent over three years designing complex services for government and enterprise teams, from early research to products that went live.';
+const intro = 'I’m Mohamed, a UX Designer based in Giza. I’ve spent over three years designing complex digital products for government and enterprise teams, from early research to products that went live.';
 const tabby = 'At Tabby, I helped customers resolve payment issues across three countries. That experience shaped the questions I asked at TAM.';
 const method = 'I use research, service blueprints and interactive prototypes to work through those questions with product and engineering teams.';
 const numbers = [['Proofs of concept designed', '25+'], ['Advanced to live products', '5'], ['Live products audited', '10+']];

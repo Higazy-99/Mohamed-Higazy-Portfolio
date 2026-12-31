@@ -103,7 +103,7 @@ export default function CaseJourney({ project }: { project: keyof typeof tours }
               dialog.showModal();
               dialog.scrollTop = 0;
             }}>
-              <img src={`/case/${project}/${file}.webp${file === 'phone-booking' ? '?v=2' : ''}`} alt={alt} loading="lazy"/>
+              <img src={`/case/${project}/${file}.webp${file === 'phone-booking' || file === 'phone-home' ? '?v=2' : ''}`} alt={alt} loading="lazy"/>
               <span aria-hidden="true"><Expand size={20}/></span>
             </button>}</div>
         </figure>)}

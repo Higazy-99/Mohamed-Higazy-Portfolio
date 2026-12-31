@@ -17,7 +17,7 @@ export default function CaseCover({ project }: { project: keyof typeof spreads }
   return <div className="cs-cover" data-spread={project}>
     <CoverArt src={`/case/${project}/cover.webp${coverVersion[project] ?? ''}`} priority/>
     {images.length > 0 && <div className="spread-screens" aria-hidden="true">
-      {images.map(file => <img key={file} src={`/case/${project}/${file}.webp`} alt=""/>)}
+      {images.map(file => <img key={file} src={`/case/${project}/${file}.webp${file === 'phone-home' ? '?v=2' : ''}`} alt=""/>)}
     </div>}
   </div>;
 }

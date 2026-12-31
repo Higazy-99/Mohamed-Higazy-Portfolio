@@ -1,10 +1,10 @@
 import { Lettering } from './Signal';
 import Opening, { markVisit } from './Opening';
 import ScrollThread from './ScrollThread';
-import { highlights, WIJHA_PATH, FANID_PATH, FILM_PATH, STC_PATH, BOOKFAIR_PATH } from './selection';
+import { WIJHA_PATH, FANID_PATH, FILM_PATH, STC_PATH, BOOKFAIR_PATH } from './selection';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-import { ChevronDown, ArrowLeft, ArrowRight, ArrowUpRight, Menu, Plus, ArrowUp, X } from 'lucide-react';
+import { ChevronDown, ArrowLeft, ArrowRight, ArrowUpRight, Menu, ArrowUp, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { useMotionAllowed } from './components/mellow/dither-spotlight';
@@ -23,10 +23,11 @@ import './studio.css';
 import './journey.css';
 import './editorial.css';
 import './logo-marquee.css';
-import { PracticeShape } from './StudioMotion';
+import './studio-motion.css';
 import GazeHero from './GazeHero';
 import WorkPile from './home/WorkPile';
 import AboutPhone from './home/AboutPhone';
+import HowIWork from './home/HowIWork';
 
 const EMAIL = 'eng.mohamedhigazy@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/mohamedhigazy91/';
@@ -471,17 +472,6 @@ function useRoute(initialPath?: string) {
   return [path, navigate] as const;
 }
 
-const practice = [
-  {name: 'Research & benchmarking', path: FANID_PATH, text: 'I compare how existing products handle a task. For Fan-ID, I looked at how tickets, identity checks and transport worked together across four tournaments.'},
-  {name: 'Journey mapping & service design', path: BOOKFAIR_PATH, text: 'I map what a visitor needs alongside the work behind the scenes. At the book fair, that meant connecting a visitor’s route with live crowd information for organizers.'},
-  {name: 'Workflow design', path: STC_PATH, text: 'I turn business requirements into user stories and workflows. For STC, I wrote 44 user stories for two roles, inspector and admin, and mapped how one ticket moves between them across 15 screens.'},
-  {name: 'UX audits', path: FILM_PATH, text: 'I trace a task across the service, rate blockers by severity and propose fixes. For Film Saudi, four high-severity issues shaped the first round of recommendations.'},
-  {name: 'Concept design', path: WIJHA_PATH, text: 'I shape early product and service ideas into concepts and PoC screens a client can react to. For Wijha, a dispatch engine idea became four PoC screens.'},
-  {name: 'AI-assisted prototyping', path: '', text: 'I turn proofs of concept into interactive prototypes with AI-assisted coding. I can try a flow, change how it responds to input and review the next version before handoff.'},
-];
-
-type OpenCase = (event: React.MouseEvent<HTMLAnchorElement>) => void;
-
 /* One list for the header, the floating bar and the drawer, in the order the sections appear on the page. */
 const homeSections = [
   { id: 'work', label: 'Work' },
@@ -539,7 +529,6 @@ function LogoMarquee() {
 }
 
 function Home({ navigate }: { navigate: (path: string) => void }) {
-  const [method, setMethod] = useState(0);
   const menu = useRef<HTMLDialogElement>(null);
   const openCase = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -569,20 +558,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
       <LogoMarquee/>
       <WorkPile openCase={openCase} behance={BEHANCE}/>
       <AboutPhone/>
-      <section id="process" className="practice">
-        <div className="method-visual">
-          <h2 data-reveal><Lettering text="How I work"/></h2>
-          <PracticeShape index={method}/>
-        </div>
-        <div data-reveal>
-          {practice.map(({ name, text, path }, i) =>
-            <details name="practice" key={name} open={i === method} onToggle={event => { if (event.currentTarget.open) setMethod(i); }}>
-              <summary>{name} <Plus/></summary>
-              <p>{text}</p>
-              {path && <a href={path} onClick={openCase}>Explore {highlights.find(item => item.path === path)?.title} <ArrowUpRight size={17}/></a>}
-            </details>)}
-        </div>
-      </section>
+      <HowIWork openCase={openCase}/>
       <section id="testimonials" aria-labelledby="testimonials-title">
         <Testimonials/>
       </section>

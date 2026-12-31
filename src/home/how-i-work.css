@@ -1,0 +1,75 @@
+/* How I work (HowIWork.tsx): six skills, one open at a time, each with its live drawing. */
+.hw { height:330svh; scroll-margin-top:calc(-1*var(--mobile-nav-offset)); }
+.hw-room { position:sticky; top:0; height:max(560px,100svh); overflow:hidden; --oy:max(0px,calc((100svh - 900*var(--u))/2)); }
+.hw-room > * { position:absolute; }
+.hw h2 { left:var(--side); top:calc(124*var(--u) + var(--oy)); }
+.hw-list { left:var(--side); top:calc(262*var(--u) + var(--oy)); width:calc(740*var(--u)); z-index:2; }
+.hw-list li > button { display:block; text-align:left; padding:calc(11*var(--u)) 0; font-size:calc(44*var(--u)); line-height:1.1; letter-spacing:-.035em; font-weight:500; color:#777b7c; transition:color .4s; white-space:nowrap; }
+.hw-list li > button:hover { color:#c9ccc7; }
+.hw-list li.is-on > button { color:#f6fafb; }
+.hw-body { display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden; transition:grid-template-rows .55s cubic-bezier(.3,.7,.15,1),opacity .4s,visibility .4s; }
+.hw-body > div { overflow:hidden; }
+.hw-list li.is-on .hw-body { grid-template-rows:1fr; opacity:1; visibility:visible; }
+.hw .hw-body p { font-size:max(17px,calc(25*var(--u))); line-height:1.4; letter-spacing:-.015em; color:#d9dbd6; max-width:calc(650*var(--u)); padding-top:calc(2*var(--u)); }
+.hw-keep { white-space:nowrap; }
+.hw-body .hs-go { margin:calc(6*var(--u)) 0 calc(12*var(--u)); }
+.hw-own, .hw-dots { display:none; }
+
+.hw-drawings { right:calc(var(--side) - 40*var(--u)); top:calc(170*var(--u) + var(--oy)); width:calc(560*var(--u)); height:calc(560*var(--u)); }
+.hw-drawings svg { position:absolute; inset:0; width:100%; height:100%; color:var(--accent); overflow:visible; opacity:0; transform:scale(.72); transition:opacity .45s,transform .8s cubic-bezier(.3,.7,.15,1),filter .6s; }
+.hw-drawings svg.is-past { transform:scale(1.5); filter:blur(14px); }
+.hw-drawings svg.is-on { opacity:1; transform:scale(var(--z,1)); transition:opacity .45s,transform .35s ease-out,filter .3s; }
+.hw [data-line] { stroke-width:.75; stroke-dasharray:1.02 1.02; stroke-dashoffset:1.02; }
+.hw [data-line][stroke-width] { stroke-width:1.7; }
+.hw svg.is-on [data-line] { animation:hw-draw 1s cubic-bezier(.5,.05,.2,1) forwards; animation-delay:calc(var(--i)*80ms); }
+@keyframes hw-draw { to { stroke-dashoffset:0; } }
+
+/* drawn once, then alive: the motion each drawing has always had on the site */
+.hw svg.is-alive [data-line]:not(.hw-check) { stroke-dasharray:none; stroke-dashoffset:0; animation:none; }
+.hw-drawings svg :is(g,circle,rect) { transform-box:fill-box; transform-origin:center; }
+@media(prefers-reduced-motion:no-preference) {
+  .hw svg.is-alive .hw-ring[data-line]:not(.hw-check) { animation:hw-ring 3.4s ease-in-out calc(var(--n)*.6s) infinite; }
+  .hw svg.is-alive .hw-turn { animation:hw-turn 12s ease-in-out infinite; }
+  .hw svg.is-alive .hw-float { animation:hw-float 6s ease-in-out infinite; }
+  .hw svg.is-alive .hw-cell[data-line]:not(.hw-check) { animation:hw-cell 3.5s ease-in-out calc(var(--n)*.47s) infinite; }
+  .hw svg.is-alive .hw-block { animation:hw-block 5.4s cubic-bezier(.2,.7,.2,1) calc(var(--n)*.32s) infinite; }
+  .hw svg.is-alive .hw-check[data-line] { stroke-dashoffset:0; animation:hw-check 3.5s ease-in-out infinite; }
+  .hw svg.is-alive .hw-check.is-slow { animation-duration:4.5s; }
+  .hw.is-away svg.is-alive * { animation-play-state:paused !important; }
+}
+@keyframes hw-ring { 0%,100% { scale:1; opacity:1; } 30% { scale:1.08; opacity:1; } 72% { scale:.88; opacity:.48; } }
+@keyframes hw-turn { 0%,100% { rotate:0deg; } 27% { rotate:14deg; } 77% { rotate:-12deg; } }
+@keyframes hw-float { 0%,100% { translate:0 0; } 25% { translate:0 7px; } 75% { translate:0 -7px; } }
+@keyframes hw-cell { 0%,65%,100% { scale:1; fill:#d6ff3c00; } 32% { scale:.84; fill:#d6ff3c30; } }
+@keyframes hw-check { 0%,25% { stroke-dashoffset:0; } 52% { stroke-dashoffset:-1.02; } 52.01% { stroke-dashoffset:1.02; } 100% { stroke-dashoffset:0; } }
+@keyframes hw-block { 0%,40% { opacity:1; translate:0 0; } 50% { opacity:0; translate:0 0; } 50.01%,54% { opacity:0; translate:0 -60px; } 64% { opacity:1; translate:0 4px; } 68%,100% { opacity:1; translate:0 0; } }
+
+@media(max-width:760px),(max-width:1024px) and (orientation:portrait) {
+  .hw-room { --oy:max(0px,calc((100svh - 800*var(--u))/2)); }
+  .studio .hw h2.hs-title { font-size:max(44px,calc(56*var(--u))); top:calc(84*var(--u) + var(--oy)); }
+  .hw-drawings { width:calc(270*var(--u)); height:calc(270*var(--u)); left:50%; right:auto; margin-left:calc(-135*var(--u)); top:calc(158*var(--u) + var(--oy)); }
+  .hw [data-line] { stroke-width:1.1; }
+  .hw [data-line][stroke-width] { stroke-width:2.6; }
+  .hw-list { top:calc(452*var(--u) + var(--oy)); width:auto; right:var(--side); }
+  .hw-list li { position:absolute; inset:0 0 auto; opacity:0; visibility:hidden; transform:translateY(18px); transition:.45s; }
+  .hw-list li.is-on { opacity:1; visibility:visible; transform:none; }
+  .hw-list li > button { font-size:max(26px,calc(32*var(--u))); white-space:normal; padding:0 0 8px; }
+  .hw .hw-body p { font-size:max(16px,calc(18*var(--u))); line-height:1.45; }
+  .hw-body .hs-go { margin:4px 0 0; }
+  .hw-dots { display:flex; left:50%; transform:translateX(-50%); bottom:calc(14*var(--u)); }
+  .hw-dots button { width:40px; height:44px; display:grid; place-items:center; }
+  .hw-dots button::before { content:""; width:14px; height:2px; background:#6d7172; transition:.3s; }
+  .hw-dots button[aria-current]::before { background:var(--accent); width:26px; }
+}
+
+/* reduced motion, very low windows, or no scripts: all six open, one under another */
+:is(.hw.is-still, :root:not(.js) .hw) { height:auto; }
+:is(.hw.is-still, :root:not(.js) .hw) .hw-room { position:static; height:auto; padding:100px var(--side) 40px; }
+:is(.hw.is-still, :root:not(.js) .hw) .hw-room > * { position:static; }
+:is(.hw.is-still, :root:not(.js) .hw) :is(.hw-drawings,.hw-dots) { display:none; }
+:is(.hw.is-still, :root:not(.js) .hw) .hw-list { width:auto; margin-top:20px; }
+:is(.hw.is-still, :root:not(.js) .hw) .hw-list li { position:static; opacity:1; visibility:visible; transform:none; padding:22px 0; }
+:is(.hw.is-still, :root:not(.js) .hw) .hw-list li > button { color:#f6fafb; font-size:max(24px,calc(44*var(--u))); white-space:normal; cursor:default; }
+:is(.hw.is-still, :root:not(.js) .hw) .hw-body { grid-template-rows:1fr; opacity:1; visibility:visible; }
+:is(.hw.is-still, :root:not(.js) .hw) .hw-own { display:block; width:170px; height:170px; color:var(--accent); margin:12px 0 18px; overflow:visible; }
+:is(.hw.is-still, :root:not(.js) .hw) [data-line] { stroke-dasharray:none; stroke-dashoffset:0; stroke-width:1.5; }

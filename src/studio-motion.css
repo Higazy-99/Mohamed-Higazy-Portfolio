@@ -4,24 +4,11 @@
 .sky-lines { fill:var(--accent); opacity:calc(.25 + .65 * var(--swap)); }
 .sky-lines path { fill:none; stroke:#d6ff3c99; stroke-dasharray:1; stroke-dashoffset:calc(1 - var(--zoom-step)); }
 .hero-proof { display:none; }
-.practice-shape { display:block; width:clamp(155px,16vw,270px); margin:40px auto 0 0; color:var(--accent); }
-.practice details[open] summary { color:var(--accent); }
-.practice-shape g,.practice-shape circle,.practice-shape rect { transform-box:fill-box; transform-origin:center; }
 @media(prefers-reduced-motion:no-preference) {
   .night-sky > g:not(.sky-lines) { animation:twinkle 4.7s ease-in-out alternate infinite; scale:calc(1 + var(--zoom-step)*.07); }
   .night-sky > g:nth-child(2) { animation-delay:-3s; translate:0 calc(-22px * var(--zoom-step)); }
   .night-sky > g:nth-child(3) { animation-delay:-1.5s; translate:0 calc(-48px * var(--zoom-step)); }
-  .practice-shape { animation:shape-in .5s var(--ease) both; }
-  .pulse-ring { animation:radar 3.4s ease-in-out infinite; }
-  .box-turn { animation:tilt-box 6s ease-in-out infinite alternate; }
-  .inner-box { animation:float-box 3s ease-in-out infinite alternate; }
-  .flow-cell { animation:grid-breathe 3.5s ease-in-out infinite; }
-  .fold-mark { animation:float-box 3s ease-in-out infinite alternate; }
-  .check-line { stroke-dasharray:1; animation:draw-check 3.5s ease-in-out infinite; }
-  .build-piece { animation:build-in 5.4s cubic-bezier(.2,.7,.2,1) infinite both; }
 }
-/* Concept design: six blocks drop one by one and stack into a pyramid, hold, then clear and start again. */
-@keyframes build-in { 0%,4% { opacity:0; translate:0 -60px; } 14% { opacity:1; translate:0 4px; } 18%,80% { opacity:1; translate:0 0; } 90%,100% { opacity:0; translate:0 0; } }
 @media(prefers-reduced-motion:no-preference) and (min-width:1025px) and (min-height:680px),
 (prefers-reduced-motion:no-preference) and (max-width:760px) and (min-height:740px) {
   .hero-sequence { height:242svh; }
@@ -35,9 +22,6 @@
   .scene .pitch { translate:0 calc(-18px * var(--zoom-step)); }
 }
 @media(max-width:760px), (max-width:1024px) and (orientation:portrait) {
-  .method-visual { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; }
-  .practice-shape { width:116px; margin:14px auto 0; }
-  .method-visual h2 { width:100%; }
   .night-sky { opacity:.46; }
 }
 @media(max-width:760px) and (min-height:740px) and (prefers-reduced-motion:no-preference) {
@@ -50,12 +34,6 @@
   .scene .pitch { translate:none; }
 }
 @keyframes twinkle { from {opacity:.35} to {opacity:1} }
-@keyframes shape-in { from {opacity:0; translate:0 12px; scale:.9} to {opacity:1; translate:0; scale:1} }
-@keyframes radar { 0%,100% {scale:.88; opacity:.48} 50% {scale:1.08; opacity:1} }
-@keyframes tilt-box { from {rotate:-12deg} to {rotate:14deg} }
-@keyframes float-box { from {transform:translateY(-7px)} to {transform:translateY(7px)} }
-@keyframes grid-breathe { 0%,65%,100% {scale:1;fill:#d6ff3c00} 32% {scale:.84;fill:#d6ff3c30} }
-@keyframes draw-check { 0% {stroke-dashoffset:1} 45%,70% {stroke-dashoffset:0} 100% {stroke-dashoffset:-1} }
 
 .hero-sequence { --lab:0; }
 .orbit { position:absolute; left:49.5%; top:47%; width:min(35vw,55svh); translate:-50% -50%;  color:#cad7ac66; pointer-events:none; mask-image:linear-gradient(black 60%,transparent 85%),linear-gradient(90deg,black 19%,transparent 28% 72%,black 81%); mask-composite:intersect; }
@@ -64,7 +42,6 @@
 .orbit-wheel > circle:first-child { opacity:.55; }
 .hero-lab { display:none; }
 .letter-word,.letter-word > span { display:inline-block; }
-.practice details p:last-child { padding-bottom:24px; }
 .journey-index button span { display:none; }
 @media(min-width:1160px) {
   .journey-index button { width:auto; padding:0 16px; border-radius:var(--btn-radius); font-size:13px; transition:background .25s,color .25s; }
@@ -97,7 +74,6 @@
 @media(prefers-reduced-motion:no-preference) {
   .orbit-wheel { animation:orbit-turn 48s linear infinite; }
   .orbit-inner { animation:orbit-turn 36s linear infinite reverse; }
-  .code-path { stroke-dasharray:1; animation:draw-check 4.5s ease-in-out infinite; }
   .journey.is-pinned figure[data-active=true] figcaption h3 { animation:lift-mask .46s var(--ease) both; }
   .journey.is-pinned figure[data-active=true] figcaption p { animation:enter .48s .07s var(--ease) both; }
   .journey.is-pinned figure[data-active] > div { transform:translate3d(calc(min(var(--offset),0) * 15%),0,0) scale(calc(.92 + var(--presence) * .08)); }
@@ -108,13 +84,12 @@
     /* the letters settle while the heading is still well inside the screen, so the footer heading never stays mid-move over the line below */
     .letter-word > span { animation:gather linear both; animation-timeline:view(); animation-range:entry 0% cover 35%; }
     .letter-word > span:nth-child(even) { --lift:-.65em; }
-    .studio .track-record div,.practice details, .studio .bio p + p,.quotes blockquote,.studio-contact nav a,
+    .studio-contact nav a,
     .case-page .cs-section :is(.cs-panel,.cs-screen,.cs-left > header,.cs-right > figure,.cs-stats,.stc-stats,.fid-stats),
     .case-page .cs-section > header h2,.case-page .related-work-grid li {
       animation:rise-section linear both; animation-timeline:view(); animation-range:entry 0% cover 23%;
     }
-    .practice details:nth-child(even),.studio .track-record div:nth-child(2) { animation-range:entry 0% cover 30%; }
-    .studio .bio-photo,.case-page .cs-section .cs-screen img,.case-page .cs-section .zoomable img,.closing-name {
+    .case-page .cs-section .cs-screen img,.case-page .cs-section .zoomable img,.closing-name {
       animation:expand-view linear both; animation-timeline:view(); animation-range:entry 0% cover 38%;
     }
     .case-page .cs-section > .cs-two { border-image:linear-gradient(90deg,#d6ff3c,transparent 65%) 1; }
@@ -159,4 +134,4 @@
 .case-page .related-project-image .cover-hint { position:absolute; inset:auto 12px 12px; background:#101112ed; color:white; font:500 15px/1.4 'DM Sans',sans-serif; padding:14px; border-radius:var(--btn-radius); opacity:0; transform:translateY(10px); transition:opacity .3s,transform .35s var(--ease); }
 .case-page .related-project:is(:hover,:focus-visible) .cover-hint { opacity:1; transform:none; }
 @media(prefers-reduced-motion:reduce) { .case-page .related-project-image .cover-hint { transition:none; } }
-@media(max-width:380px) { .stage .strip { padding-right:44px; } .stage .pager button { width:34px; height:34px; } .stage .spot strong svg { display:none; } }
+@media(max-width:380px) { .stage .strip { padding-right:44px; } .stage .spot strong svg { display:none; } }

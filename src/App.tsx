@@ -1,14 +1,12 @@
 import { Lettering } from './Signal';
 import Opening, { markVisit } from './Opening';
-import CoverArt from './CoverArt';
 import ScrollThread from './ScrollThread';
 import { highlights, WIJHA_PATH, FANID_PATH, FILM_PATH, STC_PATH, BOOKFAIR_PATH } from './selection';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { ChevronDown, ArrowLeft, ArrowRight, ArrowUpRight, Download, Menu, Plus, ArrowUp, X } from 'lucide-react';
-import { useEffect, useLayoutEffect, useId, useRef, useState, type RefObject } from 'react';
+import { useEffect, useId, useRef, useState, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
-import projects from './projects.json';
 import { useMotionAllowed } from './components/mellow/dither-spotlight';
 import CaseStudy from './CaseStudy';
 import { HMark } from './HMark';
@@ -27,6 +25,7 @@ import './editorial.css';
 import './logo-marquee.css';
 import { PracticeShape } from './StudioMotion';
 import GazeHero from './GazeHero';
+import WorkPile from './home/WorkPile';
 
 const EMAIL = 'eng.mohamedhigazy@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/mohamedhigazy91/';
@@ -471,14 +470,6 @@ function useRoute(initialPath?: string) {
   return [path, navigate] as const;
 }
 
-const stories: Record<string, string> = {
-  [STC_PATH]: 'I mapped how a field inspector and an admin share one ticket, from assignment to the final report.',
-  [FANID_PATH]: 'I compared four tournaments to design a fan journey from registration to the stadium gate.',
-  [FILM_PATH]: 'I traced where filmmakers get stuck across three platforms and prioritized ten usability findings.',
-  [WIJHA_PATH]: 'I explored how supervisors could review an AI recommendation before assigning work.',
-  [BOOKFAIR_PATH]: 'I connected visitor wayfinding and signing queues with the organizer’s view of crowd levels.',
-};
-
 const practice = [
   {name: 'Research & benchmarking', path: FANID_PATH, text: 'I compare how existing products handle a task. For Fan-ID, I looked at how tickets, identity checks and transport worked together across four tournaments.'},
   {name: 'Journey mapping & service design', path: BOOKFAIR_PATH, text: 'I map what a visitor needs alongside the work behind the scenes. At the book fair, that meant connecting a visitor’s route with live crowd information for organizers.'},
@@ -489,85 +480,6 @@ const practice = [
 ];
 
 type OpenCase = (event: React.MouseEvent<HTMLAnchorElement>) => void;
-
-function WorkGallery({ openCase }: { openCase: OpenCase }) {
-  const track = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const [pinned, setPinned] = useState(false);
-  const count = highlights.length;
-  useEffect(() => { if (pinned) window.dispatchEvent(new Event('portfolio-step')); }, [active,pinned]);
-  useLayoutEffect(() => {
-    /* Phones (720px wide or less) get the five projects stacked, with their status, instead of a pinned scroll. */
-    const query = matchMedia('(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference), (min-width: 721px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)');
-    const sync = () => setPinned(query.matches);
-    sync();
-    query.addEventListener('change', sync);
-    return () => query.removeEventListener('change', sync);
-  }, []);
-  useLayoutEffect(() => {
-    const node = track.current;
-    if (!pinned || !node) return;
-    const cards = node.querySelectorAll<HTMLElement>('.slide');
-    const update = () => {
-      const distance = node.offsetHeight - node.firstElementChild!.clientHeight;
-      const progress = -node.getBoundingClientRect().top / Math.max(1, distance);
-      const position = Math.max(0, Math.min(1, progress)) * count;
-      setActive(Math.min(count - 1, Math.floor(position)));
-      node.style.setProperty('--fraction', String(position / count));
-      cards.forEach((card, i) => {
-        const offset = i + .5 - Math.max(.5, Math.min(count - .5, position));
-        card.style.setProperty('--presence', String(Math.max(0, Math.min(1, (.7 - Math.abs(offset)) / .4))));
-        card.style.setProperty('--reveal', String(Math.max(0, Math.min(1, (offset - .3) / .4))));
-        card.style.setProperty('--fade', String(Math.min(1, Math.abs(offset))));
-      });
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
-  }, [pinned, count]);
-
-  function jump(i: number) {
-    const node = track.current!;
-    const start = window.scrollY + node.getBoundingClientRect().top;
-    window.scrollTo({top: start + (node.offsetHeight - node.firstElementChild!.clientHeight) * (i + .5) / count, behavior: 'smooth'});
-  }
-
-  return (
-    <div ref={track} className={pinned ? 'work-track pinned' : 'work-track'} style={pinned ? {height: (100 + count * 70) + 'svh'} : undefined}>
-      <div className="gallery-frame">
-        <div className="gallery-heading">
-          <h2>Selected work</h2>
-          <span>{pinned && <b>0{active+1} / </b>}0{count}{!pinned && ' projects'}</span>
-        </div>
-        <div className="slides">
-          {highlights.map(({ project, title, detail, path }, i) =>
-            <a className="slide" key={path} href={path} onClick={openCase} inert={pinned && active !== i}>
-              <div className="artwork" style={{backgroundImage: `url(${project.cover})`}} data-project={path.split("/").pop()}>
-                <CoverArt src={project.cover}/>
-              </div>
-              <div className="story">
-                <small>{detail}</small>
-                <h3>{title}</h3>
-                <p>{stories[path]}</p>
-                <span>{project.preview?.facts.find(([label]) => label === 'Status')?.[1]}</span>
-                <strong>View case study <ArrowUpRight size={19}/></strong>
-              </div>
-            </a>)}
-        </div>
-        {pinned && <div className="chapters">
-          {highlights.map(({ title }, i) =>
-            <button key={title} aria-pressed={i === active} aria-label={title} onClick={() => jump(i)}>0{i+1}<span> &nbsp; {title}</span></button>)}
-        </div>}
-      </div>
-      {/* Snap points, one per project, at the scroll position where that project is fully in view (the same spot jump() uses). */}
-      {pinned && highlights.map(({ path }, i) => <span key={path} className="snap-mark" aria-hidden="true" style={{top: `calc((100% - 100svh) * ${(i + .5) / count})`}}/>)}
-    </div>
-  );
-}
 
 /* One list for the header, the floating bar and the drawer, in the order the sections appear on the page. */
 const homeSections = [
@@ -632,7 +544,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const to = event.currentTarget.pathname;
-    const art = event.currentTarget.querySelector<HTMLElement>('.artwork, picture');
+    const art = event.currentTarget.closest('[data-project]')?.querySelector<HTMLElement>('[data-art]');
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       navigate(to);
       return;
@@ -654,15 +566,7 @@ function Home({ navigate }: { navigate: (path: string) => void }) {
         <nav>{links}<a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a></nav>
       </dialog>
       <LogoMarquee/>
-      <section id="work" className="collection">
-        <WorkGallery openCase={openCase}/>
-        <details className="archive"><summary>More work on Behance <Plus/></summary>
-          {projects.filter(project => project.url.startsWith('https')).map(project =>
-            <a key={project.id} href={project.url} target="_blank" rel="noreferrer">
-              {project.title}<img loading="lazy" src={`/archive/${project.id}.webp`} alt=""/><ArrowUpRight/>
-            </a>)}
-        </details>
-      </section>
+      <WorkPile openCase={openCase} behance={BEHANCE}/>
       <section id="about" className="bio">
         <div data-reveal>
           <h2><Lettering text="About me"/></h2>

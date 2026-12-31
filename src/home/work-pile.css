@@ -1,0 +1,99 @@
+/* Selected work: a pile of five cards, laid by the scroll (WorkPile.tsx). Sizes in --u, see home-section.css. */
+.hs.pw { overflow:visible; padding-bottom:calc(64*var(--u)); --edge:max(calc(var(--side)*.5),calc(50% - 640*var(--u))); scroll-margin-top:0; }
+.studio .pw > h2.hs-title { font-size:calc(112*var(--u)); line-height:.84; margin:0 var(--edge) calc(-46*var(--u)); }
+.pw-run { height:460svh; }
+.pw-room { position:sticky; top:0; height:100svh; overflow:clip; --oy:max(0px,calc((100svh - 900*var(--u))/2)); }
+.pw-foot { position:absolute; left:var(--edge); right:var(--edge); top:calc(var(--oy) + 822*var(--u)); display:flex; justify-content:space-between; align-items:center; }
+.pw-foot .hs-go { font-size:max(14px,calc(16*var(--u))); color:#c9ccc7; }
+.pw-index { display:flex; gap:calc(26*var(--u)); }
+.pw-index button { font-size:max(13px,calc(16*var(--u))); min-height:44px; color:#8b918e; letter-spacing:-.01em; transition:color .2s; }
+.pw-index button[aria-current] { color:#f6fafb; }
+@media(hover:hover) and (pointer:fine) { .pw-index button:hover { color:#f6fafb; } }
+
+.pw-pile { position:absolute; left:var(--edge); right:var(--edge); top:calc(var(--oy) + 104*var(--u)); height:calc(700*var(--u)); }
+.pw-card { position:absolute; inset:0; overflow:hidden; border-radius:calc(22*var(--u)); background:#181b1d; box-shadow:0 0 0 1px #3d4246,0 calc(-14*var(--u)) calc(60*var(--u)) #000a; will-change:transform; }
+/* where the cards wait until the script takes over */
+.pw-card + .pw-card { transform:translate3d(0,102svh,0); }
+.pw-card::after { content:""; position:absolute; inset:0; background:#0b0c0d; opacity:var(--d,0); pointer-events:none; z-index:5; }
+
+.pw-card h3 { position:absolute; z-index:0; left:calc(42*var(--u)); top:calc(48*var(--u)); color:#f6fafb; white-space:nowrap; font:500 calc(20*var(--u))/1.3 var(--display); letter-spacing:-.015em; }
+/* the four names fill the empty column as one family: same top line, left edge and white, each in its own cover's lettering */
+.pw-mark { display:block; height:auto; width:calc(263*var(--u)); }
+.pw-card[data-project="stc-inspector"] .pw-mark { width:calc(258*var(--u)); }
+.pw-card[data-project="film-saudi"] .pw-mark { width:calc(158*var(--u)); }
+.pw-card .pw-info { position:absolute; z-index:3; left:calc(42*var(--u)); bottom:calc(36*var(--u)); width:calc(274*var(--u)); }
+.pw-line { font-size:max(17px,calc(25*var(--u))); line-height:1.3; letter-spacing:-.028em; color:#f6fafb; text-wrap:pretty; }
+.pw-card .pw-meta { font-size:max(14px,calc(16.5*var(--u))); color:#aeb3b0; margin:calc(14*var(--u)) 0 calc(4*var(--u)); }
+/* the whole card opens the case, but only while it is the one on top */
+.pw-card .pw-info .hs-go::after { content:""; position:absolute; inset:calc(-1400*var(--u)); display:none; }
+.pw-card[data-top] .pw-info .hs-go::after { display:block; }
+/* the arrow is the sign that a press works, so it answers for the whole card */
+@media(hover:hover) and (pointer:fine) { .pw-card .hs-go:active svg { transform:translate(2px,-2px); } }
+
+/* the covers as they are on the site, whole, over the full height of the card */
+.pw-card img { position:absolute; display:block; right:0; bottom:0; width:auto; height:100%; max-width:none; }
+/* Wijha's cover is wider than the others: its own wall is carried on above it, so it fills the same height */
+.pw-card[data-project="wijha"] .pw-art { position:absolute; right:0; top:0; bottom:0; width:calc(933*var(--u)); overflow:hidden; background:#08080a; isolation:isolate; }
+.pw-card[data-project="wijha"] .pw-art::after { content:""; position:absolute; z-index:-1; right:0; top:0; bottom:0; width:3%; background:#474a52; }
+.pw-card[data-project="wijha"] .pw-art::before { content:""; position:absolute; left:0; right:0; bottom:calc(552*var(--u) - 2px); height:calc(920*var(--u)); background:url(/case/wijha/cover.webp) 0 0/100% 100%; transform:scaleY(-1); }
+.pw-card .wijha-art { position:absolute; right:0; bottom:0; width:calc(933*var(--u)); }
+.pw-card[data-project="wijha"] img { width:100%; height:auto; }
+/* Fan-ID: the pass stands between the two halves of the name */
+.pw-card[data-project="fan-id"] h3 { font:800 calc(272*var(--u))/.84 var(--headline); font-synthesis:none; text-transform:uppercase; letter-spacing:0; left:calc(45*var(--u)); right:calc(52*var(--u)); top:calc(110*var(--u)); display:flex; justify-content:space-between; }
+.pw-hyphen { visibility:hidden; }
+.pw-card[data-project="fan-id"] img { left:calc(440*var(--u)); right:auto; top:calc(48*var(--u)); bottom:auto; width:calc(400*var(--u)); height:auto; border-radius:calc(58*var(--u)); }
+.pw-card[data-project="fan-id"] .pw-info { left:calc(910*var(--u)); width:calc(320*var(--u)); }
+
+@media(min-width:761px) and (orientation:landscape),(min-width:1025px) {
+  .pw-name { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .pw-card[data-project="smart-book-fair"] .pw-art { position:absolute; right:0; top:0; bottom:0; width:calc(933*var(--u)); overflow:hidden; }
+  .pw-card[data-project="smart-book-fair"] img { width:100%; height:auto; top:0; bottom:auto; }
+  .pw-card[data-project="smart-book-fair"] .pw-line { line-height:1.26; }
+}
+/* a short, wide window (a phone on its side): the card is small, so its words step down with it and stay clear of the name */
+@media(min-width:761px) and (orientation:landscape) and (max-height:600px) {
+  .pw-card .pw-line { font-size:15px; line-height:1.24; }
+  .pw-card[data-project] .pw-meta { font-size:13px; margin-top:5px; }
+  .pw-card .hs-go { font-size:14px; white-space:nowrap; gap:8px; }
+  .pw-card .pw-info { width:calc(290*var(--u)); }
+  .pw-card[data-project="fan-id"] .pw-info { width:calc(345*var(--u)); }
+}
+@media(max-width:760px),(max-width:1024px) and (orientation:portrait) {
+  .hs.pw { --edge:calc(50% - 179*var(--u)); }
+  .studio .pw > h2.hs-title { font-size:calc(66*var(--u)); margin-bottom:calc(-56*var(--u)); }
+  .pw-room { --oy:max(0px,calc((100svh - 800*var(--u))/2)); }
+  .pw-pile { top:calc(var(--oy) + 80*var(--u)); height:calc(606*var(--u)); }
+  .pw-foot { top:calc(var(--oy) + 698*var(--u)); }
+  .pw-index li:not(:has([aria-current])) { display:none; }
+  .pw-index button { font-size:max(14px,calc(14.5*var(--u))); }
+  .pw-card { border-radius:calc(20*var(--u)); }
+  /* the cover right above already says the name, so the small label is enough here */
+  .pw-mark { display:none; }
+  .pw-card h3 { left:calc(20*var(--u)); top:calc(290*var(--u)); font-size:max(15px,calc(16*var(--u))); color:#aeb3b0; }
+  .pw-card .pw-art, .pw-card[data-project="wijha"] .pw-art { position:absolute; left:0; right:0; top:0; bottom:auto; width:auto; height:calc(428*var(--u)); overflow:hidden; border-radius:inherit; border-bottom-left-radius:0; border-bottom-right-radius:0; }
+  .pw-card img { bottom:auto; top:0; width:100%; height:auto; }
+  .pw-card .pw-info { left:calc(20*var(--u)); right:calc(20*var(--u)); bottom:calc(12*var(--u)); top:calc(322*var(--u)); width:auto; display:flex; flex-direction:column; align-items:flex-start; }
+  .pw-card .pw-info .hs-go { margin-top:auto; }
+  .pw-line { font-size:calc(25*var(--u)); line-height:1.24; }
+  .pw-card .pw-meta { font-size:max(14px,calc(14.5*var(--u))); margin:calc(8*var(--u)) 0 0; }
+  .pw-card[data-project="wijha"] .pw-art { height:calc(268.5*var(--u)); }
+  .pw-card .wijha-art { width:100%; }
+  .pw-card[data-project="wijha"] img { top:auto; bottom:0; }
+  .pw-card[data-project="wijha"] .pw-art::before { bottom:calc(211.8*var(--u) - 2px); height:calc(353*var(--u)); }
+  .pw-card[data-project="smart-book-fair"] h3 { top:calc(374*var(--u)); }
+  .pw-card[data-project="smart-book-fair"] .pw-info { top:calc(404*var(--u)); }
+  .pw-card[data-project="smart-book-fair"] .pw-line { font-size:max(16px,calc(19*var(--u))); line-height:1.3; }
+  .pw-card[data-project="fan-id"] h3 { display:block; font-size:calc(112*var(--u)); left:calc(18*var(--u)); right:auto; top:calc(22*var(--u)); color:#f6fafb; }
+  .pw-hyphen { visibility:visible; }
+  .pw-card[data-project="fan-id"] img { left:calc(54*var(--u)); top:calc(98*var(--u)); width:calc(250*var(--u)); border-radius:calc(37*var(--u)); }
+  .pw-card[data-project="fan-id"] .pw-info { left:calc(20*var(--u)); top:auto; width:auto; display:block; }
+  .pw-card[data-project="fan-id"] .pw-line { font-size:max(16px,calc(18.5*var(--u))); line-height:1.3; }
+}
+/* without scripts the cards simply follow one another */
+:root:not(.js) .pw-run, :root:not(.js) .pw-room { height:auto; }
+:root:not(.js) .pw-room, :root:not(.js) .pw-foot, :root:not(.js) .pw-pile { position:static; }
+:root:not(.js) .pw-room { padding:calc(104*var(--u)) var(--edge) 0; }
+:root:not(.js) .pw-pile { height:auto; }
+:root:not(.js) .pw-card { position:relative; inset:auto; height:calc(700*var(--u)); margin-bottom:24px; transform:none; }
+:root:not(.js) .pw-index { display:none; }
+@media(max-width:760px),(max-width:1024px) and (orientation:portrait) { :root:not(.js) .pw-card { height:calc(606*var(--u)); } }

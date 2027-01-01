@@ -7,8 +7,11 @@ import { CV, useLang } from '../lang';
 const intro = 'I’m Mohamed, a UX Designer based in Giza. I’ve spent over three years designing complex digital products for government and enterprise teams, from early research to products that went live.';
 const shift = 'In customer experience, I solved problems after they happened. In UX, I design so they don’t.';
 const method = 'I do that through research, service blueprints and interactive prototypes, working with product and engineering teams.';
-const numbers = [['Digital projects', '25+'], ['Products launched', '5'], ['Live products audited', '10+']];
-const numbersAr = [['مشروعًا رقميًا', '25+'], ['منتجات أُطلقت', '5'], ['تقييمًا لتجربة المستخدم', '10+']];
+/* About numbers show depth (the hero shows scale), biggest first. FLOWS is one value for both languages; the Arabic label takes the singular accusative after 11 to 99 and the plain singular after 100. */
+const FLOWS = '75+';
+const flowsAr = parseInt(FLOWS) >= 100 ? 'مسار للمستخدمين' : 'مسارًا للمستخدمين';
+const numbers = [['User flows', FLOWS], ['Customer journeys', '20+'], ['Products launched', '5']];
+const numbersAr = [[flowsAr, FLOWS], ['رحلة عميل', '20+'], ['منتجات أُطلقت', '5']];
 const Numbers = ({ ar }: { ar: boolean }) => <>{(ar ? numbersAr : numbers).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</>;
 const AR = {
   intro: 'أنا محمد، مصمم تجربة مستخدم مقيم في الجيزة. أعمل منذ أكثر من ثلاث سنوات على تصميم منتجات رقمية معقّدة للجهات الحكومية والشركات، من مرحلة البحث حتى منتجات أُطلقت فعلًا.',

@@ -175,3 +175,5 @@
 @media(min-width:761px) { [dir="rtl"] .next-cover img { left:0; right:auto; } }
 /* more work card: the Wijha cover is a picture, so it keeps the English crop and its name stays whole on the left */
 [dir="rtl"] .case-page .related-project-image > .wijha-art { left:-4%; right:auto; }
+/* About numbers on phones: the mirrored rules left the box with no left edge, so the last label ran to the screen edge; hold it between both side margins as in English */
+@media(max-width:760px),(max-width:1024px) and (orientation:portrait) { [dir="rtl"] .ab .ab-numbers { left:var(--side); right:var(--side); } }

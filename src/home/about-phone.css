@@ -32,8 +32,8 @@
   .ab .ab-ask.is-second { top:calc(500*var(--u) + var(--oy)); }
   .ab-method { top:calc(92*var(--u) + var(--oy)); width:auto; right:var(--side); font-size:max(21px,calc(26*var(--u))); }
   .ab-numbers { top:calc(556*var(--u) + var(--oy)); flex-wrap:wrap; gap:calc(16*var(--u)) calc(12*var(--u)); }
-  .ab-numbers dl div { width:27%; }
-  .ab-numbers dl div:first-child { width:34%; }
+  /* three equal columns, so the gaps between the numbers read evenly */
+  .ab-numbers dl div { width:calc((100% - 2 * 12 * var(--u)) / 3); }
   .ab-numbers dd { font-size:calc(60*var(--u)); }
   .ab .ab-numbers .hs-go { margin:0; }
 }

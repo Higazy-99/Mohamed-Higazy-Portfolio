@@ -1,10 +1,11 @@
 import { useRef } from 'react';
 import { useLang } from './lang';
 import { useLines, type Line } from './StcDeskResearch';
+import { useDrawing, type Part } from './useDrawing';
 import './book-fair-fan.css';
 
 /* Smart Book Fair, 02 · My role, under the numbers: one QR at the entrance fans out to the five features,
-   each with the problem it answers. Real text on a CSS grid; only the lines are measured, and they are decoration. */
+   each with the problem it answers. It plays once: the code is read, then the features follow one by one. Real text on a CSS grid; only the lines are measured, and they are decoration. */
 
 const copy = {
   en: {
@@ -63,12 +64,22 @@ const Qr = () => {
   return <svg className="ff-qr" viewBox="0 0 11 11" aria-hidden="true" focusable="false">{eyes}{bits}</svg>;
 };
 
+/* The QR first, then the features from the top down. */
+function fanParts(root: Element): Part[] {
+  const rows = Array.from(root.querySelectorAll('.ff-list li'));
+  return [
+    { name: 'hub', at: () => root.querySelector('.ff-hub-dot'), line: 0.72, gap: 0 },
+    ...rows.map((row, i) => ({ name: `row${i + 1}`, at: () => row, line: 1, gap: i ? 170 : 420 })),
+  ];
+}
+
 export default function BookFairFan() {
   const t = copy[useLang() === 'ar' ? 'ar' : 'en'];
   const ref = useRef<HTMLDivElement>(null);
   const lines = useLines(ref, measureFan);
+  useDrawing(ref, fanParts);
   return (
-    <div className="ff" ref={ref} data-reveal>
+    <div className="ff" ref={ref}>
       <div className="ff-hub">
         <span className="ff-hub-dot"><Qr /></span>
         <p><span className="sr-only">{t.qrReads}</span><span aria-hidden="true">{t.qr}</span></p>
@@ -85,7 +96,7 @@ export default function BookFairFan() {
         ))}
       </ul>
       <svg className="ff-lines" aria-hidden="true" focusable="false">
-        {lines.map((l) => <path key={l.d} d={l.d} />)}
+        {lines.map((l) => <path key={l.d} d={l.d} pathLength={1} />)}
       </svg>
     </div>
   );

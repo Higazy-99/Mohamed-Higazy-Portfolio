@@ -1,5 +1,5 @@
-/* Smart Book Fair, 02 · My role: a still line drawing under the numbers. One QR fans out to five features and the problem each answers.
-   Across from 900px, a narrow fan below. Nothing here animates. */
+/* Smart Book Fair, 02 · My role: a line drawing under the numbers that draws itself once. One QR fans out to five features and the problem each answers.
+   Across from 900px, a narrow fan below. The motion is at the end of this file; without it the drawing is complete. */
 .ff { --ff-hub: clamp(190px, 16vw, 240px); position: relative; display: grid; margin-top: clamp(64px, 7vw, 110px); }
 .ff :where(p, ul) { margin: 0; }
 .ff-list { padding: 0; list-style: none; }
@@ -39,4 +39,29 @@
   .ff-prob { grid-area: prob; margin-top: 4px; font-size: 15px; color: var(--muted); }
   .ff-hub { grid-column: 2; grid-row: 1; align-self: center; }
   .ff-hub p { margin-top: 14px; font-size: 15px; }
+}
+
+/* The drawing plays once (useDrawing.ts): the QR is read and lights up, then each feature and the problem it answers follow.
+   data-wait lists what has not been reached yet, data-draw is there while it plays. The words stay readable while they wait.
+   No motion asked for, no scripts or print: none of this applies. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .ff[data-wait~="hub"] .ff-hub-dot { background: var(--bg); }
+  .ff[data-wait] .ff-hub-dot { box-shadow: inset 0 0 0 2.2px var(--accent); }
+  .ff[data-wait~="hub"] .ff-qr { fill: var(--accent); }
+  .ff[data-wait~="hub"] .ff-qr .ff-qr-gap { fill: var(--bg); }
+  .ff[data-wait] .ff-lines path { stroke-dasharray: 1 1; }
+  .ff[data-wait~="row1"] .ff-lines path:nth-child(1), .ff[data-wait~="row2"] .ff-lines path:nth-child(2), .ff[data-wait~="row3"] .ff-lines path:nth-child(3), .ff[data-wait~="row4"] .ff-lines path:nth-child(4), .ff[data-wait~="row5"] .ff-lines path:nth-child(5) { stroke-dashoffset: 1; }
+  .ff[data-wait~="row1"] li:nth-child(1) :is(b, .ff-prob), .ff[data-wait~="row2"] li:nth-child(2) :is(b, .ff-prob), .ff[data-wait~="row3"] li:nth-child(3) :is(b, .ff-prob), .ff[data-wait~="row4"] li:nth-child(4) :is(b, .ff-prob), .ff[data-wait~="row5"] li:nth-child(5) :is(b, .ff-prob) { opacity: 0.5; }
+  .ff[data-wait~="row1"] li:nth-child(1) .ff-dot, .ff[data-wait~="row2"] li:nth-child(2) .ff-dot, .ff[data-wait~="row3"] li:nth-child(3) .ff-dot, .ff[data-wait~="row4"] li:nth-child(4) .ff-dot, .ff[data-wait~="row5"] li:nth-child(5) .ff-dot { opacity: 0; scale: 0.9; }
+  .ff[data-draw] .ff-hub-dot, .ff[data-draw] .ff-qr, .ff[data-draw] .ff-qr-gap { transition: background-color 300ms cubic-bezier(0.23, 1, 0.32, 1), fill 120ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .ff[data-draw] .ff-lines path { transition: stroke-dashoffset 700ms cubic-bezier(0.77, 0, 0.175, 1); }
+  .ff[data-draw] .ff-dot { transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1) 480ms, scale 200ms cubic-bezier(0.23, 1, 0.32, 1) 480ms; }
+  .ff[data-draw] .ff-list b { transition: opacity 300ms cubic-bezier(0.23, 1, 0.32, 1) 480ms; }
+  .ff[data-draw] .ff-rule { transition: transform 400ms cubic-bezier(0.77, 0, 0.175, 1) 560ms; }
+  .ff[data-draw] .ff-prob { transition: opacity 300ms cubic-bezier(0.23, 1, 0.32, 1) 820ms; }
+  .ff[data-wait~="row1"] li:nth-child(1) .ff-rule, .ff[data-wait~="row2"] li:nth-child(2) .ff-rule, .ff[data-wait~="row3"] li:nth-child(3) .ff-rule, .ff[data-wait~="row4"] li:nth-child(4) .ff-rule, .ff[data-wait~="row5"] li:nth-child(5) .ff-rule { transform: scaleX(0); }
+  /* rtl:begin:ignore */
+  .ff-rule { transform-origin: 0 50%; }
+  [dir="rtl"] .ff-rule { transform-origin: 100% 50%; }
+  /* rtl:end:ignore */
 }

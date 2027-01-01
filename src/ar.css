@@ -31,6 +31,9 @@
 [dir="rtl"] .ab canvas, [dir="rtl"] .scroll-thread, [dir="rtl"] .ct-line, [dir="rtl"] .gz-pt { scale:-1 1; }
 [dir="rtl"] .gz-pt text { direction:ltr; transform-box:fill-box; transform-origin:center; scale:-1 1; font-family:"Thmanyah Sans", "DM Sans", sans-serif; }
 [dir="rtl"] .gz-pt .note text { font-size:12.5px; }
+/* the whole concept sketch is mirrored above, so its parts keep their English places inside it; mirroring them again pushed the launched screen off the page wherever it shifts (phones and portrait tablets) */
+[dir="rtl"] .gz-pt .screen { transform:translateX(calc(-1*var(--g))); }
+[dir="rtl"] .gz-pt .hand { transform:translate(548px,98px); }
 /* rtl:end:ignore */
 
 /* the language switch: one plain word in the other language, in the hero's top row (apart from the Resume strip), in the floating bar and in the menu */

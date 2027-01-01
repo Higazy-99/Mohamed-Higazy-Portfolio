@@ -83,7 +83,7 @@
   gap: 12px;
 }
 .mast { padding: 0 var(--pad); justify-content: space-between; z-index: 2; }
-.mast .wordmark { font-size: clamp(26px,2.45vw,46px); letter-spacing: -.04em; }
+.mast .wordmark { font-size: clamp(26px,2.45vw,46px); letter-spacing: -.028em; }
 .mast .wordmark span, .studio h1 span, .stage a:hover, .stage button:hover { color: var(--accent); }
 .mast nav { gap: clamp(28px,3.5vw,70px); color: #dededb; }
 .mast nav a { position: relative; padding: 10px 0; }

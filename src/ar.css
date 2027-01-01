@@ -177,3 +177,5 @@
 [dir="rtl"] .case-page .related-project-image > .wijha-art { left:-4%; right:auto; }
 /* About numbers on phones: the mirrored rules left the box with no left edge, so the last label ran to the screen edge; hold it between both side margins as in English */
 @media(max-width:760px),(max-width:1024px) and (orientation:portrait) { [dir="rtl"] .ab .ab-numbers { left:var(--side); right:var(--side); } }
+/* The Latin wordmark stays left to right: the mirrored sheet moved the H's clear space to its outer side, so hold it between the H and the I (Thmanyah's I sits closer to its edge than DM Sans's) */
+[dir="rtl"] .wordmark .h-mark { margin-left:0; margin-right:0.106em; }

@@ -72,10 +72,11 @@ p { text-wrap: pretty; }
 .character-canvas { aspect-ratio: 16 / 9; bottom: 0; height: auto; opacity: 0; position: absolute; right: calc(30vw - min(125vw, 195svh) / 2); width: min(125vw, 195svh); z-index: 1; filter: var(--hero-filter); -webkit-mask-image: var(--hero-mask); mask-image: var(--hero-mask); }
 .character-canvas.is-ready { animation: reveal 900ms ease-out forwards; }
 .portfolio-shell .wordmark, .hero, .portrait-caption, .hero-footer { z-index: 3; }
-.wordmark { font-family: var(--display); font-size: var(--fs-md); font-weight: 700; letter-spacing: -0.02em; }
+.wordmark { font-family: var(--display); font-size: var(--fs-md); font-weight: 700; letter-spacing: -0.028em; }
 .wordmark span { color: var(--accent); }
 .wordmark .sr-only { color: inherit; }
-.wordmark .h-mark { display: inline-block; height: 0.74em; width: auto; vertical-align: -0.02em; margin-right: 0.03em; }
+/* the H is exactly as tall as the capitals (0.7em), on the baseline; the clear space to the I is 0.21 of the cap height, measured between the visible edges */
+.wordmark .h-mark { display: inline-block; height: 0.7em; width: auto; vertical-align: baseline; margin-right: 0.1em; }
 .portfolio-shell .wordmark { position: absolute; left: var(--gutter); top: 22px; font-size: clamp(30px, 3vw, 48px); line-height: 1; }
 
 .hero { left: var(--gutter); position: absolute; top: 28.5%; }

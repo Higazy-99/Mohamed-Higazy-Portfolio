@@ -6,7 +6,7 @@
 
 /* top: name on the left, one joined strip on the right */
 .gz-top { inset:0 0 auto; z-index:6; display:flex; justify-content:space-between; align-items:center; padding:28px clamp(20px,5vw,96px) 0; }
-.gz-top .wordmark { font-size:clamp(26px,2.45vw,44px); letter-spacing:-.04em; } .gz-top .wordmark span { color:var(--accent); }
+.gz-top .wordmark { font-size:clamp(26px,2.45vw,44px); letter-spacing:-.028em; } .gz-top .wordmark span { color:var(--accent); }
 .gz-bar { position:relative; display:flex; background:#131516; }
 .gz-bar::before { content:''; position:absolute; inset:0; border:1px solid #ffffff38; pointer-events:none; z-index:2; }
 .gz-bar > a, .stage .gz-bar > button { position:relative; height:54px; display:flex; align-items:center; font-size:15.5px; font-weight:500; color:#f6fafb; overflow:hidden; }

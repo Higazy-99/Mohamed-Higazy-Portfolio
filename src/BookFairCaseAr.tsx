@@ -523,7 +523,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
         {fold.map((f, i) => (
           <details key={f.id} id={f.id} className="mk-fold" open={!!open[f.id]} onToggle={(e) => setFold(f.id, (e.currentTarget as HTMLDetailsElement).open)}>
             <summary>
-              <span className="mk-letter">{String.fromCharCode(65 + i)}</span>
+              <span className="mk-letter">{'أبجدهوزحطي'[i]}</span>
               <span className="mk-sum"><b>{f.label}</b><small>{f.meta}</small></span>
               <span className="mk-plus" aria-hidden="true">+</span>
             </summary>
@@ -554,7 +554,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
                     <table className="bf-matrix">
                       <caption className="sr-only">مقارنة ست قدرات في خمسة تطبيقات للفعاليات والمعارض وفي Smart Book Fair</caption>
                       <thead>
-                        <tr><th scope="col">App</th>{capabilities.map((name) => <th key={name} scope="col">{name}</th>)}</tr>
+                        <tr><th scope="col">التطبيق</th>{capabilities.map((name) => <th key={name} scope="col">{name}</th>)}</tr>
                       </thead>
                       <tbody>
                         {matrix.map((row) => (

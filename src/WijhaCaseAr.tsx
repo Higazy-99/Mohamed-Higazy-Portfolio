@@ -510,7 +510,7 @@ export default function WijhaCaseAr({ onBack }: { onBack: () => void }) {
         {fold.map((f, i) => (
           <details key={f.id} id={f.id} className="mk-fold" open={!!open[f.id]} onToggle={(e) => setFold(f.id, (e.currentTarget as HTMLDetailsElement).open)}>
             <summary>
-              <span className="mk-letter">{String.fromCharCode(65 + i)}</span>
+              <span className="mk-letter">{'أبجدهوزحطي'[i]}</span>
               <span className="mk-sum"><b>{f.label}</b><small>{f.meta}</small></span>
               <span className="mk-plus" aria-hidden="true">+</span>
             </summary>

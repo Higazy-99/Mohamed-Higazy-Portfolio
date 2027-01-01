@@ -1,4 +1,5 @@
 import { RtlTag } from './RtlTag';
+import BookFairFan from './BookFairFan';
 import { SeeAll } from './SeeAll';
 import CaseCover from './CaseCover';
 import { CaseSummary, useFoldList } from './MobileCase';
@@ -408,6 +409,7 @@ function BookFairCase({ onBack }: { onBack: () => void }) {
             <li key={l}><b>{n}</b><span>{l}</span><small>{sub}</small></li>
           ))}
         </ol>
+        <BookFairFan />
       </section>
 
       <section className="cs-section mk-decs" id="decisions-key" aria-labelledby="bf-decs">

@@ -29,15 +29,15 @@
 }
 
 @media (max-width: 899px) {
-  .ff { --ff-hub: clamp(88px, 25vw, 120px); grid-template-columns: minmax(0, 1fr) var(--ff-hub); column-gap: clamp(36px, 11vw, 64px); margin-top: 56px; }
+  .ff { --ff-hub: clamp(88px, 25vw, 120px); grid-template-columns: var(--ff-hub) minmax(0, 1fr); column-gap: clamp(36px, 11vw, 64px); margin-top: 56px; }
   .ff-head { display: none; }
-  .ff-list { grid-column: 1; grid-row: 1; display: grid; gap: 30px; }
-  .ff-list li { display: grid; grid-template-columns: minmax(0, 1fr) 12px; grid-template-areas: "feat dot" "prob dot"; column-gap: 16px; }
+  .ff-list { grid-column: 2; grid-row: 1; display: grid; gap: 30px; }
+  .ff-list li { display: grid; grid-template-columns: 12px minmax(0, 1fr); grid-template-areas: "dot feat" "dot prob"; column-gap: 16px; }
   .ff-list b { grid-area: feat; font-size: clamp(17px, 4.7vw, 19px); }
   .ff-dot { grid-area: dot; align-self: start; margin-top: calc((1.3 * clamp(17px, 4.7vw, 19px) - 12px) / 2); }
   .ff-rule { display: none; }
   .ff-prob { grid-area: prob; margin-top: 4px; font-size: 15px; color: var(--muted); }
-  .ff-hub { grid-column: 2; grid-row: 1; align-self: center; }
+  .ff-hub { grid-column: 1; grid-row: 1; align-self: center; }
   .ff-hub p { margin-top: 14px; font-size: 15px; }
 }
 

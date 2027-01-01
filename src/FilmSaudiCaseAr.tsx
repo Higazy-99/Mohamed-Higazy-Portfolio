@@ -631,7 +631,7 @@ export default function FilmSaudiCaseAr({ onBack }: { onBack: () => void }) {
                     <div><dt>أهميتها</dt><dd>{f.impact}</dd></div>
                     <div><dt>التوصية</dt><dd>{f.rec[0]}</dd></div>
                   </dl>
-                  <button type="button" className="stc-more mk-more" onClick={(e) => openF(f.n, e.currentTarget)} data-magnetic>فتح الملاحظة كاملة<span className="sr-only">: {f.title}</span> <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" /></button>
+                  <button type="button" className="stc-more mk-more" onClick={(e) => openF(f.n, e.currentTarget)} data-magnetic>فتح الملاحظة كاملة<span className="sr-only">: {f.title}</span> <ArrowLeft size={14} strokeWidth={1.8} aria-hidden="true" /></button>
                 </div>
                 <div className="mk-stage is-one" data-reveal>
                   <figure>

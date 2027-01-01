@@ -182,3 +182,13 @@
 @media(max-width:760px),(max-width:1024px) and (orientation:portrait) { [dir="rtl"] .ab .ab-numbers { left:var(--side); right:var(--side); } }
 /* The Latin wordmark stays left to right: the mirrored sheet moved the H's clear space to its outer side, so hold it between the H and the I (Thmanyah's I sits closer to its edge than DM Sans's) */
 [dir="rtl"] .wordmark .h-mark { margin-left:0; margin-right:0.106em; }
+
+/* rtl:begin:ignore */
+/* RTL review, Jan 1. Chevrons drawn as a turned square: the mirrored sheet swapped their sides, which turned them up or sideways, so each gets the sides that point the Arabic way */
+[dir="rtl"] .fr-arrow { border-width:0 var(--lw) var(--lw) 0; } /* Fan-ID route turns point down, as in English */
+[dir="rtl"] .fs-glance li:not(:last-child)::after { border:1px solid color-mix(in oklab, var(--bg) 30%, transparent); border-top:0; border-right:0; }
+/* hover nudges follow the arrow: up and to the left, or forward to the left */
+[dir="rtl"] .studio-contact a:hover svg:not(.h-mark) { translate:-3px -3px; }
+[dir="rtl"] .related-project:hover .related-project-arrow, [dir="rtl"] .related-project:focus-visible .related-project-arrow { translate:-2px; }
+@media (prefers-reduced-motion: reduce) { [dir="rtl"] .studio-contact a:hover svg:not(.h-mark), [dir="rtl"] .related-project:hover .related-project-arrow, [dir="rtl"] .related-project:focus-visible .related-project-arrow { translate:none; } }
+/* rtl:end:ignore */

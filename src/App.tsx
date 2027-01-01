@@ -516,7 +516,7 @@ function HomeFooter({ home }: { home: boolean }) {
           {/* Arabic letters join, so the Arabic heading is not split into letters */}
           <h2 data-reveal>{ar ? 'للتواصل' : <Lettering text="Let’s talk."/>}</h2>
           <p className="availability">{t('Open to UX roles in Egypt and Saudi Arabia, remote or hybrid.', 'متاح لوظائف تجربة المستخدم في مصر والسعودية، عن بُعد أو بنظام هجين.')}</p>
-          <a href={`mailto:${EMAIL}`} dir={ar ? 'ltr' : undefined}>{EMAIL} <ArrowUpRight/></a>
+          {ar ? <a href={`mailto:${EMAIL}`}><span dir="ltr">{EMAIL}</span> <ArrowUpLeft/></a> : <a href={`mailto:${EMAIL}`}>{EMAIL} <ArrowUpRight/></a>}
         </div>
         <nav aria-label={t('Contact links', 'روابط التواصل')}>
           <a href={LINKEDIN}>LinkedIn {ar ? <ArrowUpLeft/> : <ArrowUpRight/>}</a>

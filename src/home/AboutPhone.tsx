@@ -7,8 +7,8 @@ import { CV, useLang } from '../lang';
 const intro = 'I’m Mohamed, a UX Designer based in Giza. I’ve spent over three years designing complex digital products for government and enterprise teams, from early research to products that went live.';
 const shift = 'In customer experience, I solved problems after they happened. In UX, I design so they don’t.';
 const method = 'I do that through research, service blueprints and interactive prototypes, working with product and engineering teams.';
-const numbers = [['Proofs of concept designed', '25+'], ['Products launched', '5'], ['Live products audited', '10+']];
-const numbersAr = [['نموذجًا لإثبات المفهوم من تصميمي', '25+'], ['منتجات أُطلقت', '5'], ['منتجًا قائمًا قيّمتُه', '10+']];
+const numbers = [['Digital projects', '25+'], ['Products launched', '5'], ['Live products audited', '10+']];
+const numbersAr = [['مشروعًا رقميًا', '25+'], ['منتجات أُطلقت', '5'], ['تقييمًا لتجربة المستخدم', '10+']];
 const Numbers = ({ ar }: { ar: boolean }) => <>{(ar ? numbersAr : numbers).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</>;
 const AR = {
   intro: 'أنا محمد، مصمم تجربة مستخدم مقيم في الجيزة. أعمل منذ أكثر من ثلاث سنوات على تصميم منتجات رقمية معقّدة للجهات الحكومية والشركات، من مرحلة البحث حتى منتجات أُطلقت فعلًا.',

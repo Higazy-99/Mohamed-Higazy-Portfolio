@@ -155,7 +155,7 @@ export default function GazeHero({ linkedin, behance }: { openMenu?: () => void;
       </div>
       {story.map((line, i) => <p key={i} className="gz-scene gz-say" data-s={'b'+(i + 1)}><span><Words text={line}/></span></p>)}
       <p className="gz-scene gz-count role" data-s="count" aria-hidden="true"><span data-w="">{t('My work in numbers', 'عملي بالأرقام')}</span></p>
-      <p className="gz-scene gz-n n1" data-s="n1" aria-hidden="true"><strong data-w="">25+</strong><span data-w="">{t('Proofs of concept', 'نموذجًا لإثبات المفهوم')}</span></p>
+      <p className="gz-scene gz-n n1" data-s="n1" aria-hidden="true"><strong data-w="">25+</strong><span data-w="">{t('Digital projects', 'مشروعًا رقميًا')}</span></p>
       <p className="gz-scene gz-n n2" data-s="n2" aria-hidden="true"><strong data-w="">12+</strong><span data-w="">{t('Clients served', 'جهة صمّمتُ لها')}</span></p>
       <p className="gz-scene gz-n n3" data-s="n3" aria-hidden="true"><strong data-w="">10+</strong><span data-w="">{t('UX audits', 'تقييمًا لتجربة المستخدم')}</span></p>
       <div className="gz-scene gz-proto" data-s="proto" aria-hidden="true">
@@ -164,7 +164,7 @@ export default function GazeHero({ linkedin, behance }: { openMenu?: () => void;
         <div className="gz-desk" data-w=""><Concept ar={ar}/></div>
       </div>
 
-      <p className="gz-read">{t('My work in numbers: 25+ proofs of concept, 12+ clients served, 10+ UX audits. Apps and digital platforms: from concept to live product.', 'عملي بالأرقام: أكثر من 25 نموذجًا لإثبات المفهوم، وأكثر من 12 جهة صمّمتُ لها، وأكثر من 10 تقييمات لتجربة المستخدم. تطبيقات ومنصات رقمية: من الفكرة إلى الإطلاق.')}</p>
+      <p className="gz-read">{t('My work in numbers: 25+ digital projects, 12+ clients served, 10+ UX audits. Apps and digital platforms: from concept to live product.', 'عملي بالأرقام: أكثر من 25 مشروعًا رقميًا، وأكثر من 12 جهة صمّمتُ لها، وأكثر من 10 تقييمات لتجربة المستخدم. تطبيقات ومنصات رقمية: من الفكرة إلى الإطلاق.')}</p>
       <div className="gz-man"><div>
         <img src="/gaze/rest.webp" width={1181} height={911} alt={t('Portrait of Mohamed Higazy', 'محمد حجازي')} fetchPriority="high" draggable={false}/>
       </div></div>
@@ -175,7 +175,7 @@ export default function GazeHero({ linkedin, behance }: { openMenu?: () => void;
     </section>
     <div className="gz-still">
       <p className="tale">{story.join(' ')}</p>
-      <dl><div><dt>{t('Proofs of concept', 'نموذجًا لإثبات المفهوم')}</dt><dd>25+</dd></div><div><dt>{t('Clients served', 'جهة صمّمتُ لها')}</dt><dd>12+</dd></div><div><dt>{t('UX audits', 'تقييمًا لتجربة المستخدم')}</dt><dd>10+</dd></div></dl>
+      <dl><div><dt>{t('Digital projects', 'مشروعًا رقميًا')}</dt><dd>25+</dd></div><div><dt>{t('Clients served', 'جهة صمّمتُ لها')}</dt><dd>12+</dd></div><div><dt>{t('UX audits', 'تقييمًا لتجربة المستخدم')}</dt><dd>10+</dd></div></dl>
       <div><p>{t('From concept to live product.', 'من الفكرة إلى الإطلاق')}</p><Concept ar={ar}/></div>
     </div>
   </div>;

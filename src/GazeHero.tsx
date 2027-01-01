@@ -139,7 +139,7 @@ export default function GazeHero({ linkedin, behance }: { openMenu?: () => void;
     <section className="stage gz-stage" aria-labelledby="intro-title">
       <div className="gz-light" aria-hidden="true"/>
       <header className="gz-top">
-        <a className="wordmark" href="#top" dir="ltr" aria-label={t('Higazy home', 'حجازي، الصفحة الرئيسية')}><HMark/>IGAZY<span>.</span></a>
+        <a className="wordmark" href="#top" dir="ltr" aria-label={t('Higazy home', 'حجازي، الصفحة الرئيسية')}><HMark/><span className="wm-rest">IGAZY<span>.</span></span></a>
         <button type="button" className="gz-lang" onClick={flip} lang={ar ? 'en' : 'ar'}>{ar ? 'English' : 'العربية'}</button>
         <div className="gz-bar" role="group" aria-label={t('Shortcuts', 'اختصارات')}>
           <a href={CV} target="_blank" rel="noreferrer"><span>{ar ? <><span className="gz-cv-long">السيرة الذاتية</span><span className="gz-cv-short">سيرتي</span></> : 'Resume'} {ar ? <ArrowUpLeft size={17}/> : <ArrowUpRight size={17}/>}</span></a>

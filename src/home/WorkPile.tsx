@@ -6,7 +6,7 @@ import { clamp, isStill, smooth } from './scroll';
 import { wordmarks } from './wordmarks';
 import './home-section.css';
 import './work-pile.css';
-import { caseHref, useLang, useT } from '../lang';
+import { caseHref, Kash, useLang, useT } from '../lang';
 
 /* One line and one cover per project. The art is the project's own cover, whole; Fan-ID shows the pass itself. */
 const cards: Record<string, { line: string; state: string; ar: [string, string, string, string]; mark?: keyof typeof wordmarks; art: { src?: string; w: number; h: number; alt: string } }> = {
@@ -114,7 +114,7 @@ export default function WorkPile({ openCase, behance }: { openCase: (event: Mous
 
   return (
     <section id="work" className="hs pw" aria-labelledby="work-title">
-      <h2 id="work-title" className="hs-title">{t('Selected work', 'أعمال مختارة')}</h2>
+      <h2 id="work-title" className="hs-title">{ar ? <Kash show="أعمال مختـــارة" say="أعمال مختارة"/> : 'Selected work'}</h2>
       <div className="pw-run" ref={run}>
         <div className="pw-room" ref={room}>
           <div className="pw-foot">

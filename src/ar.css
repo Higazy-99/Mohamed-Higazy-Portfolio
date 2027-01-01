@@ -169,3 +169,5 @@
   [dir="rtl"] .mk-box .mk-pin { margin: -11px 0 0 -30px; }
 }
 /* rtl:end:ignore */
+/* with the kashida, the Work heading takes two lines on phones, as "Selected work" does: open the lines so they don't touch */
+@media(max-width:760px),(max-width:1024px) and (orientation:portrait) { [dir="rtl"] .studio .pw > h2.hs-title { line-height:1.08; } }

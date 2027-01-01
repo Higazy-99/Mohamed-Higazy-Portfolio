@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpLeft, ArrowUpRight } from 'lucide-react';
-import { CV, useLang, useSwitch, useT } from './lang';
+import { CV, Kash, useLang, useSwitch, useT } from './lang';
 import { HMark } from './HMark';
 import './gaze-hero.css';
 
@@ -150,7 +150,7 @@ export default function GazeHero({ linkedin, behance }: { openMenu?: () => void;
 
       <div className="gz-scene gz-name" data-s="name">
         <p className="role" data-w="">{t('UX designer', 'مصمم تجربة المستخدم')}</p>
-        <h1 id="intro-title"><span data-w="">{t('Mohamed', 'محمد')}</span> <span data-w="">{t('Higazy', 'حجازي')}<b>.</b></span></h1>
+        <h1 id="intro-title"><span data-w="">{ar ? <Kash show="محـــمد" say="محمد"/> : 'Mohamed'}</span> <span data-w="">{ar ? <Kash show="حجـــازي" say="حجازي"/> : 'Higazy'}<b>.</b></span></h1>
         <p className="line" data-w="">{ar ? <>علّمتني تجربة العملاء أين تتعثّر الأمور، <br/>واليوم أصمّم منتجات رقمية تقلّ فيها العثرات.</> : <>Customer experience showed me what goes wrong. <br/>Now I design digital products so less does.</>}</p>
       </div>
       {story.map((line, i) => <p key={i} className="gz-scene gz-say" data-s={'b'+(i + 1)}><span><Words text={line}/></span></p>)}

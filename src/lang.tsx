@@ -28,3 +28,5 @@ export const caseHref = (path: string, ar: boolean) => pageHref(path, ar ? 'ar' 
 /** The page a link points to, without its language. */
 export const linkPath = (a: HTMLAnchorElement) => basePath(a.pathname);
 export const CV = '/cv.pdf?v=3';
+/** A heading word drawn with a kashida: screen readers and search get the plain spelling. */
+export const Kash = ({ show, say }: { show: string; say: string }) => <><span aria-hidden="true">{show}</span><span className="sr-only">{say}</span></>;

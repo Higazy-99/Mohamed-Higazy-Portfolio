@@ -1,6 +1,9 @@
 import { clamp, isStill, mix, SLIM, smooth } from './scroll';
 import { FRAMES, holds, slimScenes, socket, wideScenes } from './phone-scenes';
-import type { Point } from './phone-scenes';
+import type { Point, Scene } from './phone-scenes';
+
+/** How far the first scene moves on the Arabic page, [right, down] in board units. */
+const DROP_WIDE = [0, 230], DROP_SLIM = [70, 80];
 
 /* Draws the telephone for About (AboutPhone.tsx): 57 pictures of a turning handset, and a lime cord drawn on a canvas.
    The scroll sets the pose; nothing is drawn while the pose stays the same. */
@@ -56,7 +59,7 @@ export function startPhone(stage: HTMLElement, room: HTMLElement, canvas: HTMLCa
 
   let gone = false;
   let width = 0, height = 0, density = 1;
-  let columns: number[] = [];
+  let columns: number[] = [], rtl = false;
   let now = -1, last = 0, raf = 0, rest = 0;
   let shown: HTMLImageElement | null = null, wanted: HTMLImageElement | undefined, drawn = '';
   let loaded = 0, loading = false;
@@ -93,7 +96,11 @@ export function startPhone(stage: HTMLElement, room: HTMLElement, canvas: HTMLCa
     if (!width || !height) return;
     const m = slim.matches, scenes = m ? slimScenes : wideScenes, boardW = m ? 390 : 1440, boardH = m ? 800 : 900, flat = isFlat();
     const [i, j, t] = flat ? [0, 0, 0] : between(p);
-    const a = scenes[i], b = scenes[j];
+    /* Arabic: the heading's second word sits where the handset starts, so the first scene starts lower to keep "عنّي" readable;
+       the cord leaves with the handset and settles back to its usual path, away from the paragraph */
+    const drop = rtl ? (m ? DROP_SLIM : DROP_WIDE) : [0, 0];
+    const lower = (s: Scene, n: number): Scene => n || !(drop[0] || drop[1]) ? s : { ...s, x: s.x + drop[0], y: s.y + drop[1], cord: s.cord.map(([x, y], n) => { const w = Math.max(0, 1 - n / 6); return [x + drop[0] * w, y + drop[1] * w] as Point; }) };
+    const a = lower(scenes[i], i), b = lower(scenes[j], j);
     const k = flat ? (m ? Math.min(1.2, width / 390) : Math.min(width / 1440, height / 900)) : Math.min(innerWidth / boardW, innerHeight / boardH);
     const ox = flat && !m ? 0 : m ? (width - boardW * k) / 2 : Math.max(0, (width - boardW * k) / 2), oy = (height - boardH * k) / 2;
 
@@ -320,7 +327,7 @@ export function startPhone(stage: HTMLElement, room: HTMLElement, canvas: HTMLCa
     shade.height = Math.max(1, Math.round(shade.width * height / width));
     /* the middle of each number, so its dot can sit right above it */
     /* right to left the canvas is drawn mirrored (about-phone.css), so the dots are placed from the other edge */
-    const rtl = getComputedStyle(stage).direction === 'rtl';
+    rtl = getComputedStyle(stage).direction === 'rtl';
     columns = numbers.map(node => { const range = document.createRange(); range.selectNodeContents(node); const r = range.getBoundingClientRect(), x = r.left + r.width / 2 - box.left; return rtl ? width - x : x; });
     slide();
     kick();

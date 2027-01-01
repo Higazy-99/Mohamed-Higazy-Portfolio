@@ -40,7 +40,7 @@ export default function AboutPhone() {
         <dl aria-label={ar ? 'عملي بالأرقام' : 'Work in numbers'}><Numbers ar={ar}/></dl>
       </div>
       <div className="ab-room" ref={room}>
-        <p className="ab-title hs-title" data-words="title" aria-hidden="true">{ar ? <><span>نبذة</span> <span>عنّي</span></> : <><span>About</span> <span>me</span></>}</p>
+        <p className="ab-title hs-title" data-words="title" aria-hidden="true">{ar ? <><span>نبـــذة</span> <span>عنّي</span></> : <><span>About</span> <span>me</span></>}</p>
         <canvas ref={canvas} aria-hidden="true"/>
         <p className="ab-lead ab-intro" data-words="intro" aria-hidden="true">{i1}</p>
         <p className="ab-lead ab-shift" data-words="shift" aria-hidden="true">{t1}</p>

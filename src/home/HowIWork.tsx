@@ -7,7 +7,7 @@ import { clamp, onScroll } from './scroll';
 import { useMedia } from './useMedia';
 import './home-section.css';
 import './how-i-work.css';
-import { caseHref, useLang, useT } from '../lang';
+import { caseHref, Kash, useLang, useT } from '../lang';
 
 const skillsAr = [
   { name: 'البحث والمقارنة المعيارية', text: <>كيف حلّ الآخرون المشكلة نفسها؟ في <span className="hw-keep">Fan-ID</span> قارنتُ التذاكر والتحقّق من الهوية والنقل في أربع بطولات.</> },
@@ -67,7 +67,7 @@ export default function HowIWork({ openCase }: { openCase: (event: MouseEvent<HT
   return (
     <section id="process" className={`hs hw${still ? ' is-still' : ''}${away ? ' is-away' : ''}`} ref={stage} aria-labelledby="process-title">
       <div className="hw-room" ref={room}>
-        <h2 id="process-title" className="hs-title">{t('How I work', 'منهجية العمل')}</h2>
+        <h2 id="process-title" className="hs-title">{ar ? <Kash show="منهجية العمـــل" say="منهجية العمل"/> : 'How I work'}</h2>
         <div className="hw-drawings" ref={drawings} aria-hidden="true">
           {list.map(({ name }, i) => <PracticeDrawing key={name} index={i} className={[i === open && 'is-on', i < open && 'is-past', alive.includes(i) && 'is-alive'].filter(Boolean).join(' ')}/>)}
         </div>

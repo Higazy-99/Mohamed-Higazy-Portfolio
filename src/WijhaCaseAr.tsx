@@ -6,7 +6,8 @@ import { CaseSummary, useFoldList } from './MobileCase';
 import WijhaWindow, { type ScreenName } from './WijhaWindow';
 import CaseJourney from './CaseJourney';
 import { ArrowRight, ArrowUpLeft, ClipboardList, Eye, FileCheck, Hand, Maximize2, Percent, RefreshCw, SlidersHorizontal, ChevronDown, ToggleRight, UserX, X, type LucideIcon } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useDrawing, type Part } from './useDrawing';
 
 /* PoC: Wijha, a dispatch engine (PoC delivered).
    Copy is adapted from the original write-up; sector-specific wording is generalized. */
@@ -184,10 +185,19 @@ const flowNodes: FlowNode[] = [
   { x: 1338, y: 142, w: 112, h: 96, title: ['إرجاع', 'النتيجة'], desc: ['إخراج', 'نتيجة التكليف النهائية'], tone: 'end' },
 ];
 
+/* The flow plays once when it is reached: work moves through the boxes, splits into the two methods and comes back together.
+   --at is each box's turn; a line shares the turn of the box it leads to. The timing is in wijha-flow.css. */
+const turnOf = (x: number) => Math.round((x - 24) / 146);
+const turn = (n: number) => ({ '--at': n }) as CSSProperties;
+// on phones the drawing is too small to follow, so it stays still and the list under it plays instead
+const flowParts = (root: Element): Part[] => (window.matchMedia('(max-width: 767px)').matches ? [] : [{ name: 'flow', at: () => root, line: 0.74, gap: 0 }]);
+
 function FlowDiagram() {
+  const ref = useRef<SVGSVGElement>(null);
+  useDrawing(ref, flowParts, 3400);
   const line = 19;
   return (
-    <svg className="fd" viewBox="0 0 1480 420" role="img" aria-label="مسار المستخدم: تدخل المهام الجديدة عبر نظام العميل، فيطبّق Wijha الأهلية، ويرتّب المرشّحين، ثم يطبّق طريقة التكليف (تكليف تلقائي أو ترشيح)، فتُسنَد المهمة ويُسجَّل القرار وتعود النتيجة إلى نظام العميل.">
+    <svg ref={ref} className="fd" viewBox="0 0 1480 420" role="img" aria-label="مسار المستخدم: تدخل المهام الجديدة عبر نظام العميل، فيطبّق Wijha الأهلية، ويرتّب المرشّحين، ثم يطبّق طريقة التكليف (تكليف تلقائي أو ترشيح)، فتُسنَد المهمة ويُسجَّل القرار وتعود النتيجة إلى نظام العميل.">
       <defs>
         <marker id="fd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0 0 L10 5 L0 10 z" className="fd-arrowhead" />
@@ -196,20 +206,22 @@ function FlowDiagram() {
 
       {/* straight connectors */}
       {[[136, 170], [282, 316], [428, 462], [574, 608], [720, 754], [1158, 1192], [1304, 1338]].map(([a, b]) => (
-        <path key={a} d={`M${a} 190 L${b - 2} 190`} className="fd-line" markerEnd="url(#fd-arrow)" />
+        <path key={a} style={turn(turnOf(b))} d={`M${a} 190 L${b - 2} 190`} className="fd-line" markerEnd="url(#fd-arrow)" />
       ))}
-      <path d="M136 190 L168 190" className="fd-line" markerEnd="url(#fd-arrow)" />
+      <path style={turn(1)} d="M136 190 L168 190" className="fd-line" markerEnd="url(#fd-arrow)" />
       {/* branch */}
-      <path d="M866 190 C 886 190, 880 90, 898 90" className="fd-line" markerEnd="url(#fd-arrow)" />
-      <path d="M866 190 C 886 190, 880 290, 898 290" className="fd-line" markerEnd="url(#fd-arrow)" />
-      <path d="M1012 90 C 1032 90, 1026 190, 1044 190" className="fd-line" markerEnd="url(#fd-arrow)" />
-      <path d="M1012 290 C 1032 290, 1026 190, 1044 190" className="fd-line" markerEnd="url(#fd-arrow)" />
+      <path style={turn(6)} d="M866 190 C 886 190, 880 90, 898 90" className="fd-line" markerEnd="url(#fd-arrow)" />
+      <path style={turn(6)} d="M866 190 C 886 190, 880 290, 898 290" className="fd-line" markerEnd="url(#fd-arrow)" />
+      <path style={turn(7)} d="M1012 90 C 1032 90, 1026 190, 1044 190" className="fd-line" markerEnd="url(#fd-arrow)" />
+      <path style={turn(7)} d="M1012 290 C 1032 290, 1026 190, 1044 190" className="fd-line" markerEnd="url(#fd-arrow)" />
       {/* factors */}
+      <g className="fd-step" style={turn(2)}>
       <path d="M372 238 L372 278" className="fd-line fd-dash" />
       <rect x="316" y="278" width="112" height="72" rx="14" className="fd-node fd-soft" />
       <text x="372" y="304" className="fd-title fd-small">العوامل</text>
       <text x="372" y="324" className="fd-desc">الأهلية · الترتيب</text>
       <text x="372" y="339" className="fd-desc">التوزيع · القرار</text>
+      </g>
 
       {flowNodes.map((node) => {
         const cx = node.x + node.w / 2;
@@ -219,7 +231,7 @@ function FlowDiagram() {
         const dark = node.tone === 'accent' || node.tone === 'hex';
         const hexPoints = [[cx - 56, cy], [cx - 28, cy - 52], [cx + 28, cy - 52], [cx + 56, cy], [cx + 28, cy + 52], [cx - 28, cy + 52]].map((p) => p.join(',')).join(' ');
         return (
-          <g key={node.title.join('')}>
+          <g key={node.title.join('')} className="fd-step" style={turn(turnOf(node.x))}>
             {node.tone === 'hex' ? (
               <polygon points={hexPoints} className="fd-hex" />
             ) : (
@@ -241,9 +253,14 @@ const isBranch = (node: FlowNode) => node.y !== 142 && node.tone !== 'hex';
 const flowBranches = flowNodes.filter(isBranch);
 const flowSteps = flowNodes.filter((node) => !isBranch(node));
 
+/* On phones the same flow is a list: each step lights up when it is reached, and the line above it leads there. */
+const stepParts = (root: Element): Part[] => Array.from(root.children, (step, i) => ({ name: `s${i + 1}`, at: () => step.querySelector('.ps-num'), line: 0.8, gap: i ? 180 : 0 }));
+
 function FlowStepper() {
+  const ref = useRef<HTMLOListElement>(null);
+  useDrawing(ref, stepParts);
   return (
-    <ol className="process-stepper" role="list">
+    <ol className="process-stepper" role="list" ref={ref}>
       {flowSteps.map((node, index) => {
         const title = flowText(node.title);
         const text = node.desc.length ? flowText(node.desc) : stack.find((item) => item.title === title)?.text;
@@ -483,7 +500,7 @@ export default function WijhaCaseAr({ onBack }: { onBack: () => void }) {
             <More to="fp-screens">جولة في الشاشات الأربع</More>
           </div>
         </header>
-        <div className="cs-flow" data-reveal tabIndex={0} role="region" aria-label="رسم مسار المستخدم، يُمرَّر أفقيًا"><FlowDiagram /></div>
+        <div className="cs-flow" tabIndex={0} role="region" aria-label="رسم مسار المستخدم، يُمرَّر أفقيًا"><FlowDiagram /></div>
         <p className="cs-note" data-reveal>يعرض المسار نمطين من أنماط التوزيع الأربعة: التكليف التلقائي والترشيح.</p>
         <FlowStepper />
       </section>

@@ -1,5 +1,5 @@
 // the styles come with the English case, which is always loaded
-import { useLang } from './lang';
+import { kash, useLang } from './lang';
 import { RtlTag } from './RtlTag';
 import CaseCover from './CaseCover';
 import { CaseSummary, useFoldList } from './MobileCase';
@@ -520,7 +520,7 @@ export default function WijhaCaseAr({ onBack }: { onBack: () => void }) {
                   <div className="cs-two">
                     <div className="cs-left">
                       <header data-reveal>
-                        <h2 id="cs-problem"><em>المشكلة</em></h2>
+                        <h2 id="cs-problem"><em>{kash('المشكلة')}</em></h2>
                         <p className="cs-sub">حين تدخل المهمة إلى النظام، لا يعود السؤال الصعب ما هي، بل من يتولّاها، ولماذا هذا الشخص.</p>
                       </header>
                       <figure className="cs-map">
@@ -579,7 +579,7 @@ export default function WijhaCaseAr({ onBack }: { onBack: () => void }) {
                     <p className="cs-band-sub" data-reveal>يُظهر هذا النموذج تكليفًا واضحًا يمكن تتبّعه من أوله إلى آخره، دون أن يُربك سير العمل القائم.</p>
                     <ul className="cs-band-list">
                       {demonstrates.map((item, index) => (
-                        <li key={item.title} data-reveal><span>{String(index + 1).padStart(2, '0')}</span><h3>{item.title}</h3><p>{item.text}</p></li>
+                        <li key={item.title} data-reveal><span>{String(index + 1).padStart(2, '0')}</span><h3>{kash(item.title)}</h3><p>{item.text}</p></li>
                       ))}
                     </ul>
                   </div>

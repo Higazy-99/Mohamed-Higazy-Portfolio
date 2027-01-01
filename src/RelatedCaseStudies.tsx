@@ -1,6 +1,6 @@
 import CoverArt from './CoverArt';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { caseHref, useLang } from './lang';
+import { caseHref, Kash, useLang } from './lang';
 import { caseAr } from './caseAr';
 import type { CSSProperties, MouseEvent } from 'react';
 import { highlights } from './selection';
@@ -45,7 +45,7 @@ export default function RelatedCaseStudies({ currentPath, onNavigate }: RelatedC
           <Arrow aria-hidden="true"/>
         </a>
         <header className="related-work-head" data-reveal>
-          <h2 id="related-work-title">{ar ? <>أعمال <em>أخرى</em></> : <>More <em>work</em></>}</h2>
+          <h2 id="related-work-title">{ar ? <>أعمال <em><Kash show="أخـــرى" say="أخرى"/></em></> : <>More <em>work</em></>}</h2>
         </header>
         <ul className="related-work-grid" aria-label={ar ? 'دراسات حالة أخرى' : 'Other case studies'}>
           {caseStudies.map((project, index) => (

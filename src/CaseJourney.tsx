@@ -1,7 +1,7 @@
 import { Expand } from 'lucide-react';
 import WijhaWindow, { type ScreenName } from './WijhaWindow';
 import { useLayoutEffect, useRef, useState } from 'react';
-import { useLang } from './lang';
+import { kash, useLang } from './lang';
 
 /* The Arabic walkthroughs. The screens stay as delivered; only the words around them change. */
 const toursAr: Partial<Record<string, string[][]>> = {
@@ -129,7 +129,7 @@ export default function CaseJourney({ project }: { project: keyof typeof tours }
       </div>
       <div className="journey-scenes">
         {steps.map(([file, title, text, alt], i) => <figure key={file} data-screen={file} data-active={active === i}>
-          <figcaption><span className="eyebrow">0{i + 1} / 0{steps.length}</span><h3>{title}</h3><p>{text}</p></figcaption>
+          <figcaption><span className="eyebrow">0{i + 1} / 0{steps.length}</span><h3>{ar ? kash(title) : title}</h3><p>{text}</p></figcaption>
           <div>{project === 'wijha' ? <WijhaWindow file={file as ScreenName} alt={alt}/> :
             <button className="screen-preview" aria-label={ar ? `تكبير: ${title}` : `Enlarge ${title}`} onClick={event => {
               const dialog = viewer.current!;

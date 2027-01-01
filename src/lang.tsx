@@ -30,3 +30,12 @@ export const linkPath = (a: HTMLAnchorElement) => basePath(a.pathname);
 export const CV = '/cv.pdf?v=3';
 /** A heading word drawn with a kashida: screen readers and search get the plain spelling. */
 export const Kash = ({ show, say }: { show: string; say: string }) => <><span aria-hidden="true">{show}</span><span className="sr-only">{say}</span></>;
+/** Short Arabic headings in the case studies that carry one kashida (same word, same place, on every page). */
+const KASH: Record<string, string> = {
+  'المشكلة': 'المشكـــلة', 'توثيق القرار': 'توثيق القـــرار', 'إظهار التقييم': 'إظهار التقييـــم', 'ضبط القواعد': 'ضبط القـــواعد',
+  'إبقاء القرار للإنسان': 'إبقاء القرار للإنســـان', 'المفتّش': 'المفتّـــش', 'المسؤول': 'المســـؤول',
+  'تحديد المهمة': 'تحديد المهـــمة', 'فحص الموقع': 'فحص الموقـــع', 'تأكيد الإرسال': 'تأكيد الإرســـال', 'متابعة النشاط': 'متابعة النشـــاط',
+  'المشجّع المسافر': 'المشجّع المســـافر', 'نظام المكافآت': 'نظام المكـــافآت',
+};
+/** The heading with its kashida where it has one, plain otherwise. */
+export const kash = (text: string) => KASH[text] ? <Kash show={KASH[text]} say={text}/> : text;

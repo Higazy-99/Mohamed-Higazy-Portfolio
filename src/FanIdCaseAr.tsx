@@ -7,6 +7,7 @@ import FanIdRoute from './FanIdRoute';
 import { ArrowRight, ArrowUpLeft, ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Zoomable } from './CaseStudy';
+import { kash } from './lang';
 
 /* UX case study: Fan-ID for the AFC Asian Cup 2027. UX work up to the proof of concept; the UI was designed by a Product Designer. */
 
@@ -738,7 +739,7 @@ export default function FanIdCaseAr({ onBack }: { onBack: () => void }) {
                   <div className="fid-persona-card">
                     <img className="fid-persona-photo" src={`${BASE}/persona.svg`} alt="رسم للمشجّع المسافر بوشاح وحقيبة ظهر وبطاقة Fan-ID معلّقة" width={400} height={400} />
                     <span className="fid-persona-tag">شخصية أولية · مشجّع دولي</span>
-                    <h3>المشجّع المسافر</h3>
+                    <h3>{kash('المشجّع المسافر')}</h3>
                     <p>مشجّع يسافر إلى البطولة، ويمرّ بالمطار والفندق ومنطقة المشجّعين والمترو وبوابة الملعب.</p>
                     <p className="fid-persona-note">مبنية على البحث المكتبي والمقارنة، لا على مقابلات. ويجب التحقّق منها مع المشجّعين قبل البناء.</p>
                     <p className="fid-persona-seg">ويذكر البحث فئتين أخريين: المشجّعين المتحمّسين، والمشجّعين العابرين.</p>

@@ -8,6 +8,7 @@ import { ArrowRight, ArrowUpLeft, BarChart3, Bell, CalendarCheck, Check, CircleC
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Zoomable } from './CaseStudy';
+import { kash } from './lang';
 
 /* Experience design case: Smart Book Fair, an end-to-end concept for the digital visitor experience (concept delivered May 2025).
    One chain runs through the page: problem -> objective -> feature -> measure. A concept: no results, targets or decisions are claimed.
@@ -259,7 +260,7 @@ function FeatureHead({ index, id, title, lead, solves, badge, onDark }: { index:
   return (
     <header className="bf-fhead">
       <span>الميزة {num(index)}</span>
-      <h3 id={id}>{title}</h3>
+      <h3 id={id}>{kash(title)}</h3>
       {badge && (onDark ? <ol className="bf-chips" aria-label="يصل في"><li>{badge}</li></ol> : <ul className="bf-jm-tags" aria-label="يصل في"><li>{badge}</li></ul>)}
       <p>{lead}</p>
       <p className="bf-solves">{solves}</p>

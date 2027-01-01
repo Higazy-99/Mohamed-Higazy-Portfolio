@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { FlowDiagram, FlowList, adminFlowAr, adminStepsAr, inspectorFlowAr, inspectorStepsAr } from './StcFlows';
 import { Prototype, type ProtoTarget } from './StcPrototype';
 import StcDeskResearch from './StcDeskResearch';
+import { kash } from './lang';
 
 /* The STC Inspector case in Arabic. Same structure, ids and classes as StcInspectorCase.tsx, written from its meaning.
    Facts, numbers, roles and status stay exactly as in the English case. */
@@ -420,7 +421,7 @@ export default function StcInspectorCaseAr({ onBack }: { onBack: () => void }) {
         </header>
         <div className="mk-duo" data-reveal>
           <div className="mk-person">
-            <div className="mk-person-txt"><span className="mk-kicker">في الموقع</span><h3>المفتّش</h3><p>{roles[0].summary}</p></div>
+            <div className="mk-person-txt"><span className="mk-kicker">في الموقع</span><h3>{kash('المفتّش')}</h3><p>{roles[0].summary}</p></div>
             <figure className="mk-phone"><img src="/case/stc-inspector/m-home.webp" alt="الشاشة الرئيسية لتطبيق المفتّش: عدّادات التذاكر الجديدة والمكتملة والمعلّقة، ثم التذاكر الجديدة." loading="lazy" /></figure>
           </div>
           <div className="mk-ticket" aria-label="حيث يلتقي الدوران">
@@ -431,7 +432,7 @@ export default function StcInspectorCaseAr({ onBack }: { onBack: () => void }) {
             </ol>
           </div>
           <div className="mk-person">
-            <div className="mk-person-txt"><span className="mk-kicker">في المكتب</span><h3>المسؤول</h3><p>{roles[1].summary}</p></div>
+            <div className="mk-person-txt"><span className="mk-kicker">في المكتب</span><h3>{kash('المسؤول')}</h3><p>{roles[1].summary}</p></div>
             <figure className="mk-web"><img src="/case/stc-inspector/a-dashboard.webp" alt="لوحة متابعة المسؤول بأعداد عمليات التفتيش وأحدث التذاكر." loading="lazy" /></figure>
           </div>
         </div>

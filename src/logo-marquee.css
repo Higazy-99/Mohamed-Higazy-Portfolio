@@ -9,8 +9,10 @@
 .logo-marquee-row img { width: auto; max-width: 260px; height: calc(var(--logo-h, 36) * 1.65px); object-fit: contain; filter: brightness(0) invert(1); }
 .logo-marquee:is(:hover, :focus-within) .logo-marquee-track { animation-play-state: paused; }
 @keyframes logo-marquee { to { translate: -50% 0; } }
-/* Arabic page reads right to left, so the band moves the other way. */
-[dir="rtl"] .logo-marquee-track { animation-direction: reverse; }
+/* Arabic page reads right to left, so the band moves the other way. The track starts at the right edge there,
+   with the copy row on its left, so it slides right by one row; running the left keyframes backwards emptied the band. */
+[dir="rtl"] .logo-marquee-track { animation-name: logo-marquee-rtl; }
+@keyframes logo-marquee-rtl { to { translate: 50% 0; } }
 /* on a very wide screen one row still has to be wider than the window, or the loop would show a gap */
 @media (min-width: 2600px) { .logo-marquee-row li { padding: 0 3.2vw; } }
 @media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {

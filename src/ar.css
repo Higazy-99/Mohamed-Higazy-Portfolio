@@ -195,4 +195,6 @@
 [dir="rtl"] .studio-contact a:hover svg:not(.h-mark) { translate:-3px -3px; }
 [dir="rtl"] .related-project:hover .related-project-arrow, [dir="rtl"] .related-project:focus-visible .related-project-arrow { translate:-2px; }
 @media (prefers-reduced-motion: reduce) { [dir="rtl"] .studio-contact a:hover svg:not(.h-mark), [dir="rtl"] .related-project:hover .related-project-arrow, [dir="rtl"] .related-project:focus-visible .related-project-arrow { translate:none; } }
+/* case-page Contact: the Arabic heading's low letters need room above the line under it */
+[dir="rtl"] .studio-contact > div:first-child h2 { line-height:1.3; }
 /* rtl:end:ignore */

@@ -171,3 +171,7 @@
 /* rtl:end:ignore */
 /* with the kashida, the Work heading takes two lines on phones, as "Selected work" does: open the lines so they don't touch */
 @media(max-width:760px),(max-width:1024px) and (orientation:portrait) { [dir="rtl"] .studio .pw > h2.hs-title { line-height:1.08; } }
+/* next case card: the cover sits on the left and the words on the right (the mirrored rule above leaves both sides free, so the cover slid under the words) */
+@media(min-width:761px) { [dir="rtl"] .next-cover img { left:0; right:auto; } }
+/* more work card: the Wijha cover is a picture, so it keeps the English crop and its name stays whole on the left */
+[dir="rtl"] .case-page .related-project-image > .wijha-art { left:-4%; right:auto; }

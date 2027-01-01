@@ -5,7 +5,7 @@ import './about-phone.css';
 import { CV, useLang } from '../lang';
 
 const intro = 'I’m Mohamed, a UX Designer based in Giza. I’ve spent over three years designing complex digital products for government and enterprise teams, from early research to products that went live.';
-const shift = 'In customer experience, I solved problems after they happened. In UX, I design so they don’t.';
+const shift = 'Before I designed for users, I listened to them every day in customer experience. So I start every design with what they’re trying to get done.';
 const method = 'I do that through research, service blueprints and interactive prototypes, working with product and engineering teams.';
 /* About numbers show depth (the hero shows scale), biggest first. FLOWS is one value for both languages; the Arabic label takes the singular accusative after 11 to 99 and the plain singular after 100. */
 const FLOWS = '75+';
@@ -15,7 +15,7 @@ const numbersAr = [[flowsAr, FLOWS], ['رحلة عميل', '20+'], ['منتجا�
 const Numbers = ({ ar }: { ar: boolean }) => <>{(ar ? numbersAr : numbers).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</>;
 const AR = {
   intro: 'أنا محمد، مصمم تجربة مستخدم مقيم في الجيزة. أعمل منذ أكثر من ثلاث سنوات على تصميم منتجات رقمية معقّدة للجهات الحكومية والشركات، من مرحلة البحث حتى منتجات أُطلقت فعلًا.',
-  shift: 'في تجربة العملاء، كنتُ أحلّ المشكلات بعد حدوثها. أما الآن فأصمّم ما يجنّب المستخدم الوقوع فيها.',
+  shift: 'قبل أن أصمّم للمستخدمين، كنتُ أستمع إليهم كل يوم في تجربة العملاء. لذلك أبدأ كل تصميم بما يريد المستخدم إنجازه.',
   method: 'أعتمد في ذلك على البحث ومخططات الخدمة والنماذج التفاعلية، بالتعاون مع فرق المنتج والهندسة.',
 };
 

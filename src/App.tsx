@@ -521,7 +521,7 @@ function HomeFooter({ home }: { home: boolean }) {
         <nav aria-label={t('Contact links', 'روابط التواصل')}>
           <a href={LINKEDIN}>LinkedIn {ar ? <ArrowUpLeft/> : <ArrowUpRight/>}</a>
           <a href={BEHANCE}>Behance {ar ? <ArrowUpLeft/> : <ArrowUpRight/>}</a>
-          <a href="/cv.pdf?v=3" target="_blank" rel="noreferrer">{t('Resume', 'السيرة الذاتية')} {ar ? <ArrowUpLeft/> : <ArrowUpRight/>}</a>
+          <a href="/cv.pdf?v=4" target="_blank" rel="noreferrer">{t('Resume', 'السيرة الذاتية')} {ar ? <ArrowUpLeft/> : <ArrowUpRight/>}</a>
         </nav>
       </>}
       <div className="closing-name" aria-hidden="true" dir="ltr" lang="en">Higazy.</div>

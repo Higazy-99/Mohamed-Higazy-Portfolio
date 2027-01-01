@@ -1,174 +1,185 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import './stc-desk-research.css';
 import { useLang } from './lang';
 
 /* Desk research, inside 01 · Context of the STC Inspector case.
-   The page holds the problems in the words of the concept's own research; beside it (under it below 1201px) is what the concept did about them.
-   The text sits on a CSS grid. Only the connector lines are measured, and they are decoration. */
+   A line drawing: the five problems the concept's research found, on the hotel's side and the inspector's side,
+   all lead into one central system, and the MVP started from there with the inspector app.
+   Everything is real text on a CSS grid. Only the connecting lines are measured, and they are decoration.
+   The lines are measured from where the boxes really sit, so right to left needs no mirroring. */
 
-type Phrase = 'disruptions' | 'compliance' | 'information' | 'manual' | 'documentation';
-type Answer = { title: string; text: string; to: Phrase[]; reads: string };
+type Answer = { title: string; text: string; reads: string };
 
-const hotelAnswers: Answer[] = [
-  { title: 'A self-assessment with a score', text: 'The concept let hotels find and fix issues before the visit.', to: ['disruptions', 'compliance'], reads: 'For operational disruptions and low compliance rates: ' },
-  { title: 'Staff training and an offline document center', text: 'With current regulations, guidelines and best practices.', to: ['information'], reads: 'For outdated information: ' },
-];
+/** What the concept planned for each side. The drawing shows the centre; the rest sits in the fold so nothing is lost. */
+export const deskAnswers = {
+  en: {
+    hotelPhase: 'Hotel tools, left for a later phase',
+    inspectorPhase: 'Where the MVP started',
+    hotel: [
+      { title: 'A self-assessment with a score', text: 'The concept let hotels find and fix issues before the visit.', reads: 'For operational disruptions and low compliance rates' },
+      { title: 'Staff training and an offline document center', text: 'With current regulations, guidelines and best practices.', reads: 'For outdated information' },
+    ] as Answer[],
+    inspector: [
+      { title: 'A mobile app for inspectors', text: 'To record findings, upload evidence and submit reports.', reads: 'For manual inspection processes' },
+      { title: 'One central system', text: 'For all the compliance data.', reads: 'For fragmented documentation' },
+    ] as Answer[],
+  },
+  ar: {
+    hotelPhase: 'أدوات الفنادق، مؤجّلة إلى مرحلة لاحقة',
+    inspectorPhase: 'من هنا بدأ المنتج الأولي',
+    hotel: [
+      { title: 'تقييم ذاتي بنتيجة', text: 'أتاح المفهوم للفنادق اكتشاف المشكلات ومعالجتها قبل الزيارة.', reads: 'لتعطّل سير العمل وانخفاض معدلات الالتزام' },
+      { title: 'تدريب الموظفين ومركز وثائق يعمل دون اتصال', text: 'يضم الأنظمة والإرشادات وأفضل الممارسات المحدّثة.', reads: 'لقِدم المعلومات' },
+    ] as Answer[],
+    inspector: [
+      { title: 'تطبيق جوال للمفتّشين', text: 'لتسجيل النتائج، ورفع الأدلة، وإرسال التقارير.', reads: 'لإجراءات التفتيش اليدوية' },
+      { title: 'نظام مركزي واحد', text: 'لجميع بيانات الالتزام.', reads: 'للتوثيق المتفرّق' },
+    ] as Answer[],
+  },
+};
 
-const inspectorAnswers: Answer[] = [
-  { title: 'A mobile app for inspectors', text: 'To record findings, upload evidence and submit reports.', to: ['manual'], reads: 'For manual inspection processes: ' },
-  { title: 'One central system', text: 'For all the compliance data.', to: ['documentation'], reads: 'For fragmented documentation: ' },
-];
-
-const hotelAnswersAr: Answer[] = [
-  { title: 'تقييم ذاتي بنتيجة', text: 'أتاح المفهوم للفنادق اكتشاف المشكلات ومعالجتها قبل الزيارة.', to: ['disruptions', 'compliance'], reads: 'لتعطّل سير العمل وانخفاض معدلات الالتزام: ' },
-  { title: 'تدريب الموظفين ومركز وثائق يعمل دون اتصال', text: 'يضم الأنظمة والإرشادات وأفضل الممارسات المحدّثة.', to: ['information'], reads: 'لقِدم المعلومات: ' },
-];
-
-const inspectorAnswersAr: Answer[] = [
-  { title: 'تطبيق جوال للمفتّشين', text: 'لتسجيل النتائج، ورفع الأدلة، وإرسال التقارير.', to: ['manual'], reads: 'لإجراءات التفتيش اليدوية: ' },
-  { title: 'نظام مركزي واحد', text: 'لجميع بيانات الالتزام.', to: ['documentation'], reads: 'للتوثيق المتفرّق: ' },
-];
-
-const Mark = ({ id, children }: { id: Phrase; children: string }) => <mark data-phrase={id}>{children}</mark>;
-
-const Answers = ({ phase, items }: { phase: string; items: Answer[] }) => (
-  <div className="dr-answers">
-    <p className="dr-phase">{phase}</p>
-    <ul>
-      {items.map((item) => (
-        <li key={item.title} data-to={item.to.join(' ')}>
-          <h5><span className="sr-only">{item.reads}</span>{item.title}</h5>
-          <p>{item.text}</p>
-        </li>
-      ))}
-    </ul>
-  </div>
-);
-
-/** Lines from each marked phrase to its answer. Two columns: out of the page to the right. Stacked: down the left margin. */
-function measure(map: HTMLElement): string[] {
-  const box = map.getBoundingClientRect();
-  // right to left: the same lines are measured from the right edge, and the drawing is mirrored
-  const rtl = getComputedStyle(map).direction === 'rtl';
-  const L = (r: DOMRect) => (rtl ? box.right - r.right : r.left - box.left);
-  const R = (r: DOMRect) => (rtl ? box.right - r.left : r.right - box.left);
-  const stacked = getComputedStyle(map).getPropertyValue('--dr-stacked').trim() === '1';
-  const n = (value: number) => Math.round(value * 10) / 10;
-  const paths: string[] = [];
-  map.querySelectorAll<HTMLElement>('.dr-side').forEach((side) => {
-    const items = Array.from(side.querySelectorAll<HTMLElement>('li[data-to]'))
-      .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
-    items.forEach((item, order) => {
-      const title = item.querySelector('h5')!;
-      const titleBox = title.getBoundingClientRect();
-      const line = parseFloat(getComputedStyle(title).lineHeight);
-      const endY = titleBox.top - box.top + line / 2;
-      const endX = L(titleBox) - (stacked ? 4 : 16);
-      item.dataset.to!.split(' ').forEach((id) => {
-        const mark = side.querySelector(`mark[data-phrase="${id}"]`)!.getBoundingClientRect();
-        const y = mark.top - box.top + mark.height / 2;
-        const gap = endY - y;
-        if (stacked) {
-          // the first answer takes the inner lane, so the lines never cross
-          const x = L(titleBox) - (order === 0 ? 12 : 22);
-          paths.push(`M${n(L(mark) + 2)} ${n(y)}H${n(x + 6)}Q${n(x)} ${n(y)} ${n(x)} ${n(y + 6)}V${n(endY - 6)}Q${n(x)} ${n(endY)} ${n(x + 6)} ${n(endY)}H${n(endX)}`);
-          return;
-        }
-        const startX = R(mark) + 4;
-        if (Math.abs(gap) < 6) {
-          paths.push(`M${n(startX)} ${n(y)}H${n(endX)}`);
-          return;
-        }
-        const x = box.width / 2 + 26;
-        const turn = 9 * Math.sign(gap);
-        paths.push(`M${n(startX)} ${n(y)}H${n(x - 9)}Q${n(x)} ${n(y)} ${n(x)} ${n(y + turn)}V${n(endY - turn)}Q${n(x)} ${n(endY)} ${n(x + 9)} ${n(endY)}H${n(endX)}`);
-      });
-    });
-  });
-  return paths;
+/** The two groups of answers, for the fold. */
+export function DeskAnswers() {
+  const t = deskAnswers[useLang() === 'ar' ? 'ar' : 'en'];
+  const group = (phase: string, items: Answer[], lit: boolean) => (
+    <div className={`dr-plan-group${lit ? ' is-lit' : ''}`}>
+      <p className="dr-plan-phase">{phase}</p>
+      <ul>
+        {items.map((a) => (
+          <li key={a.title}><small>{a.reads}</small><h4>{a.title}</h4><p>{a.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  );
+  return <div className="dr-plan">{group(t.inspectorPhase, t.inspector, true)}{group(t.hotelPhase, t.hotel, false)}</div>;
 }
 
-export default function StcDeskResearch({ children }: { children?: ReactNode }) {
-  const ar = useLang() === 'ar';
-  const mapRef = useRef<HTMLDivElement>(null);
-  const [lines, setLines] = useState<string[]>([]);
+export type Line = { d: string; lit: boolean };
+const n = (v: number) => Math.round(v * 10) / 10;
 
+/** Redraws the connecting lines whenever the drawing changes size, an image loads or its fonts arrive. */
+export function useLines(ref: RefObject<HTMLElement | null>, measure: (root: HTMLElement) => Line[]) {
+  const [lines, setLines] = useState<Line[]>([]);
   useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
+    const root = ref.current;
+    if (!root) return;
     let alive = true;
     const draw = () => {
       if (!alive) return;
-      const next = measure(map);
-      setLines((prev) => (prev.join() === next.join() ? prev : next));
+      const next = measure(root);
+      setLines((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
     };
     const observer = new ResizeObserver(draw);
-    observer.observe(map);
-    // the serif can arrive after the first draw and change the width of the marks without resizing the map
+    observer.observe(root);
+    const imgs = Array.from(root.querySelectorAll('img'));
+    imgs.forEach((img) => img.addEventListener('load', draw));
     document.fonts?.addEventListener('loadingdone', draw);
-    return () => { alive = false; observer.disconnect(); document.fonts?.removeEventListener('loadingdone', draw); };
-  }, []);
+    draw();
+    return () => {
+      alive = false;
+      observer.disconnect();
+      imgs.forEach((img) => img.removeEventListener('load', draw));
+      document.fonts?.removeEventListener('loadingdone', draw);
+    };
+  }, [ref, measure]);
+  return lines;
+}
+
+function measureStc(root: HTMLElement): Line[] {
+  const box = root.getBoundingClientRect();
+  const hub = root.querySelector('.cv-hub-dot')!.getBoundingClientRect();
+  const cx = hub.left + hub.width / 2 - box.left;
+  const cy = hub.top + hub.height / 2 - box.top;
+  const r = hub.width / 2;
+  const ring = parseFloat(getComputedStyle(root).getPropertyValue('--cv-ring')) || 0;
+  const stacked = getComputedStyle(root).getPropertyValue('--cv-stacked').trim() === '1';
+  const out: Line[] = [];
+  root.querySelectorAll<HTMLElement>('.cv-item').forEach((item) => {
+    const lit = item.classList.contains('is-lit');
+    const dot = item.querySelector('.cv-dot')!.getBoundingClientRect();
+    const x0 = dot.left + dot.width / 2 - box.left;
+    const y0 = dot.top + dot.height / 2 - box.top;
+    if (!stacked) {
+      // across: every line meets the hub's near edge, level with its centre
+      const x1 = x0 < cx ? cx - r - ring : cx + r + ring;
+      const m = (x0 + x1) / 2;
+      out.push({ lit, d: `M${n(x0)} ${n(y0)}C${n(m)} ${n(y0)} ${n(m)} ${n(cy)} ${n(x1)} ${n(cy)}` });
+      return;
+    }
+    // down: the hotel's lines meet at the top of the hub, the inspector's come in from its sides
+    if (!lit) {
+      const y1 = cy - r;
+      out.push({ lit, d: `M${n(x0)} ${n(y0)}C${n(x0)} ${n(y0 + (y1 - y0) * 0.34)} ${n(cx)} ${n(y0 + (y1 - y0) * 0.19)} ${n(cx)} ${n(y1)}` });
+      return;
+    }
+    const side = x0 < cx ? -1 : 1;
+    const x1 = cx + side * r * Math.cos(Math.PI / 5);
+    const y1 = cy - r * Math.sin(Math.PI / 5);
+    out.push({ lit, d: `M${n(x0)} ${n(y0)}C${n(x0)} ${n(y1)} ${n(x1 + side * Math.min(40, Math.abs(x0 - x1) * 0.5))} ${n(y1)} ${n(x1)} ${n(y1)}` });
+  });
+  return out;
+}
+
+const copy = {
+  en: {
+    kind: 'Desk research', from: 'From team reports, the client, and similar platforms', title: 'Five problems, on both sides of the inspection',
+    hotelSide: 'The hotel’s side', inspectorSide: 'The inspector’s side',
+    hotel: [['Operational disruptions', 'during inspections'], ['Low compliance rates', 'due to lack of understanding'], ['Outdated information', '']],
+    inspector: [['Manual inspection processes', ''], ['Fragmented documentation', '']],
+    hub: 'One central system', hubReads: 'The concept’s answer to all five: ',
+    found: 'Found in the research', answer: 'The concept’s answer', mvp: 'The MVP started with the inspector',
+    alt: 'The inspector app’s inspection form for a hotel: overview tab with facility details, checkboxes and a photo upload, with Report violation and Next buttons.',
+  },
+  ar: {
+    kind: 'بحث مكتبي', from: 'من تقارير الفرق، وما ذكره العميل، والمنصات المشابهة', title: 'خمس مشكلات على جانبي عملية التفتيش',
+    hotelSide: 'جانب الفندق', inspectorSide: 'جانب المفتّش',
+    hotel: [['تعطّل سير العمل', 'أثناء التفتيش'], ['انخفاض معدلات الالتزام', 'بسبب ضعف فهم المتطلبات'], ['قِدم المعلومات', '']],
+    inspector: [['إجراءات التفتيش اليدوية', ''], ['التوثيق المتفرّق', '']],
+    hub: 'نظام مركزي واحد', hubReads: 'ما قدّمه المفهوم للمشكلات الخمس: ',
+    found: 'ما كشفه البحث', answer: 'ما قدّمه المفهوم', mvp: 'بدأ المنتج الأولي بالمفتّش',
+    alt: 'نموذج التفتيش في تطبيق المفتّش لأحد الفنادق: تبويب النظرة العامة ببيانات المنشأة، وخانات الاختيار، ورفع الصور، مع زرّي الإبلاغ عن مخالفة والتالي.',
+  },
+};
+
+export default function StcDeskResearch({ children }: { children?: ReactNode }) {
+  const ar = useLang() === 'ar';
+  const t = copy[ar ? 'ar' : 'en'];
+  const ref = useRef<HTMLDivElement>(null);
+  const lines = useLines(ref, measureStc);
+
+  const item = ([main, sub]: string[], lit: boolean) => (
+    <li key={main} className={`cv-item${lit ? ' is-lit' : ''}`}>
+      <span className="cv-text"><b>{main}</b>{sub && <span className="cv-sub"> {sub}</span>}</span>
+      <span className="cv-dot" aria-hidden="true" />
+    </li>
+  );
 
   return (
     <div className="dr">
       <div className="dr-top" data-reveal>
-        <p className="dr-kind">{ar ? 'بحث مكتبي' : 'Desk research'}</p>
-        <p className="dr-from">{ar ? 'من تقارير الفرق، وما ذكره العميل، والمنصات المشابهة' : 'From team reports, the client, and similar platforms'}</p>
-        <h3>{ar ? 'خمس مشكلات على جانبي عملية التفتيش' : 'Five problems, on both sides of the inspection'}</h3>
+        <p className="dr-kind">{t.kind}</p>
+        <p className="dr-from">{t.from}</p>
+        <h3>{t.title}</h3>
       </div>
-      <div className="dr-map" ref={mapRef} data-reveal>
-        <div className="dr-side is-hotel">
-          <div className="dr-page">
-            <h4>{ar ? 'جانب الفندق' : 'The hotel’s side'}</h4>
-            {ar ? <>
-            <p>
-              <span className="dr-ln"><Mark id="disruptions">تعطّل سير العمل</Mark></span>{' '}
-              <span className="dr-ln">أثناء التفتيش.</span>
-            </p>
-            <p>
-              <span className="dr-ln"><Mark id="compliance">انخفاض معدلات الالتزام،</Mark></span>{' '}
-              <span className="dr-ln">بسبب ضعف فهم المتطلبات،</span>{' '}
-              <br className="dr-br" />
-              <span className="dr-ln"><Mark id="information">وقِدم المعلومات،</Mark></span>{' '}
-              <span className="dr-ln">ومحدودية الموارد.</span>
-            </p>
-            </> : <>
-            <p>
-              <span className="dr-ln"><Mark id="disruptions">Operational disruptions</Mark></span>{' '}
-              <span className="dr-ln">during inspections.</span>
-            </p>
-            <p>
-              <span className="dr-ln"><Mark id="compliance">Low compliance rates</Mark></span>{' '}
-              <span className="dr-ln">due to lack of understanding,</span>{' '}
-              <br className="dr-br" />
-              <span className="dr-ln"><Mark id="information">outdated information,</Mark></span>{' '}
-              <span className="dr-ln">and resource constraints.</span>
-            </p>
-            </>}
-          </div>
-          <Answers phase={ar ? 'أدوات الفنادق، مؤجّلة إلى مرحلة لاحقة' : 'Hotel tools, left for a later phase'} items={ar ? hotelAnswersAr : hotelAnswers} />
+      <div className="cv" ref={ref} data-reveal>
+        <div className="cv-group is-hotel">
+          <h4>{t.hotelSide}</h4>
+          <ul>{t.hotel.map((p) => item(p, false))}</ul>
         </div>
-        <div className="dr-side is-inspector">
-          <div className="dr-page">
-            <h4>{ar ? 'جانب المفتّش' : 'The inspector’s side'}</h4>
-            {ar ? <p>
-              <span className="dr-ln"><Mark id="manual">إجراءات التفتيش اليدوية،</Mark></span>{' '}
-              <br className="dr-br" />
-              <span className="dr-ln"><Mark id="documentation">والتوثيق المتفرّق،</Mark></span>{' '}
-              <span className="dr-ln">وتكرار الجهد،</span>{' '}
-              <span className="dr-ln">كلها تسبّب التأخير وضعف الكفاءة.</span>
-            </p> : <p>
-              <span className="dr-ln"><Mark id="manual">Manual inspection processes,</Mark></span>{' '}
-              <br className="dr-br" />
-              <span className="dr-ln"><Mark id="documentation">fragmented documentation,</Mark></span>{' '}
-              <span className="dr-ln">and redundant efforts cause delays</span>{' '}
-              <span className="dr-ln">and inefficiencies.</span>
-            </p>}
-          </div>
-          <Answers phase={ar ? 'من هنا بدأ المنتج الأولي' : 'Where the MVP started'} items={ar ? inspectorAnswersAr : inspectorAnswers} />
+        <div className="cv-group is-inspector">
+          <h4>{t.inspectorSide}</h4>
+          <ul>{t.inspector.map((p) => item(p, true))}</ul>
         </div>
-        <svg className="dr-lines" aria-hidden="true" focusable="false" style={ar ? { transform: 'scaleX(-1)' } : undefined}>
-          {lines.map((d) => <path key={d} d={d} />)}
+        <p className="cv-cap cv-cap-found">{t.found}</p>
+        <div className="cv-hub">
+          <span className="cv-hub-dot"><span className="sr-only">{t.hubReads}</span>{t.hub}</span>
+        </div>
+        <p className="cv-cap cv-cap-answer">{t.answer}</p>
+        <svg className="cv-arrow" viewBox="0 0 130 24" aria-hidden="true" focusable="false"><path d="M1 12H127M115 3L127 12L115 21" /></svg>
+        <p className="cv-cap cv-cap-mvp">{t.mvp}</p>
+        <figure className="cv-screen"><img src="/case/stc-inspector/m-inspection.webp" alt={t.alt} loading="lazy" width="616" height="1333" /></figure>
+        <svg className="cv-lines" aria-hidden="true" focusable="false">
+          {lines.map((l) => <path key={l.d} d={l.d} className={l.lit ? 'is-lit' : undefined} />)}
         </svg>
       </div>
       {children && <div className="dr-end" data-reveal>{children}</div>}

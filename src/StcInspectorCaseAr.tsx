@@ -7,7 +7,7 @@ import { ArrowDown, ArrowRight, ArrowUpLeft } from 'lucide-react';
 import { useState } from 'react';
 import { FlowDiagram, FlowList, adminFlowAr, adminStepsAr, inspectorFlowAr, inspectorStepsAr } from './StcFlows';
 import { Prototype, type ProtoTarget } from './StcPrototype';
-import StcDeskResearch from './StcDeskResearch';
+import StcDeskResearch, { DeskAnswers } from './StcDeskResearch';
 import { kash } from './lang';
 
 /* The STC Inspector case in Arabic. Same structure, ids and classes as StcInspectorCase.tsx, written from its meaning.
@@ -551,6 +551,8 @@ export default function StcInspectorCaseAr({ onBack }: { onBack: () => void }) {
             <div className="mk-in">
               {f.id === 'fp-context' && (
                 <div>
+                  <h3 className="stc-small-h dr-plan-h">{'ما خطّط له المفهوم لكل جانب'}</h3>
+                  <DeskAnswers />
                   <h3 className="stc-small-h">نقاط الألم كما طرحتها فرق المشروع، وما فعله المنتج الأولي بكل منها</h3>
                   <ul className="stc-pains">
                     {pains.map((p, index) => (

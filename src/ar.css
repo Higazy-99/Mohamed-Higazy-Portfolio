@@ -101,8 +101,6 @@
 [dir="rtl"] .case-page, [dir="rtl"] .nav-wrap, [dir="rtl"] .related-work { --display:"Thmanyah Sans", "DM Sans", sans-serif; --text:var(--display); }
 [dir="rtl"] .case-page h2:not([lang="en"]) { line-height:1.18; }
 [dir="rtl"] .case-page :is(p, li, dd):not([lang="en"]) { line-height:1.65; }
-[dir="rtl"] .dr-page { font-family:"Thmanyah Sans", "Source Serif 4", Georgia, serif; }
-@media (min-width: 1201px) { [dir="rtl"] .dr-map::before { inset:0 calc(var(--gutter) * -1) 0 50%; } }
 /* arrows between steps point the way the steps read */
 [dir="rtl"] :is(.stc-life li + li, .mk-chain li + li)::before, [dir="rtl"] :is(.bf-phases > li:not(:last-child), .bf-phases ol li:first-child)::after { content:"←"; content:"←" / ""; }
 /* rtl:end:ignore */
@@ -119,13 +117,9 @@
 }
 
 /* rtl:begin:ignore */
-/* desk research, stacked: the side lane sits in the right margin, with the same gap as the English */
-@media (max-width: 1200px) {
-  [dir="rtl"] .dr-page { padding: 28px var(--dr-pad) 34px 18px; }
-  [dir="rtl"] .dr-answers { padding: 26px var(--dr-pad) 0 20px; }
-  [dir="rtl"] .dr mark { margin-right: -0.28em; margin-left: -0.1em; }
-}
-@media (min-width: 700px) and (max-width: 1200px) { [dir="rtl"] .dr-page { padding-block: 36px 42px; } }
+/* desk research drawing: the arrow to the app points the way the drawing reads; on phones it points down in both languages */
+[dir="rtl"] .cv-arrow { transform:scaleX(-1); }
+@media (max-width: 1099px) { [dir="rtl"] .cv-arrow { transform:rotate(90deg); } }
 /* rtl:end:ignore */
 /* rtl:begin:ignore */
 /* Fan-ID: the phone line is measured from the left edge, so it is drawn mirrored */

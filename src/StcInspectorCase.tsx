@@ -6,7 +6,7 @@ import { ArrowDown, ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
 import { FlowDiagram, FlowList, adminFlow, adminSteps, inspectorFlow, inspectorSteps } from './StcFlows';
 import { Prototype, type ProtoTarget } from './StcPrototype';
-import StcDeskResearch from './StcDeskResearch';
+import StcDeskResearch, { DeskAnswers } from './StcDeskResearch';
 import './stc.css';
 import './case-layers.css';
 
@@ -527,6 +527,8 @@ export default function StcInspectorCase({ onBack }: { onBack: () => void }) {
             <div className="mk-in">
               {f.id === 'fp-context' && (
                 <div>
+                  <h3 className="stc-small-h dr-plan-h">{'What the concept planned for each side'}</h3>
+                  <DeskAnswers />
                   <h3 className="stc-small-h">Pain points raised across the project teams, and what the MVP did with them</h3>
                   <ul className="stc-pains">
                     {pains.map((p, index) => (

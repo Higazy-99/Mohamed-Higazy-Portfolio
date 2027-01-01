@@ -1,5 +1,5 @@
-/* STC Inspector, desk research: a still line drawing. Five problems gather into one central system, then the inspector app.
-   Across from 1100px, converging downward below. Nothing here animates. */
+/* STC Inspector, desk research: a line drawing that draws itself once. Five problems gather into one central system, then the inspector app.
+   Across from 1100px, converging downward below. The motion is at the end of this file; without it the drawing is complete. */
 
 .dr { margin-top: 76px; }
 .dr :where(h3, h4, h5, p, ul) { margin: 0; }
@@ -112,4 +112,28 @@
   .dr-top { display: flex; flex-direction: column; }
   .dr h3 { margin-top: 12px; font-size: 38px; text-wrap: balance; }
   .dr-from { order: 2; margin-top: 18px; }
+}
+
+/* The drawing plays once (useDrawing.ts): problems run into the system, the system lights up, then the app arrives.
+   data-wait lists what has not been reached yet, data-draw is there while it plays. No motion asked for, no scripts or print: none of this applies. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .cv[data-wait] .cv-lines path { stroke-dasharray: 1 1; }
+  .cv[data-wait~="hotel"] .cv-lines path:not(.is-lit), .cv[data-wait~="inspector"] .cv-lines path.is-lit { stroke-dashoffset: 1; }
+  .cv[data-wait~="hub"] .cv-hub-dot { background: var(--bg); color: var(--ink); }
+  .cv[data-wait~="app"] .cv-screen { opacity: 0; scale: 0.97; }
+  .cv[data-draw] .cv-lines path { transition: stroke-dashoffset 900ms cubic-bezier(0.77, 0, 0.175, 1); }
+  .cv[data-draw] .cv-lines path:nth-child(2) { transition-delay: 70ms; }
+  .cv[data-draw] .cv-lines path:nth-child(3) { transition-delay: 160ms; }
+  .cv[data-draw] .cv-lines path:nth-child(5) { transition-delay: 90ms; }
+  .cv[data-draw] .cv-hub-dot { transition: background-color 300ms cubic-bezier(0.23, 1, 0.32, 1), color 120ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .cv[data-draw] .cv-arrow { transition: clip-path 420ms cubic-bezier(0.77, 0, 0.175, 1); }
+  .cv[data-draw] .cv-screen { transition: opacity 500ms cubic-bezier(0.23, 1, 0.32, 1), scale 500ms cubic-bezier(0.23, 1, 0.32, 1); }
+  /* rtl:begin:ignore */
+  /* cut from the tail to the head inside the arrow itself, which is then turned to point the right way in each language */
+  .cv[data-wait] .cv-arrow, .cv[data-draw] .cv-arrow { clip-path: inset(-12px -6px -12px -6px); }
+  .cv[data-wait~="arrow"] .cv-arrow { clip-path: inset(-12px 106% -12px -6px); }
+  /* rtl:end:ignore */
+}
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 1099px) {
+  .cv[data-wait] .cv-hub-dot { box-shadow: inset 0 0 0 2.5px var(--accent); }
 }

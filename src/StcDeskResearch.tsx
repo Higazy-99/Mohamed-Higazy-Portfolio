@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import './stc-desk-research.css';
 import { useLang } from './lang';
+import { useDrawing, type Part } from './useDrawing';
 
 /* Desk research, inside 01 · Context of the STC Inspector case.
    A line drawing: the five problems the concept's research found, on the hotel's side and the inspector's side,
    all lead into one central system, and the MVP started from there with the inspector app.
+   It draws itself once in that order; the words are there from the start.
    Everything is real text on a CSS grid. Only the connecting lines are measured, and they are decoration.
    The lines are measured from where the boxes really sit, so right to left needs no mirroring. */
 
@@ -141,11 +143,26 @@ const copy = {
   },
 };
 
+/* Problems, then the system, then the app. Across, the whole drawing fits a screen, so it starts when the centre is well in view.
+   Stacked it is taller than a phone, so each part waits until it is reached. */
+function stcParts(root: Element): Part[] {
+  const stacked = getComputedStyle(root).getPropertyValue('--cv-stacked').trim() === '1';
+  const el = (selector: string) => () => root.querySelector(selector);
+  return [
+    { name: 'hotel', at: el(stacked ? '.is-hotel .cv-dot' : '.cv-hub-dot'), line: stacked ? 0.62 : 0.72, gap: 0 },
+    { name: 'inspector', at: el('.is-inspector .cv-dot'), line: stacked ? 0.72 : 1, gap: 380 },
+    { name: 'hub', at: el('.cv-hub-dot'), line: stacked ? 0.82 : 1, gap: 800 },
+    { name: 'arrow', at: el('.cv-arrow'), line: stacked ? 0.88 : 1, gap: 320 },
+    { name: 'app', at: el(stacked ? '.cv-cap-mvp' : '.cv-screen'), line: stacked ? 0.88 : 1, gap: 260 },
+  ];
+}
+
 export default function StcDeskResearch({ children }: { children?: ReactNode }) {
   const ar = useLang() === 'ar';
   const t = copy[ar ? 'ar' : 'en'];
   const ref = useRef<HTMLDivElement>(null);
   const lines = useLines(ref, measureStc);
+  useDrawing(ref, stcParts);
 
   const item = ([main, sub]: string[], lit: boolean) => (
     <li key={main} className={`cv-item${lit ? ' is-lit' : ''}`}>
@@ -161,7 +178,7 @@ export default function StcDeskResearch({ children }: { children?: ReactNode }) 
         <p className="dr-from">{t.from}</p>
         <h3>{t.title}</h3>
       </div>
-      <div className="cv" ref={ref} data-reveal>
+      <div className="cv" ref={ref}>
         <div className="cv-group is-hotel">
           <h4>{t.hotelSide}</h4>
           <ul>{t.hotel.map((p) => item(p, false))}</ul>
@@ -179,7 +196,7 @@ export default function StcDeskResearch({ children }: { children?: ReactNode }) 
         <p className="cv-cap cv-cap-mvp">{t.mvp}</p>
         <figure className="cv-screen"><img src="/case/stc-inspector/m-inspection.webp" alt={t.alt} loading="lazy" width="616" height="1333" /></figure>
         <svg className="cv-lines" aria-hidden="true" focusable="false">
-          {lines.map((l) => <path key={l.d} d={l.d} className={l.lit ? 'is-lit' : undefined} />)}
+          {lines.map((l) => <path key={l.d} d={l.d} pathLength={1} className={l.lit ? 'is-lit' : undefined} />)}
         </svg>
       </div>
       {children && <div className="dr-end" data-reveal>{children}</div>}

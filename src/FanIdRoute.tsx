@@ -15,7 +15,8 @@ const screensAr: Record<string, [string, string, string]> = {
 };
 
 /* Fan-ID, section 04: eight stages on one line, with the proof-of-concept screens on it.
-   Wide pages: the line turns inside the page through three rows. Phones: it runs down the page and draws with the scroll. */
+   Wide pages: the line turns inside the page through three rows. Phones: it runs down the page. Both draw with the scroll.
+   On wide pages the finished line is plain CSS borders; only when it can be drawn (scripts, motion allowed) does the measured one take its place. */
 
 const BASE = '/case/fan-id';
 
@@ -54,7 +55,7 @@ function Shot({ screen: en }: { screen: Screen }) {
   );
 }
 
-/* Builds the phone line from where the stages and screens really are, then draws it with the scroll. */
+/* Builds the line from where the stages and screens really are, then draws it with the scroll. */
 function useRoute() {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -65,6 +66,7 @@ function useRoute() {
     const phone = window.matchMedia('(max-width: 900px)');
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     const dots = Array.from(el.querySelectorAll<HTMLElement>('.fr-dot'));
+    const marks = Array.from(el.querySelectorAll<HTMLElement>('.fr-dot, .fr-arrow')); // on wide pages the arrows light up too
     const EDGE = 14, BEND = 24, STEPS = 600;
     type Point = [number, number];
     let length = 0, drawn = 0, frame = 0, heights: number[] = [];
@@ -74,9 +76,52 @@ function useRoute() {
       const by = Math.min(BEND, l / 2);
       return [from[0] + (x / l) * by, from[1] + (y / l) * by];
     };
+    /* Wide pages: the same path as the CSS line, read from its own boxes. Each row is drawn while it crosses the window,
+       so the tip moves with the visitor instead of jumping a whole row at once. */
+    let marksAt: number[] = [], pace: [number, number][] = [];
+    const buildWide = () => {
+      const box = el.getBoundingClientRect(), mirrored = getComputedStyle(el).direction === 'rtl';
+      const rect = (selector: string) => {
+        const r = el.querySelector(selector)!.getBoundingClientRect();
+        return { from: mirrored ? box.right - r.right : r.left - box.left, to: mirrored ? box.right - r.left : r.right - box.left, top: r.top - box.top, bottom: r.bottom - box.top };
+      };
+      const half = parseFloat(getComputedStyle(el.querySelector('.fr-line')!).borderTopWidth) / 2;
+      const bend = parseFloat(getComputedStyle(el.querySelector('.fr-down')!).borderTopRightRadius || '0') || parseFloat(getComputedStyle(el.querySelector('.fr-down')!).borderTopLeftRadius);
+      const first = rect('.fr-row.is-first > .fr-line'), mid = rect('.fr-mid > .fr-line'), down = rect('.fr-down');
+      const r = Math.max(bend - half, 0), right = first.to - half, left = mid.from + half;
+      const y = [first.top + half, mid.top + half, down.top + half, down.bottom - half];
+      const bendTo = (x: number, yy: number) => `A${r} ${r} 0 0 ${x} ${yy}`;
+      const parts = [
+        `M${first.from} ${y[0]} H${right - r}`,
+        `${bendTo(1, right)} ${y[0] + r} V${y[1] - r}`,
+        `${bendTo(1, right - r)} ${y[1]} H${left + r}`,
+        `${bendTo(0, left)} ${y[1] + r} V${y[2] - r}`,
+        `${bendTo(0, left + r)} ${y[2]} H${right - r}`,
+        `${bendTo(1, right)} ${y[2] + r} V${y[3] - r}`,
+        `${bendTo(1, right - r)} ${y[3]} H${down.from}`,
+      ];
+      const ends = parts.map((_, i) => { line.setAttribute('d', parts.slice(0, i + 1).join(' ')); return line.getTotalLength(); });
+      back.setAttribute('d', line.getAttribute('d')!);
+      length = ends[6];
+      // scroll position (the row's height in the window) to drawn length: a row starts low in the window and ends near its middle
+      const view = window.innerHeight; let free = -Infinity; pace = [];
+      y.forEach((row, i) => {
+        const start = Math.max(row - view * 0.82, free), end = Math.max(row - view * 0.5, start + view * 0.22);
+        pace.push([start, i ? ends[i * 2 - 1] : 0], [end, ends[i * 2]]);
+        free = end + view * 0.06;
+      });
+      const near = (x: number, yy: number) => {
+        let best = 0, gap = Infinity;
+        for (let i = 0; i <= STEPS; i += 1) { const p = line.getPointAtLength((length * i) / STEPS), g = Math.hypot(p.x - x, p.y - yy); if (g < gap) { gap = g; best = (length * i) / STEPS; } }
+        return best;
+      };
+      marksAt = marks.map((mark) => { const m = mark.getBoundingClientRect(), x = m.left + m.width / 2; return near(mirrored ? box.right - x : x - box.left, m.top + m.height / 2 - box.top); });
+    };
     const build = () => {
       length = 0;
-      if (!phone.matches || !el.offsetWidth) return;
+      el.toggleAttribute('data-live', !phone.matches && !still.matches && el.offsetWidth > 0);
+      if (!phone.matches) { marks.forEach((mark) => mark.classList.remove('is-ahead')); if (el.hasAttribute('data-live')) buildWide(); return; }
+      if (!el.offsetWidth) return;
       const top = el.getBoundingClientRect().top, right = el.offsetWidth - EDGE;
       const points: Point[] = [];
       let side = EDGE, last = 0;
@@ -105,6 +150,15 @@ function useRoute() {
     /* The tip of the line stays a little below the middle of the window. */
     const goal = () => {
       if (still.matches) return length;
+      if (!phone.matches) {
+        const at = -el.getBoundingClientRect().top;
+        let i = 0;
+        while (i < pace.length && pace[i][0] <= at) i += 1;
+        if (!i) return 0;
+        if (i === pace.length) return length;
+        const [a, from] = pace[i - 1], [b, to] = pace[i];
+        return from + ((to - from) * (at - a)) / (b - a);
+      }
       const y = window.innerHeight * 0.72 - el.getBoundingClientRect().top;
       let i = -1;
       while (i < STEPS && heights[i + 1] <= y) i += 1;
@@ -113,6 +167,7 @@ function useRoute() {
     const paint = () => {
       if (!length) { dots.forEach((dot) => dot.classList.remove('is-ahead')); return; }
       line.style.strokeDasharray = `${drawn} ${length + 9}`;
+      if (!phone.matches) { marks.forEach((mark, i) => mark.classList.toggle('is-ahead', drawn < marksAt[i] - 4)); return; }
       const tip = line.getPointAtLength(drawn).y, top = el.getBoundingClientRect().top;
       dots.forEach((dot) => {
         const box = dot.getBoundingClientRect();
@@ -141,6 +196,7 @@ function useRoute() {
       still.removeEventListener('change', reset);
       window.removeEventListener('scroll', wake);
       cancelAnimationFrame(frame);
+      el.removeAttribute('data-live');
     };
   }, []);
   return root;

@@ -198,3 +198,11 @@
 /* case-page Contact: the Arabic heading's low letters need room above the line under it */
 [dir="rtl"] .studio-contact > div:first-child h2 { line-height:1.3; }
 /* rtl:end:ignore */
+
+/* rtl:begin:ignore */
+/* more-work card titles: the Arabic descriptor wraps as one piece, never leaving one word alone on a line.
+   The dash sits in the gap before it; when the descriptor drops to its own line the dash falls outside the title's edge and is clipped, so no dash hangs at a line end */
+[dir="rtl"] .related-project-title.is-ar { display:flex; flex-wrap:wrap; column-gap:1.15em; clip-path:inset(-0.5em -0.08em); }
+[dir="rtl"] .related-project-ar { position:relative; white-space:nowrap; }
+[dir="rtl"] .related-project-ar::before { content:"–"; content:"–" / ""; position:absolute; right:-0.86em; }
+/* rtl:end:ignore */

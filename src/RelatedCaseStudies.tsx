@@ -54,7 +54,7 @@ export default function RelatedCaseStudies({ currentPath, onNavigate }: RelatedC
                 className="related-project"
                 href={caseHref(project.url, ar)}
                 onClick={(event) => openCase(event, project.url)}
-                aria-label={ar ? `عرض دراسة الحالة: ${project.title}` : `View case study: ${project.title}`}
+                aria-label={ar ? `عرض دراسة الحالة: ${project.title.split(' – ')[0]} – ${caseAr[project.url].title}` : `View case study: ${project.title}`}
               >
                 <span className="related-project-image" data-project={project.url.split('/').pop()} style={{ '--related-tint': project.color } as CSSProperties}>
                   <CoverArt src={project.cover}/>
@@ -63,7 +63,9 @@ export default function RelatedCaseStudies({ currentPath, onNavigate }: RelatedC
                 <span className="related-project-info">
                   <span>
                     <span className="related-project-category"><span className="project-index">{String(highlights.findIndex(item => item.project === project) + 1).padStart(2, '0')}</span>{ar ? caseAr[project.url].category : project.category}</span>
-                    <span className="related-project-title">{project.title}</span>
+                    {ar
+                      ? <span className="related-project-title is-ar"><bdi lang="en">{project.title.split(' – ')[0]}</bdi><span className="related-project-ar">{caseAr[project.url].title}</span></span>
+                      : <span className="related-project-title">{project.title}</span>}
                   </span>
                   <span className="related-project-arrow" aria-hidden="true"><Arrow size={17} strokeWidth={1.7} /></span>
                 </span>

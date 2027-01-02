@@ -679,7 +679,7 @@ function App({ initialPath }: { initialPath?: string } = {}) {
   useEffect(() => {
     applyRouteHead(pageHref(path, lang));
   }, [path, lang]);
-  useReveal([path]);
+  useReveal([path, lang]);
   // false on the server and on the first render; true only for a fine pointer without reduced motion
   const pointerEffects = useMotionAllowed() === true;
   useSpotlight(pointerEffects);
